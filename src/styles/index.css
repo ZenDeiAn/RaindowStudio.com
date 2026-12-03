@@ -7,6 +7,7 @@
 @import './widgets.css' layer(components);
 @import './fx.css' layer(components);
 @import './gallery-edit.css' layer(components);
+@import './gallery-meta.css' layer(components);
 @import './clean.css' layer(components);
 
 /* Design tokens exposed to Tailwind utilities (text-muted, bg-card, border-line, text-cyan …) */

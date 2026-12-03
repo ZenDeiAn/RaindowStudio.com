@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dateFromFileName, formatShutter, matchesFilters, photoId, slugKey, toHex, variantWidths } from '../scripts/media-lib';
+import { HAND_EDITABLE_KEYS, dateFromFileName, formatShutter, keepHandEdits, matchesFilters, photoId, slugKey, toHex, variantWidths } from '../scripts/media-lib';
 
 describe('media-lib', () => {
   it('filters by extension, include and exclude globs', () => {
@@ -39,5 +39,36 @@ describe('media-lib', () => {
     expect(formatShutter(2)).toBe('2s');
     expect(formatShutter(0)).toBeUndefined();
     expect(toHex(255, 0, 300)).toBe('#ff00ff');
+  });
+});
+
+describe('keepHandEdits (npm run photos -- --force)', () => {
+  it('covers every field the Gallery editors write', () => {
+    for (const k of ['caption', 'alt', 'featured', 'hidden', 'addedAt', 'takenAt', 'place', 'tags']) expect(HAND_EDITABLE_KEYS).toContain(k);
+  });
+  it('keeps place, tags, a hand-set date and the other hand-edited fields', () => {
+    const prev = {
+      takenAt: '2025-05-05T07:30:00+09:00', // edited by hand; EXIF says otherwise
+      addedAt: '2026-01-01T00:00:00.000Z',
+      place: 'Sangūbashi Station, Tokyo',
+      tags: ['Tokyo', 'night'],
+      caption: { ko: '안녕' },
+      hidden: true,
+      width: 1,
+    };
+    const next = { takenAt: '2026-12-03T18:51:03+09:00', addedAt: '2026-12-04T00:00:00.000Z', width: 2, color: '#fff' };
+    expect(keepHandEdits(prev, next)).toEqual({
+      takenAt: '2025-05-05T07:30:00+09:00',
+      addedAt: '2026-01-01T00:00:00.000Z',
+      place: 'Sangūbashi Station, Tokyo',
+      tags: ['Tokyo', 'night'],
+      caption: { ko: '안녕' },
+      hidden: true,
+      width: 2, // generated fields come from the new run
+      color: '#fff',
+    });
+  });
+  it('does not add fields the previous entry did not have', () => {
+    expect(keepHandEdits({ takenAt: 'a' }, { takenAt: 'b', addedAt: 'c' })).toEqual({ takenAt: 'a', addedAt: 'c' });
   });
 });

@@ -1,13 +1,12 @@
-// Runs before first paint: apply the saved theme (or the system one) and the UI language,
+// Runs before first paint: apply the saved theme (light unless the visitor picked dark) and the UI language,
 // so there is no flash of the wrong colours. Kept external so the CSP needs no 'unsafe-inline'.
 (function () {
   var d = document.documentElement;
-  var mode = 'system';
-  try { mode = localStorage.getItem('deian:theme') || 'system'; } catch (e) {}
-  var m = location.search.match(/[?&]theme=(dark|light|system)\b/);
+  var mode = 'light';
+  try { mode = localStorage.getItem('deian:theme') === 'dark' ? 'dark' : 'light'; } catch (e) {}
+  var m = location.search.match(/[?&]theme=(dark|light)\b/);
   if (m) mode = m[1];
-  var dark = mode === 'dark' || (mode === 'system' && !(window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches));
-  d.dataset.theme = dark ? 'dark' : 'light';
+  d.dataset.theme = mode;
   d.dataset.themeMode = mode;
 
   var lang = null;

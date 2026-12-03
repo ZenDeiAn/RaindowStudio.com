@@ -1,12 +1,13 @@
-import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, Suspense, lazy, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent, KeyboardEvent as ReactKeyboardEvent } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
-import { ArrowDownUp, ChevronLeft, ChevronRight, Columns3, GripVertical, Grid3x3, Instagram } from 'lucide-react';
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { ArrowDownUp, ChevronLeft, ChevronRight, Columns3, GripVertical, Grid3x3, Instagram, PencilLine } from 'lucide-react';
 import { useI18n } from '@/app/providers';
 import { Lightbox } from '@/components/Lightbox';
 import { PageHead } from '@/components/ui';
 import { avatars, imgProps } from '@/content/media';
 import { fmtMonth } from '@/lib/format';
+import { filterPhotos, tagChips } from '@/lib/gallery-meta';
 import { byDateDesc, hasCustomOrder, orderPhotos } from '@/lib/gallery-order';
 import { usePageMeta } from '@/lib/hooks';
 import type { Lang, MediaManifest, Photo } from '@/lib/types';
@@ -20,20 +21,33 @@ const photos = orderPhotos(
 );
 // month headers only make sense in date order
 const customOrder = hasCustomOrder(data.order);
+const anyTags = photos.some((p) => p.tags?.length);
 const VIEW_KEY = 'deian:gallery-view';
+
+// Owner-only info editor (dev server only). `import.meta.env.DEV` is a build-time constant, so in
+// production this is `null` and the editor chunk is never emitted.
+const GalleryMetaEditor = import.meta.env.DEV ? lazy(() => import('@/components/GalleryMetaEditor')) : null;
+const META_REOPEN_KEY = 'deian:gallery-meta-saved';
+type EditMode = false | 'order' | 'info';
 
 export default function Gallery() {
   const { t, lang } = useI18n();
   const { photoId } = useParams();
   const navigate = useNavigate();
+  const [params, setParams] = useSearchParams();
+  const tag = params.get('tag') || null; // shareable: /gallery?tag=Tokyo
   const [album, setAlbum] = useState<string | null>(null);
   const [view, setView] = useState<'square' | 'masonry'>(() => (localStorage.getItem(VIEW_KEY) === 'masonry' ? 'masonry' : 'square'));
-  const [editing, setEditing] = useState(false); // owner-only order editor (dev server only)
+  // owner-only editors (dev server only); the info editor reopens itself after its save-reload
+  const [editing, setEditing] = useState<EditMode>(() => (import.meta.env.DEV && sessionStorage.getItem(META_REOPEN_KEY) ? 'info' : false));
+  const barRef = useRef<HTMLDivElement>(null);
   usePageMeta(t.nav.gallery, t.gallery.subtitle, lang);
 
   // album chips keep date order even when the photos are hand-ordered
   const albums = useMemo(() => [...new Set([...photos].sort(byDateDesc).map((p) => p.album))], []);
-  const list = useMemo(() => (album ? photos.filter((p) => p.album === album) : photos), [album]);
+  const list = useMemo(() => filterPhotos(photos, { album, tag }), [album, tag]);
+  const tags = useMemo(() => (anyTags ? tagChips(photos, album, tag) : []), [album, tag]);
+  const qs = tag ? `?${new URLSearchParams({ tag })}` : '';
   const months = useMemo(() => new Set(list.map((p) => p.takenAt.slice(0, 7))).size, [list]);
 
   const openIndex = photoId ? list.findIndex((p) => p.id === photoId) : -1;
@@ -50,7 +64,29 @@ export default function Gallery() {
     }
   };
   const albumName = (a: string) => t.gallery.albumNames[a] ?? a.replace(/-/g, ' ');
-  const open = (id: string) => navigate(`/gallery/${id}`, { preventScrollReset: true });
+  const open = (id: string) => navigate(`/gallery/${id}${qs}`, { preventScrollReset: true });
+  const setTag = (next: string | null) =>
+    setParams(
+      (prev) => {
+        const p = new URLSearchParams(prev);
+        if (next) p.set('tag', next);
+        else p.delete('tag');
+        return p;
+      },
+      { replace: true, preventScrollReset: true },
+    );
+  // tag chip in the lightbox: close it, filter the grid, bring the filter bar into view
+  const showTag = (next: string, from: Photo) => {
+    if (album && from.album !== album) setAlbum(null);
+    navigate(`/gallery?${new URLSearchParams({ tag: next })}`, { preventScrollReset: true });
+    requestAnimationFrame(() => {
+      const bar = barRef.current;
+      if (!bar) return;
+      bar.querySelector<HTMLButtonElement>('[data-tag][aria-pressed="true"]')?.focus({ preventScroll: true });
+      const top = bar.getBoundingClientRect().top;
+      if (top < 80 || top > window.innerHeight - 80) window.scrollTo({ top: Math.max(0, top + window.scrollY - 96) });
+    });
+  };
 
   const viewToggle = (
     <div className="seg" role="group">
@@ -96,9 +132,13 @@ export default function Gallery() {
         </a>
       </div>
 
-      <div className="gal-bar reveal">
+      <div className="gal-bar reveal" ref={barRef}>
         {import.meta.env.DEV && editing ? (
-          <p className="gedit-hint">Drag photos (or focus one and use the arrow keys) to set the order. All albums are shown.</p>
+          <p className="gedit-hint">
+            {editing === 'order'
+              ? 'Drag photos (or focus one and use the arrow keys) to set the order. All albums are shown.'
+              : 'Set the date, place, tags and caption of each photo. Tick several photos (Shift-click for a range) to set a place or tag on all of them.'}
+          </p>
         ) : (
           <div className="fbar" role="group" aria-label={t.gallery.albums}>
             <button className="fchip" aria-pressed={!album} onClick={() => setAlbum(null)}>
@@ -109,7 +149,7 @@ export default function Gallery() {
               albums.map((a) => (
                 <button key={a} className="fchip" aria-pressed={album === a} onClick={() => setAlbum(a)}>
                   {albumName(a)}
-                  <span className="n">{photos.filter((p) => p.album === a).length}</span>
+                  <span className="n">{filterPhotos(photos, { album: a, tag }).length}</span>
                 </button>
               ))}
           </div>
@@ -117,17 +157,36 @@ export default function Gallery() {
         {import.meta.env.DEV ? (
           <div className="gedit-tools">
             {!editing && viewToggle}
-            <OrderEditToggle editing={editing} onToggle={() => setEditing((e) => !e)} />
+            {!editing && (
+              <button type="button" className="gedit-btn" onClick={() => setEditing('info')} title="Owner tool (dev server only)">
+                <PencilLine /> Edit info
+              </button>
+            )}
+            <OrderEditToggle editing={!!editing} onToggle={() => setEditing((e) => (e ? false : 'order'))} />
           </div>
         ) : (
           viewToggle
         )}
+        {!editing && tags.length > 0 && (
+          <div className="fbar gal-tags" role="group" aria-label={t.gallery.tags}>
+            {tags.map((c) => (
+              <button key={c.tag} type="button" className="fchip" data-tag={c.tag} aria-pressed={tag === c.tag} onClick={() => setTag(tag === c.tag ? null : c.tag)}>
+                #{c.tag}
+                <span className="n">{c.count}</span>
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
-      {import.meta.env.DEV && editing ? (
+      {import.meta.env.DEV && editing === 'order' ? (
         <OrderEditor photos={photos} custom={customOrder} lang={lang} onDone={() => setEditing(false)} />
+      ) : import.meta.env.DEV && editing === 'info' && GalleryMetaEditor ? (
+        <Suspense fallback={<p className="gedit-hint">Loading the editor…</p>}>
+          <GalleryMetaEditor photos={orderPhotos(data.photos, data.order)} lang={lang} reopenKey={META_REOPEN_KEY} onDone={() => setEditing(false)} />
+        </Suspense>
       ) : list.length === 0 ? (
-        <p className="empty">{t.gallery.empty}</p>
+        <p className="empty">{tag || album ? t.gallery.noMatch : t.gallery.empty}</p>
       ) : (
         <div className={`pgrid${view === 'masonry' ? ' masonry' : ''}`}>
           {list.map((p, i) => {
@@ -150,9 +209,11 @@ export default function Gallery() {
         <Lightbox
           photos={lbList}
           index={lbIndex}
-          onIndex={(i) => navigate(`/gallery/${lbList[i].id}`, { replace: true, preventScrollReset: true })}
-          onClose={() => navigate('/gallery', { preventScrollReset: true })}
+          onIndex={(i) => navigate(`/gallery/${lbList[i].id}${qs}`, { replace: true, preventScrollReset: true })}
+          onClose={() => navigate(`/gallery${qs}`, { preventScrollReset: true })}
           shareUrl={(p) => `${location.origin}/gallery/${p.id}`}
+          showMeta
+          onTag={(next) => showTag(next, lbList[lbIndex])}
         />
       )}
     </div>

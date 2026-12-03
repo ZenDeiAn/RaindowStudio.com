@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Gamepad2, House, Images, Menu, Monitor, Moon, PenLine, Search, Smile, Sun, Wrench, X } from 'lucide-react';
+import { Gamepad2, House, Images, Menu, Moon, PenLine, Search, Smile, Sun, Wrench, X } from 'lucide-react';
 import { useI18n, useTheme, type ThemeMode } from '@/app/providers';
 import { en } from '@/i18n/en';
 import { ko } from '@/i18n/ko';
@@ -29,7 +29,7 @@ function usePopover() {
 
 export function Nav({ onSearch }: { onSearch: () => void }) {
   const { t, lang, setLang } = useI18n();
-  const { mode, resolved, setMode } = useTheme();
+  const { mode, setMode } = useTheme();
   const [menu, setMenu] = useState(false);
   const langPop = usePopover();
   const themePop = usePopover();
@@ -45,11 +45,10 @@ export function Nav({ onSearch }: { onSearch: () => void }) {
     { to: '/about', label: t.nav.about, Icon: Smile },
   ];
   const themes: { m: ThemeMode; label: string; Icon: typeof Sun }[] = [
-    { m: 'system', label: t.nav.themeSystem, Icon: Monitor },
-    { m: 'dark', label: t.nav.themeDark, Icon: Moon },
     { m: 'light', label: t.nav.themeLight, Icon: Sun },
+    { m: 'dark', label: t.nav.themeDark, Icon: Moon },
   ];
-  const ThemeIcon = mode === 'system' ? Monitor : resolved === 'dark' ? Moon : Sun;
+  const ThemeIcon = mode === 'dark' ? Moon : Sun;
   const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform);
 
   return (

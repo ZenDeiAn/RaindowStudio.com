@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import { Instagram } from 'lucide-react';
 import gallery from 'virtual:gallery-latest';
 import { useI18n } from '@/app/providers';
 import {
@@ -72,11 +71,6 @@ export default function Home() {
                 <img {...imgProps(p, i === 0 ? '(max-width: 760px) 66vw, 600px' : '(max-width: 760px) 33vw, 300px', { target: i === 0 ? 960 : 480 })} alt="" />
               </Link>
             ))}
-          </div>
-          <div className="cta" style={{ marginTop: 22 }}>
-            <a className="btn btn-ig" href={site.instagram.url} target="_blank" rel="noopener noreferrer">
-              <Instagram /> @{site.instagram.handle}
-            </a>
           </div>
         </div>
       </section>

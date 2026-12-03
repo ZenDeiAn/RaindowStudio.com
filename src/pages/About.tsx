@@ -114,6 +114,28 @@ export default function About() {
         )}
       </section>
 
+      <section className="gcard about-block lang-skills reveal" aria-label={t.about.languages}>
+        <span className="lbl-mono">{t.about.languages}</span>
+        <ul className="lang-list">
+          {site.languages.map((l) => (
+            <li key={l.glyph}>
+              <span className="lang-glyph" aria-hidden="true">
+                {l.glyph}
+              </span>
+              <div className="lang-txt">
+                <b>{l.name[lang]}</b>
+                <span>{l.note[lang]}</span>
+                <span className="lang-bar" role="img" aria-label={`${l.level} / 5`}>
+                  {[1, 2, 3, 4, 5].map((k) => (
+                    <i key={k} className={k <= l.level ? 'on' : undefined} />
+                  ))}
+                </span>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <div className="about-cols">
         <section className="gcard about-block reveal">
           <span className="lbl-mono">{t.about.interests}</span>

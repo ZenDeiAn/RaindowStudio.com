@@ -2,17 +2,21 @@
 //   virtual:posts          → PostMeta[] (small; used by home + blog list)
 //   virtual:search-docs    → SearchDoc[] (import() lazily — becomes its own chunk)
 //   virtual:gallery-latest → { photos, total, albums } for the home page
+//   virtual:search-photos  → PhotoSearchDoc[] (gallery photos with a place, tags or caption; lazy chunk)
 //   /content/posts/<slug>/<lang>.md → { html, toc, images } (one lazy chunk per post version)
-// Dev server only: POST /__deian/gallery-order saves the gallery display order (owner tool on /gallery).
+// Dev server only (owner tools on /gallery):
+//   POST /__deian/gallery-order saves the gallery display order;
+//   POST /__deian/gallery-meta  saves photo info (takenAt, place, tags, caption).
 import { readFileSync, writeFileSync } from 'node:fs';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import path from 'node:path';
 import type { Plugin, ViteDevServer } from 'vite';
 import { ContentError, MEDIA_DIR, POSTS_DIR, buildSearchDocs, listPostFiles, loadManifest, loadPosts, renderPost } from './content-core.ts';
 import { hasCustomOrder, orderPhotos } from '../src/lib/gallery-order.ts';
-import type { Lang, MediaManifest } from '../src/lib/types.ts';
+import { GALLERY_META_ENDPOINT, applyMetaUpdates, validateMetaBody } from '../src/lib/gallery-meta-edit.ts';
+import type { Lang, MediaManifest, PhotoSearchDoc } from '../src/lib/types.ts';
 
-const VIRTUAL = ['virtual:posts', 'virtual:search-docs', 'virtual:gallery-latest'] as const;
+const VIRTUAL = ['virtual:posts', 'virtual:search-docs', 'virtual:gallery-latest', 'virtual:search-photos'] as const;
 const RESOLVED = (id: string) => `\0${id}`;
 const GALLERY_ORDER_ENDPOINT = '/__deian/gallery-order';
 
@@ -81,6 +85,26 @@ async function handleGalleryOrder(req: IncomingMessage, res: ServerResponse) {
   sendJson(res, 200, { ok: true });
 }
 
+/** Validate `{ updates: MetaUpdate[] }` and write only takenAt / place / tags / caption into content/media/gallery.json. */
+async function handleGalleryMeta(req: IncomingMessage, res: ServerResponse) {
+  if (req.method !== 'POST') return sendJson(res, 405, { ok: false, error: 'POST only' });
+  if (!isLocalRequest(req)) return sendJson(res, 403, { ok: false, error: 'localhost only' });
+  let body: unknown;
+  try {
+    body = JSON.parse(await readBody(req, 2 * 1024 * 1024));
+  } catch {
+    return sendJson(res, 400, { ok: false, error: 'invalid JSON body' });
+  }
+  const file = path.join(MEDIA_DIR, 'gallery.json');
+  const manifest = JSON.parse(readFileSync(file, 'utf8')) as MediaManifest;
+  const v = validateMetaBody(body, new Set(manifest.photos.map((p) => p.id)));
+  if (!v.ok) return sendJson(res, 400, { ok: false, error: v.error });
+  const changed = applyMetaUpdates(manifest, v.updates);
+  // nothing changed → leave the file (and its mtime) alone, so the dev server does not reload
+  if (changed) writeFileSync(file, JSON.stringify(manifest, null, 2) + '\n');
+  sendJson(res, 200, { ok: true, changed });
+}
+
 export default function contentPlugin(): Plugin {
   let includeDrafts = false;
   let server: ViteDevServer | undefined;
@@ -122,6 +146,9 @@ export default function contentPlugin(): Plugin {
       s.middlewares.use(GALLERY_ORDER_ENDPOINT, (req, res) => {
         handleGalleryOrder(req, res).catch((err: unknown) => sendJson(res, 500, { ok: false, error: String(err) }));
       });
+      s.middlewares.use(GALLERY_META_ENDPOINT, (req, res) => {
+        handleGalleryMeta(req, res).catch((err: unknown) => sendJson(res, 500, { ok: false, error: String(err) }));
+      });
     },
 
     resolveId(id) {
@@ -146,6 +173,12 @@ export default function contentPlugin(): Plugin {
           const latest = [...featured, ...photos.filter((p) => !featured.includes(p))].slice(0, 9);
           const albums = [...new Set(photos.map((p) => p.album))];
           return `export default ${JSON.stringify({ photos: latest, total: photos.length, albums })};`;
+        }
+        if (id === RESOLVED('virtual:search-photos')) {
+          const docs: PhotoSearchDoc[] = (loadManifest('gallery')?.photos ?? [])
+            .filter((p) => !p.hidden && (p.place || p.tags?.length || (p.caption && Object.values(p.caption).some(Boolean))))
+            .map((p) => ({ id: p.id, takenAt: p.takenAt, place: p.place, tags: p.tags, caption: p.caption }));
+          return `export default ${JSON.stringify(docs)};`;
         }
       } catch (err) {
         fail(err);

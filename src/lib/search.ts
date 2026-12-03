@@ -1,9 +1,10 @@
 // Client-side search: MiniSearch + a tokenizer that splits Korean / Chinese runs into overlapping
-// bigrams, so "카페" or "咖啡店" match without spaces. The post index is a lazily imported chunk.
+// bigrams, so "카페" or "咖啡店" match without spaces. The post and photo indexes are lazily imported chunks.
 import type MiniSearchType from 'minisearch';
 import { WIDGETS } from '@/widgets/meta';
 import type { Dict } from '@/i18n/ko';
-import { LANGS, type Lang } from './types';
+import { fmtDate } from './format';
+import { LANGS, type Lang, type PhotoSearchDoc } from './types';
 
 const CJK_RUN = /[ㄱ-ㆎ가-힣㐀-鿿豈-﫿]+/g;
 
@@ -21,7 +22,7 @@ export function tokenize(text: string): string[] {
   return out;
 }
 
-export type HitType = 'post' | 'tool' | 'page';
+export type HitType = 'post' | 'photo' | 'tool' | 'page';
 export interface Hit {
   id: string;
   type: HitType;
@@ -32,7 +33,7 @@ export interface Hit {
   score: number;
 }
 
-interface Doc {
+export interface Doc {
   id: string;
   type: HitType;
   lang: Lang;
@@ -49,15 +50,39 @@ export interface PageEntry {
   names: Record<Lang, string>;
 }
 
+/** One search doc per language for each gallery photo with a place, tags or caption. */
+export function photoDocs(photos: readonly PhotoSearchDoc[]): Doc[] {
+  const docs: Doc[] = [];
+  for (const p of photos) {
+    const tags = p.tags ?? [];
+    for (const l of LANGS) {
+      const caption = p.caption?.[l] || '';
+      const tagLine = tags.map((t) => `#${t}`).join(' ');
+      const title = caption || p.place || tagLine || fmtDate(p.takenAt);
+      const summary = [title !== p.place ? p.place : '', fmtDate(p.takenAt), title !== tagLine ? tagLine : '']
+        .filter(Boolean)
+        .join(' · ');
+      const otherCaptions = Object.values(p.caption ?? {}).filter((c) => c && c !== caption);
+      docs.push({ id: `photo:${p.id}:${l}`, type: 'photo', lang: l, title, summary, tags: [...tags, p.place ?? ''].join(' '), text: otherCaptions.join(' '), href: `/gallery/${p.id}`, group: `photo:${p.id}` });
+    }
+  }
+  return docs;
+}
+
 let indexPromise: Promise<MiniSearchType<Doc>> | null = null;
 
 export function loadIndex(pages: PageEntry[]): Promise<MiniSearchType<Doc>> {
   indexPromise ??= (async () => {
-    const [{ default: MiniSearch }, { default: postDocs }] = await Promise.all([import('minisearch'), import('virtual:search-docs')]);
+    const [{ default: MiniSearch }, { default: postDocs }, { default: photos }] = await Promise.all([
+      import('minisearch'),
+      import('virtual:search-docs'),
+      import('virtual:search-photos'),
+    ]);
     const docs: Doc[] = [];
     for (const p of postDocs) {
       docs.push({ id: p.id, type: 'post', lang: p.lang, title: p.title, summary: p.summary, tags: p.tags, text: p.text, href: `/blog/${p.slug}`, group: `post:${p.slug}` });
     }
+    docs.push(...photoDocs(photos));
     for (const w of WIDGETS) {
       for (const l of LANGS) {
         docs.push({ id: `tool:${w.id}:${l}`, type: 'tool', lang: l, title: w.name[l], summary: w.desc[l], tags: w.keywords[l].join(' '), text: '', href: `/widgets/${w.id}`, group: `tool:${w.id}` });

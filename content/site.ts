@@ -95,6 +95,14 @@ export const site = {
       en: 'A channel where stories are forged',
       zh: '锻造故事的频道',
     } satisfies Localized,
+    /** Studio 页「影像创作」卡片 */
+    series: 'The Ashen Crown',
+    description: {
+      ko: '판타지 시리즈 〈The Ashen Crown〉을 연재하는 YouTube 채널. 세계관과 이야기를 직접 쓰고, Seedance로 장면을 만들어 편집합니다.',
+      en: 'My YouTube channel for the fantasy series The Ashen Crown. I write the world and the story, generate scenes with Seedance and edit them myself.',
+      zh: '连载奇幻系列《The Ashen Crown》的 YouTube 频道。世界观和故事由我自己写，用 Seedance 生成画面，再亲手剪辑。',
+    } satisfies Localized,
+    tools: ['Storytelling', 'Seedance', 'Editing'],
   },
 
   /** 首页「近况」格子轮播的内容 —— 随时改。emoji 见 content/generated/emoji.json */
@@ -275,10 +283,18 @@ export const site = {
     { label: 'INFP', emoji: 'milky-way' },
   ],
 
+  /** 语言能力：level 1–5（显示成 5 格），note 显示在下面 */
+  languages: [
+    { glyph: '中', level: 5, name: { ko: '중국어', en: 'Chinese', zh: '中文' }, note: { ko: '모국어', en: 'Native', zh: '母语' } },
+    { glyph: '한', level: 4, name: { ko: '한국어', en: 'Korean', zh: '韩语' }, note: { ko: '매우 능숙', en: 'Highly fluent', zh: '非常熟练' } },
+    { glyph: 'A', level: 3, name: { ko: '영어', en: 'English', zh: '英语' }, note: { ko: '중급 · TOEIC 730', en: 'Intermediate · TOEIC 730', zh: '中级 · TOEIC 730' } },
+    { glyph: 'あ', level: 1, name: { ko: '일본어', en: 'Japanese', zh: '日语' }, note: { ko: '입문 · 공부 중', en: 'Beginner · learning', zh: '初学 · 学习中' } },
+  ] satisfies { glyph: string; level: 1 | 2 | 3 | 4 | 5; name: Localized; note: Localized }[],
+
   mottos: {
-    ko: ['어둠은 나에게 검은 눈을 주었지만, 나는 그것으로 빛을 찾는다.', '항상 갈망하라, 항상 우직하라.', '코드는 시다.'],
-    en: ['Darkness gave me black eyes, but I use them to seek light.', 'Stay hungry, stay foolish.', 'Code is poetry.'],
-    zh: ['黑夜给了我一双黑色的眼睛，我却用它寻找光明。', '求知若饥，虚心若愚。', '代码即诗。'],
+    ko: ['어둠은 나에게 검은 눈을 주었지만, 나는 그것으로 빛을 찾는다.', '항상 갈망하라, 항상 우직하라.'],
+    en: ['Darkness gave me black eyes, but I use them to seek light.', 'Stay hungry, stay foolish.'],
+    zh: ['黑夜给了我一双黑色的眼睛，我却用它寻找光明。', '求知若饥，虚心若愚。'],
   } satisfies Localized<string[]>,
 
   studio: {
@@ -300,18 +316,6 @@ export const site = {
         postSlug: 'trap-it',
         privacyUrl: '/privacy-policy/TrapIt.html',
         supportUrl: '/support/TrapIt/delete-account.html',
-      },
-      {
-        id: 'love-me-love-my-hair',
-        name: 'Love Me Love My Hair',
-        status: 'dev',
-        platform: 'Android',
-        description: {
-          ko: '스타일과 자기애에 관한 아기자기한 게임. 곧 공개할게요.',
-          en: 'A cozy, colorful game about style and self-love. More soon.',
-          zh: '一款关于造型与自爱的温暖小游戏。敬请期待。',
-        },
-        privacyUrl: '/privacy-policy/LoveMeLoveMyHair.html',
       },
     ] satisfies Game[],
   },

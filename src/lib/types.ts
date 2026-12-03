@@ -29,7 +29,7 @@ export interface Photo {
   album: string;
   width: number;
   height: number;
-  takenAt: string; // ISO date-time
+  takenAt: string; // ISO date-time (from EXIF / file name; hand-editable, kept by the media script)
   addedAt: string; // ISO date-time when first ingested
   srcset: PhotoSource[];
   lqip: string; // data URI
@@ -41,6 +41,17 @@ export interface Photo {
   alt?: PartialLocalized;
   featured?: boolean;
   hidden?: boolean;
+  place?: string; // free text, e.g. "Sangūbashi Station, Tokyo"
+  tags?: string[]; // free text, without '#'; shown as filter chips on the Gallery page
+}
+
+/** Search entry for a gallery photo that has a place, tags or a caption (virtual:search-photos). */
+export interface PhotoSearchDoc {
+  id: string;
+  takenAt: string;
+  place?: string;
+  tags?: string[];
+  caption?: PartialLocalized;
 }
 
 export interface MediaManifest {

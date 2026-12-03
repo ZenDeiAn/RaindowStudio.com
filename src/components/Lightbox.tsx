@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { ChevronLeft, ChevronRight, Link2, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Link2, MapPin, X } from 'lucide-react';
 import { useI18n } from '@/app/providers';
 import { largest } from '@/content/media';
+import { fmtTakenAt } from '@/lib/gallery-meta';
 import type { Photo } from '@/lib/types';
 
 interface Props {
@@ -11,9 +12,13 @@ interface Props {
   onIndex: (i: number) => void;
   onClose: () => void;
   shareUrl?: (p: Photo) => string;
+  /** Show the date, place and tags (gallery photos). */
+  showMeta?: boolean;
+  /** Clicking a tag chip (when set, tags are buttons). */
+  onTag?: (tag: string) => void;
 }
 
-export function Lightbox({ photos, index, onIndex, onClose, shareUrl }: Props) {
+export function Lightbox({ photos, index, onIndex, onClose, shareUrl, showMeta, onTag }: Props) {
   const { t, lang } = useI18n();
   const p = photos[index];
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -106,6 +111,33 @@ export function Lightbox({ photos, index, onIndex, onClose, shareUrl }: Props) {
       </div>
       <div className="lb-cap" aria-live="polite">
         {caption}
+        {showMeta && (
+          <span className="lb-meta">
+            <time dateTime={p.takenAt}>{fmtTakenAt(p.takenAt, lang)}</time>
+            {p.place && (
+              <span className="lb-place">
+                <MapPin aria-hidden="true" />
+                <span className="sr-only">{t.gallery.place}: </span>
+                {p.place}
+              </span>
+            )}
+          </span>
+        )}
+        {showMeta && !!p.tags?.length && (
+          <ul className="lb-tags" aria-label={t.gallery.tags}>
+            {p.tags.map((tag) => (
+              <li key={tag}>
+                {onTag ? (
+                  <button type="button" className="lb-tag" title={t.gallery.showTag(tag)} aria-label={t.gallery.showTag(tag)} onClick={() => onTag(tag)}>
+                    #{tag}
+                  </button>
+                ) : (
+                  <span className="lb-tag">#{tag}</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
         {exLine && <span className="ex">{exLine}</span>}
       </div>
     </div>,

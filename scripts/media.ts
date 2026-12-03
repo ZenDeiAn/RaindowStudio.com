@@ -13,6 +13,7 @@ import {
   dateFromFileName,
   exifDateToIso,
   formatShutter,
+  keepHandEdits,
   matchesFilters,
   photoId,
   slugKey,
@@ -73,11 +74,12 @@ async function readExif(buf: Buffer): Promise<{ takenAt: string | null; exif?: P
   }
 }
 
-async function processFile(c: CollectionConfig, file: SourceFile, buf: Buffer, hash: string, outDir: string): Promise<Photo> {
+async function processFile(c: CollectionConfig, file: SourceFile, buf: Buffer, hash: string, outDir: string, keepId?: string): Promise<Photo> {
   const { takenAt: exifDate, exif } = await readExif(buf);
   const mtime = (await stat(file.abs)).mtime;
   const takenAt = exifDate ?? dateFromFileName(file.name) ?? mtime.toISOString();
-  const id = photoId(takenAt, hash);
+  // --force keeps the existing id: the custom order and shared /gallery/<id> links refer to it
+  const id = keepId ?? photoId(takenAt, hash);
 
   const base = sharp(buf, { failOn: 'none' }).rotate(); // apply EXIF orientation; output carries no metadata
   const meta = await sharp(buf, { failOn: 'none' }).metadata();
@@ -165,13 +167,9 @@ async function runCollection(c: CollectionConfig) {
       skipped++;
       continue;
     }
-    const photo = await processFile(c, file, buf, hash, outDir);
-    if (prev) {
-      // --force: keep hand-edited fields and the original "added" date
-      for (const k of ['caption', 'alt', 'featured', 'hidden', 'addedAt', 'takenAt'] as const) {
-        if (prev[k] !== undefined) (photo as unknown as Record<string, unknown>)[k] = prev[k];
-      }
-    }
+    const photo = await processFile(c, file, buf, hash, outDir, prev?.id);
+    // --force: keep hand-edited fields (caption, alt, place, tags, a hand-set takenAt …) and the original "added" date
+    if (prev) keepHandEdits(prev, photo);
     byHash.set(hash, photo);
     added++;
     process.stdout.write(`  + ${c.name}/${photo.id}  (${file.name})\n`);

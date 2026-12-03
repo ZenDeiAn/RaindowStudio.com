@@ -62,8 +62,8 @@ export function useI18n() {
   return v;
 }
 
-// ───────────────────────── theme: system (default) / dark / light
-export type ThemeMode = 'system' | 'dark' | 'light';
+// ───────────────────────── theme: light (default) / dark — no "follow system"
+export type ThemeMode = 'dark' | 'light';
 const THEME_KEY = 'deian:theme';
 interface ThemeValue {
   mode: ThemeMode;
@@ -72,23 +72,12 @@ interface ThemeValue {
 }
 const ThemeContext = createContext<ThemeValue | null>(null);
 
-const mql = () => window.matchMedia('(prefers-color-scheme: light)');
-
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [mode, setModeState] = useState<ThemeMode>(() => {
-    const m = (document.documentElement.dataset.themeMode as ThemeMode) || (read(THEME_KEY) as ThemeMode) || 'system';
-    return m === 'dark' || m === 'light' ? m : 'system';
+    const m = document.documentElement.dataset.themeMode || read(THEME_KEY);
+    return m === 'dark' ? 'dark' : 'light';
   });
-  const [systemLight, setSystemLight] = useState(() => mql().matches);
-
-  useEffect(() => {
-    const q = mql();
-    const on = () => setSystemLight(q.matches);
-    q.addEventListener('change', on);
-    return () => q.removeEventListener('change', on);
-  }, []);
-
-  const resolved: 'dark' | 'light' = mode === 'system' ? (systemLight ? 'light' : 'dark') : mode;
+  const resolved = mode;
 
   useEffect(() => {
     const d = document.documentElement;

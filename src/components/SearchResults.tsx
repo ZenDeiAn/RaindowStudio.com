@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { FileText, LayoutGrid, Wrench } from 'lucide-react';
+import { FileText, Image, LayoutGrid, Wrench } from 'lucide-react';
 import { useI18n } from '@/app/providers';
 import { en } from '@/i18n/en';
 import { ko } from '@/i18n/ko';
@@ -8,8 +8,8 @@ import { zh } from '@/i18n/zh';
 import { pageEntries, search, type Hit, type HitType } from '@/lib/search';
 
 const PAGES = pageEntries({ ko, en, zh });
-const ICON = { post: FileText, tool: Wrench, page: LayoutGrid } as const;
-const ORDER: HitType[] = ['post', 'tool', 'page'];
+const ICON = { post: FileText, photo: Image, tool: Wrench, page: LayoutGrid } as const;
+const ORDER: HitType[] = ['post', 'photo', 'tool', 'page'];
 
 export function useSearch(query: string) {
   const { lang } = useI18n();
@@ -42,7 +42,7 @@ export function useSearch(query: string) {
 
 export function SearchResults({ hits, active, onPick, idPrefix = 'sr' }: { hits: Hit[]; active?: number; onPick?: () => void; idPrefix?: string }) {
   const { t } = useI18n();
-  const label = { post: t.search.posts, tool: t.search.tools, page: t.search.pages };
+  const label = { post: t.search.posts, photo: t.gallery.searchGroup, tool: t.search.tools, page: t.search.pages };
   let flat = -1;
   return (
     <div className="sres" role="listbox" aria-label={t.search.results(hits.length)}>

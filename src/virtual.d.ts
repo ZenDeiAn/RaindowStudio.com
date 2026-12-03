@@ -10,6 +10,11 @@ declare module 'virtual:search-docs' {
   export default docs;
 }
 
+declare module 'virtual:search-photos' {
+  const docs: import('./lib/types').PhotoSearchDoc[];
+  export default docs;
+}
+
 declare module 'virtual:gallery-latest' {
   const data: { photos: import('./lib/types').Photo[]; total: number; albums: string[] };
   export default data;

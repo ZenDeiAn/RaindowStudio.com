@@ -459,7 +459,8 @@
         }
       ],
       "lqip": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAAAwAgCdASoQABAAA4BaJZACdAEQYdz9+BcwAAD+7z2vI+zs+k/9Rh81tJ0xOWeFZc3IdZ5Z+lOfszrGHhve7BWnmrerw199aHckSLEUan3PAEKKk88zEUdn5D0hmTKfp71MlmqtGP/hkmX9Zy8XMtj/AAA=",
-      "color": "#182848"
+      "color": "#182848",
+      "place": "Incheon, Seoul"
     },
     {
       "id": "20261203-343261",
@@ -486,7 +487,8 @@
         }
       ],
       "lqip": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAABwAgCdASoQABAAA4BaJaACdH8AgsTAKxBDpgMkAP7duBVNHFy/tn/o4STWDo15b6zeHbmgwPrhpw+FrNu5Z8AVUubDRWzs6VioYh72hfPGtpHmfZAZwTbMU/a7GYv1W5TBXxfuw9p/HELvxNLPUk2YpAAAAA==",
-      "color": "#f8f8f8"
+      "color": "#f8f8f8",
+      "place": "Incheon, Seoul"
     },
     {
       "id": "20261203-50892b",
@@ -513,7 +515,8 @@
         }
       ],
       "lqip": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAABwAgCdASoQABAAA4BaJZACdAYs3krCTFAg+7AAAP7sMekyWUeq6MIpMHNL5dvs8MXr6Yik4V10H//oZYNvXS51CXpEiXTAl9nBKJjaITwtbUu3aHiBJqC+bw29jdaoqH0dT4I5iaFe4BN8UbGaRhcAAAA=",
-      "color": "#281818"
+      "color": "#281818",
+      "place": "Incheon, Seoul"
     },
     {
       "id": "20261203-d84f8a",
@@ -540,7 +543,8 @@
         }
       ],
       "lqip": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAACwAgCdASoQABAAA4BaJbACdEf/i1tO3KV5MkFRKIAA/I3AwuvmqlumKX4cDnaUM4qj7vPyjjedRBiVPNAsCp/cN7RiuqLmbiKvdhoHKUvW0WMoub7BmgPjy33W8EPwsrxbBg4DAuwZwzOst3+P2346qscXZoB3sswrAx4SMjro4QyyfgAAAA==",
-      "color": "#0888f8"
+      "color": "#0888f8",
+      "place": "Incheon, Seoul"
     },
     {
       "id": "20261203-b95da9",
@@ -567,7 +571,8 @@
         }
       ],
       "lqip": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAABQAgCdASoQABAAA4BaJbACdAYvXsZUHk3SuwAA/Xa3SZhHQaRXdb4noJeH4x3mcj2Ay/YsfjgprpNmr3k2RitjEn1beTm7mel2xpXgJ/jl2apvE2tzxALJrJOAYO2WKdoAcxTWlqRzMGeeOOQj668sgsoAAA==",
-      "color": "#f8f8f8"
+      "color": "#f8f8f8",
+      "place": "Incheon, Seoul"
     },
     {
       "id": "20261203-65d2d4",
@@ -594,7 +599,8 @@
         }
       ],
       "lqip": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAACQAgCdASoQABAAA4BaJbACdEH/jA/+0glmg6UzgAD441i0nxWWDYyYCZmkvinFdpfocane6208iA8B2XORoRYFQbs7FM9nuYftynFgKqOhmCmxGqA3F+cyJ1kQndg/JP+gqaxAKI+/KO/0xjftphqMMb9wsd1inaswQzlsfGJNaK8IjiQTkgAA",
-      "color": "#c8d8f8"
+      "color": "#c8d8f8",
+      "place": "Incheon, Seoul"
     },
     {
       "id": "20261203-19fbf5",
@@ -621,7 +627,8 @@
         }
       ],
       "lqip": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAAAwAgCdASoQABAAA4BaJbACdLoAAnPS+jE1IAD+2iruPkBJydKw46s1UTVaUUvQrelSOvFbURQ/RpOBcTa6+Osop8Rs7mmTOFDkhzVcQ/FTNz8UxedQa+uYkB9dwibFoQi/W0rIGnDse0vko8BGWLLAAAA=",
-      "color": "#0888f8"
+      "color": "#0888f8",
+      "place": "Incheon, Seoul"
     },
     {
       "id": "20261203-9375b2",
@@ -631,7 +638,7 @@
       "album": "daily",
       "width": 1280,
       "height": 1280,
-      "takenAt": "2026-12-03T18:50:28+09:00",
+      "takenAt": "2026-11-28T13:52:28+09:00",
       "addedAt": "2026-12-03T10:16:27.834Z",
       "srcset": [
         {
@@ -648,7 +655,8 @@
         }
       ],
       "lqip": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADwAQCdASoQABAAA4BaJbACdAD0uYIwLgAA/vfGzZRMV5EMH5KE0RLPgS1r2PKOxq+z/bTXN91aiaHjwOzoQy34xijoqaCnGGiPL+H7zKDfQcCMHbf0SP8s19lhgnrCZnkbyBwP76cAAA==",
-      "color": "#080808"
+      "color": "#080808",
+      "place": "Incheon, Seoul"
     },
     {
       "id": "20261203-dc9f1f",
@@ -658,7 +666,7 @@
       "album": "daily",
       "width": 1280,
       "height": 1280,
-      "takenAt": "2026-12-03T18:50:27+09:00",
+      "takenAt": "2026-11-28T23:13:27+09:00",
       "addedAt": "2026-12-03T10:16:27.239Z",
       "srcset": [
         {
@@ -675,7 +683,35 @@
         }
       ],
       "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAACwAQCdASoQABAAA4BaJQBdgMW0O/UAAP3VrRup4r3FNps4PTJpvqLjdDXYT9bWMqYMA6CfXewHhaYU9vBP/JL2JaqYi9o82ow06WpmuVkn6zP+7vBYgjVcm5QtBjy8zrmzIfR3MUWnSwLdAAA=",
-      "color": "#d8e8e8"
+      "color": "#d8e8e8",
+      "place": "Incheon, Seoul"
     }
+  ],
+  "order": [
+    "20261203-dc9f1f",
+    "20261203-9375b2",
+    "20261203-19fbf5",
+    "20261203-65d2d4",
+    "20261203-b95da9",
+    "20261203-d84f8a",
+    "20261203-50892b",
+    "20261203-343261",
+    "20261203-023d44",
+    "20261203-be935f",
+    "20261203-646da5",
+    "20261203-7bb8e3",
+    "20261203-1383c7",
+    "20261203-c1ebd0",
+    "20261203-c89a52",
+    "20261203-14e35f",
+    "20261203-d016dc",
+    "20261203-99df6e",
+    "20261203-466c91",
+    "20261203-fde9ed",
+    "20261203-b0b057",
+    "20261203-4b5ed8",
+    "20261203-2cbe13",
+    "20261203-591398",
+    "20261203-7ea968"
   ]
 }

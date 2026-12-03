@@ -1,0 +1,114 @@
+/* Gallery photo info: tag filter row, lightbox date / place / tags, and the owner-only info editor
+   (rendered under `npm run dev` only; see src/components/GalleryMetaEditor.tsx). */
+
+/* ---------- public: tag filter chips (same .fchip style as the album chips) ---------- */
+.gal-tags { flex-basis: 100%; margin: 0; }
+.gal-tags .fchip { font-weight: 500; }
+
+/* ---------- public: lightbox info (the lightbox is always dark) ---------- */
+/* Give the stage a definite row so the photo's max-height: 100% applies; with the implicit auto row
+   a tall photo overflowed the stage and covered the caption / date / place / tags below it. */
+.lb-stage { grid-template-rows: minmax(0, 1fr); grid-template-columns: minmax(0, 1fr); }
+/* auto sizes: max-width / max-height then scale the photo with its aspect ratio (the width/height
+   attributes alone would be clamped separately, stretching the box around a letterboxed photo) */
+.lb-stage img { width: auto; height: auto; min-height: 0; justify-self: center; align-self: center; }
+.lb-meta {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 14px;
+  margin-top: 6px; font: 500 12.5px var(--font-sans); color: rgba(243, 241, 255, .7);
+}
+.lb-place { display: inline-flex; align-items: center; gap: 4px; }
+.lb-place svg { width: 14px; height: 14px; flex: none; }
+.lb-tags { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 10px 0 0; padding: 0; }
+.lb-tag {
+  display: inline-flex; align-items: center; height: 26px; padding: 0 11px; border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .2); background: rgba(255, 255, 255, .06); color: #f3f1ff;
+  font: 600 12.5px var(--font-sans);
+}
+button.lb-tag { cursor: pointer; transition: background .15s, border-color .15s; }
+button.lb-tag:hover { background: rgba(255, 255, 255, .16); border-color: rgba(255, 255, 255, .4); }
+button.lb-tag:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* ---------- owner-only info editor ---------- */
+.gmeta-bar { font-family: var(--font-sans); }
+.gmeta-check { display: inline-flex; align-items: center; gap: 7px; font: 500 12.5px var(--font-sans); color: var(--muted); cursor: pointer; }
+.gmeta input[type="checkbox"] { width: 16px; height: 16px; margin: 0; accent-color: var(--cyan); cursor: pointer; }
+
+.gmeta-bulk {
+  flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
+  padding-top: 10px; border-top: 1px solid var(--line);
+}
+.gmeta-bulk-n { font: 700 13px var(--font-sans); color: var(--cyan); }
+.gmeta-bulk-item { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.gmeta-bulk-item > svg { width: 16px; height: 16px; color: var(--muted); }
+.gmeta-bulk .gmeta-input { width: 190px; height: 34px; }
+
+.gmeta-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.gmeta-row {
+  display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 12px 18px; padding: 12px;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--card); transition: border-color .15s, box-shadow .15s;
+}
+.gmeta-row.is-sel { border-color: var(--cyan); box-shadow: inset 0 0 0 1px var(--cyan); }
+
+.gmeta-head { display: grid; grid-template-columns: auto 112px minmax(0, 1fr); align-items: start; gap: 10px; }
+.gmeta-sel { margin-top: 4px !important; }
+.gmeta-thumb { width: 112px; aspect-ratio: 1; overflow: hidden; border-radius: 8px; background: var(--bg2); }
+.gmeta-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gmeta-file { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.gmeta-name { font: 600 13px var(--font-sans); color: var(--text); overflow-wrap: anywhere; }
+.gmeta-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font: 500 11.5px var(--font-sans); color: var(--muted); overflow-wrap: anywhere; }
+.gmeta-badge { padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line); font-size: 11px; color: var(--muted); }
+.gmeta-badge.is-dirty { border-color: var(--cyan); color: var(--cyan); }
+
+.gmeta-fields { display: grid; grid-template-columns: minmax(0, 230px) minmax(0, 1fr); gap: 10px 12px; align-content: start; }
+.gmeta-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.gmeta-field.is-wide { grid-column: 1 / -1; }
+.gmeta-field > label, .gmeta-caps summary, .gmeta-cap > span { font: 600 12px var(--font-sans); color: var(--muted); }
+.gmeta-hint { font-weight: 500; color: var(--faint, var(--muted)); margin-left: 4px; }
+.gmeta-err { font: 500 12px var(--font-sans); color: var(--mag); }
+
+.gmeta-input {
+  width: 100%; height: 36px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--bg); color: var(--text); font: 400 14px var(--font-sans);
+}
+.gmeta-input:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 0 1px var(--cyan); }
+.gmeta-input.is-err { border-color: var(--mag); }
+.gmeta-input:disabled { opacity: .6; }
+
+.gmeta-tags {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 36px; padding: 4px 6px;
+  border: 1px solid var(--line); border-radius: 8px; background: var(--bg); cursor: text;
+}
+.gmeta-tags:focus-within { border-color: var(--cyan); box-shadow: 0 0 0 1px var(--cyan); }
+.gmeta-tags.is-disabled { opacity: .6; }
+.gmeta-tags input {
+  flex: 1 1 140px; min-width: 110px; height: 26px; padding: 0 4px; border: 0; outline: 0;
+  background: transparent; color: var(--text); font: 400 14px var(--font-sans);
+}
+.gmeta-chip {
+  display: inline-flex; align-items: center; gap: 1px; height: 26px; padding: 0 3px 0 10px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--bg2); color: var(--text); font: 600 12.5px var(--font-sans);
+}
+.gmeta-chip button {
+  display: grid; place-items: center; width: 20px; height: 20px; padding: 0; border: 0; border-radius: 50%;
+  background: transparent; color: var(--muted); cursor: pointer;
+}
+.gmeta-chip button svg { width: 13px; height: 13px; }
+.gmeta-chip button:hover { color: var(--text); background: var(--line); }
+.gmeta-chip button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
+
+.gmeta-caps summary { cursor: pointer; width: fit-content; }
+.gmeta-caps summary:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; border-radius: 4px; }
+.gmeta-caps-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.gmeta-cap { display: flex; flex-direction: column; gap: 4px; }
+
+@media (max-width: 860px) {
+  .gmeta-row { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .gmeta-head { grid-template-columns: auto 72px minmax(0, 1fr); }
+  .gmeta-thumb { width: 72px; }
+  .gmeta-fields, .gmeta-caps-grid { grid-template-columns: minmax(0, 1fr); }
+  .gmeta-bulk { gap: 8px; }
+  .gmeta-bulk .gmeta-input { width: auto; flex: 1 1 140px; }
+  .gmeta-bulk .gedit-btn { padding: 0 10px; }
+}

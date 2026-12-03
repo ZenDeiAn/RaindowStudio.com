@@ -79,3 +79,20 @@ export function formatShutter(exposure?: number): string | undefined {
 export function toHex(r: number, g: number, b: number): string {
   return '#' + [r, g, b].map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
 }
+
+/**
+ * Photo fields the owner edits by hand (in gallery.json directly, or with the Gallery page's dev-only
+ * editors). The media script never overwrites them: unchanged photos are skipped entirely, and on
+ * `--force` re-processing these are copied over from the existing manifest entry.
+ */
+export const HAND_EDITABLE_KEYS = ['caption', 'alt', 'featured', 'hidden', 'addedAt', 'takenAt', 'place', 'tags'] as const;
+
+type HandEditable = Partial<Record<(typeof HAND_EDITABLE_KEYS)[number], unknown>>;
+
+/** Copy the hand-editable fields of `prev` onto the freshly generated `next` (mutates and returns `next`). */
+export function keepHandEdits<T extends HandEditable>(prev: HandEditable, next: T): T {
+  for (const k of HAND_EDITABLE_KEYS) {
+    if (prev[k] !== undefined) (next as HandEditable)[k] = prev[k];
+  }
+  return next;
+}
