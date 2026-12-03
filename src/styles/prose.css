@@ -1,0 +1,49 @@
+/* ───────── Markdown post body ───────── */
+.prose { font-size: clamp(16px, 1.55vw, 17.5px); line-height: 1.85; color: color-mix(in srgb, var(--text) 88%, var(--muted)); }
+.prose > * + * { margin-top: 1.15em; }
+.prose p { margin: 0; }
+.prose h2, .prose h3 { color: var(--text); letter-spacing: -.02em; line-height: 1.25; scroll-margin-top: 90px; }
+.prose h2 { font-size: clamp(24px, 3vw, 31px); margin: 2.2em 0 0; font-weight: 700; display: flex; align-items: center; gap: 12px; }
+.prose h2::before { content: '#'; font: 600 .7em var(--font-mono); color: var(--mag); text-shadow: 0 0 12px var(--mag); }
+.prose h3 { font-size: clamp(19px, 2.2vw, 22px); margin: 1.8em 0 0; font-weight: 600; }
+.prose a { color: var(--cyan); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--cyan) 40%, transparent); text-underline-offset: 3px; transition: text-decoration-color .2s; }
+.prose a:hover { text-decoration-color: var(--cyan); }
+.prose strong { color: var(--text); font-weight: 650; }
+.prose ul, .prose ol { padding-left: 1.3em; margin: 0; }
+.prose ul > li { list-style: none; position: relative; }
+.prose ul > li::before { content: '▹'; position: absolute; left: -1.2em; color: var(--lime); }
+.prose ol > li { list-style: decimal; }
+.prose ol > li::marker { color: var(--cyan); font-family: var(--font-mono); font-size: .9em; }
+.prose li + li { margin-top: .35em; }
+.prose blockquote { margin: 0; padding: .4em 0 .4em 1.2em; border-left: 3px solid var(--mag); color: var(--muted); font-style: italic; }
+.prose hr { border: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--line), transparent); margin: 2.4em 0; }
+.prose :not(pre) > code { font: .88em var(--font-mono); padding: .15em .45em; border-radius: 6px; background: var(--card2); border: 1px solid var(--line); color: var(--lime); }
+.prose table { width: 100%; border-collapse: collapse; font-size: .92em; display: block; overflow-x: auto; }
+.prose th, .prose td { border: 1px solid var(--line); padding: .5em .8em; text-align: left; }
+.prose th { background: var(--card2); color: var(--text); }
+
+/* code blocks (Shiki dual theme: CSS variables only) */
+.prose pre.shiki { margin: 1.5em 0 0; padding: 18px 20px; border-radius: 14px; overflow-x: auto; font: 13.5px/1.7 var(--font-mono); border: 1px solid var(--line); }
+.prose pre.shiki code { font: inherit; }
+[data-theme='dark'] .shiki, [data-theme='dark'] .shiki span { color: var(--shiki-dark); background-color: var(--shiki-dark-bg); }
+[data-theme='light'] .shiki, [data-theme='light'] .shiki span { color: var(--shiki-light); background-color: var(--shiki-light-bg); }
+[data-theme='dark'] .prose pre.shiki { box-shadow: 0 0 40px -18px color-mix(in srgb, var(--mag) 60%, transparent); }
+
+/* figures & images */
+.prose .md-figure { margin: 1.8em 0 0; }
+.prose .md-figure img, .prose img.md-img { width: 100%; height: auto; border-radius: 14px; background-size: cover; cursor: zoom-in; }
+.prose .md-figure a img { cursor: pointer; transition: transform .3s, box-shadow .3s; }
+.prose .md-figure a:hover img { transform: translateY(-3px); box-shadow: 0 20px 50px -20px color-mix(in srgb, var(--cyan) 70%, transparent); }
+.prose figcaption { margin-top: 10px; text-align: center; font: 500 12.5px var(--font-mono); color: var(--faint); }
+.prose .md-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 1.4em; }
+.prose .md-gallery .md-figure { margin: 0; }
+.prose .md-gallery img { aspect-ratio: 1; object-fit: cover; border-radius: 10px; }
+.prose .md-gallery figcaption { display: none; }
+@media (max-width: 640px) { .prose .md-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; } }
+
+/* callouts */
+.prose .md-callout { padding: 14px 18px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--cyan) 40%, var(--line)); background: color-mix(in srgb, var(--cyan) 7%, transparent); font-size: .95em; }
+.prose .md-callout > * + * { margin-top: .5em; }
+.prose .md-callout-title { font: 700 12px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--cyan); }
+.prose .md-warn { border-color: color-mix(in srgb, #ffb020 50%, var(--line)); background: color-mix(in srgb, #ffb020 8%, transparent); }
+.prose .md-warn .md-callout-title { color: #ffb020; }

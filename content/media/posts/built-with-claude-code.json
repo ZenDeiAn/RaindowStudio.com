@@ -1,0 +1,34 @@
+{
+  "collection": "posts/built-with-claude-code",
+  "updatedAt": "2026-12-03T11:43:09.550Z",
+  "photos": [
+    {
+      "id": "20261203-f3db65",
+      "hash": "f3db65125e7e",
+      "key": "cover",
+      "source": "cover.png",
+      "album": "daily",
+      "width": 1600,
+      "height": 1000,
+      "takenAt": "2026-12-03T11:42:44.498Z",
+      "addedAt": "2026-12-03T11:43:09.549Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/built-with-claude-code/20261203-f3db65-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/posts/built-with-claude-code/20261203-f3db65-960.webp"
+        },
+        {
+          "w": 1600,
+          "src": "/media/posts/built-with-claude-code/20261203-f3db65-1600.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAAAwAgCdASoQAAoAA4BaJbACdAECljFwL/eqAAD+cHsSzK2bgKT+Y4lQMORYujnyW/chF7FEl7wVl5ADT9lqPyeDtaSmk2AA",
+      "color": "#a828a8",
+      "og": "/media/posts/built-with-claude-code/20261203-f3db65-og.jpg"
+    }
+  ]
+}

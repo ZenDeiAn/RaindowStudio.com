@@ -1,0 +1,384 @@
+// Node-only content core: reads Markdown posts + media manifests, validates frontmatter,
+// renders Markdown to HTML at build time. Used by the Vite plugin and by scripts/postbuild.ts.
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import rehypeShiki from '@shikijs/rehype';
+import matter from 'gray-matter';
+import type { Element, ElementContent, Root as HastRoot } from 'hast';
+import { toString as hastToString } from 'hast-util-to-string';
+import type { Root as MdastRoot, Paragraph, Text } from 'mdast';
+import rehypeSlug from 'rehype-slug';
+import rehypeStringify from 'rehype-stringify';
+import remarkDirective from 'remark-directive';
+import remarkGfm from 'remark-gfm';
+import remarkParse from 'remark-parse';
+import remarkRehype from 'remark-rehype';
+import { unified } from 'unified';
+import { SKIP, visit } from 'unist-util-visit';
+import type { VFile } from 'vfile';
+import { z } from 'zod';
+import { slugKey } from '../scripts/media-lib.ts';
+import {
+  LANGS,
+  POST_CATEGORIES,
+  type Lang,
+  type MediaManifest,
+  type Photo,
+  type PostBody,
+  type PostMeta,
+  type SearchDoc,
+  type TocItem,
+} from '../src/lib/types.ts';
+
+export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+export const POSTS_DIR = path.join(ROOT, 'content/posts');
+export const MEDIA_DIR = path.join(ROOT, 'content/media');
+
+// ---------------------------------------------------------------- media
+export function loadManifest(collection: string): MediaManifest | null {
+  const file = path.join(MEDIA_DIR, `${collection}.json`);
+  if (!existsSync(file)) return null;
+  return JSON.parse(readFileSync(file, 'utf8')) as MediaManifest;
+}
+
+export function findPhoto(manifest: MediaManifest | null, ref: string): Photo | undefined {
+  if (!manifest) return undefined;
+  const base = ref.split(/[\\/]/).pop() ?? ref;
+  const key = slugKey(base);
+  return manifest.photos.find((p) => p.key === key || p.id === base);
+}
+
+// ---------------------------------------------------------------- frontmatter
+const dateLike = z
+  .union([z.string(), z.date()])
+  .transform((v) => (v instanceof Date ? v.toISOString().slice(0, 10) : v.trim()))
+  .refine((v) => /^\d{4}-\d{2}-\d{2}$/.test(v), 'must be a date like 2025-12-05');
+
+const frontmatterSchema = z
+  .object({
+    title: z.string().min(1, 'title is required'),
+    summary: z.string().min(1, 'summary is required'),
+    date: dateLike.optional(),
+    updated: dateLike.optional(),
+    category: z.enum(POST_CATEGORIES).optional(),
+    tags: z.array(z.union([z.string(), z.number()]).transform(String)).optional(),
+    cover: z.string().optional(),
+    draft: z.boolean().optional(),
+    legacyIds: z.array(z.union([z.string(), z.number()]).transform(String)).optional(),
+  })
+  .strict();
+
+export type Frontmatter = z.infer<typeof frontmatterSchema>;
+
+export interface PostFile {
+  slug: string;
+  lang: Lang;
+  file: string;
+  data: Frontmatter;
+  body: string;
+}
+
+export class ContentError extends Error {}
+
+function readPostFile(slug: string, lang: Lang, file: string): PostFile {
+  const raw = readFileSync(file, 'utf8');
+  const parsed = matter(raw);
+  const result = frontmatterSchema.safeParse(parsed.data);
+  if (!result.success) {
+    const issues = result.error.issues.map((i) => `  - ${i.path.join('.') || '(root)'}: ${i.message}`).join('\n');
+    throw new ContentError(`Invalid frontmatter in ${path.relative(ROOT, file)}:\n${issues}`);
+  }
+  return { slug, lang, file, data: result.data, body: parsed.content };
+}
+
+export function listPostFiles(): PostFile[] {
+  if (!existsSync(POSTS_DIR)) return [];
+  const out: PostFile[] = [];
+  for (const slug of readdirSync(POSTS_DIR)) {
+    const dir = path.join(POSTS_DIR, slug);
+    if (!statSync(dir).isDirectory() || slug.startsWith('_')) continue;
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
+      throw new ContentError(`Post folder "${slug}" must be lowercase letters, digits and dashes (it becomes the URL).`);
+    }
+    for (const lang of LANGS) {
+      const file = path.join(dir, `${lang}.md`);
+      if (existsSync(file)) out.push(readPostFile(slug, lang, file));
+    }
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------- reading time / text
+const CJK = /[ㄱ-ㆎ가-힣㐀-鿿豈-﫿]/g;
+export function readingMinutes(text: string): number {
+  const cjk = (text.match(CJK) ?? []).length;
+  const words = text.replace(CJK, ' ').split(/\s+/).filter((w) => /[a-z0-9]/i.test(w)).length;
+  return Math.max(1, Math.round(cjk / 500 + words / 200));
+}
+
+// ---------------------------------------------------------------- markdown
+interface RenderData {
+  slug: string;
+  manifest: MediaManifest | null;
+  source: string;
+  toc?: TocItem[];
+  images?: Photo[];
+  text?: string;
+}
+
+const CONTAINERS: Record<string, string> = { gallery: 'md-gallery', note: 'md-callout md-note', warn: 'md-callout md-warn' };
+
+/** :::gallery / :::note / :::warn containers; unknown directives fall back to plain text. */
+function remarkContainers() {
+  return (tree: MdastRoot) => {
+    visit(tree, (node, index, parent) => {
+      if (node.type === 'containerDirective') {
+        const cls = CONTAINERS[node.name];
+        if (!cls) return;
+        const data = (node.data ??= {});
+        data.hName = 'div';
+        data.hProperties = { className: cls.split(' ') };
+        // :::note[Title] → first paragraph flagged as directiveLabel
+        const first = node.children[0] as Paragraph | undefined;
+        if (first?.type === 'paragraph' && (first.data as { directiveLabel?: boolean } | undefined)?.directiveLabel) {
+          first.data = { ...first.data, hName: 'p', hProperties: { className: ['md-callout-title'] } };
+        }
+        return;
+      }
+      if ((node.type === 'textDirective' || node.type === 'leafDirective') && parent && index !== undefined) {
+        // e.g. "Note:something" or "12:30" must stay text
+        const text: Text = { type: 'text', value: `${node.type === 'leafDirective' ? '::' : ':'}${node.name}` };
+        const children = (node.children ?? []) as Text[];
+        parent.children.splice(index, 1, text, ...(children as never[]));
+        return [SKIP, index + 1];
+      }
+    });
+  };
+}
+
+function isElement<T extends string>(n: unknown, tag?: T): n is Element & { tagName: T } {
+  return !!n && (n as Element).type === 'element' && (!tag || (n as Element).tagName === tag);
+}
+
+function srcsetAttr(p: Photo) {
+  return p.srcset.map((s) => `${s.src} ${s.w}w`).join(', ');
+}
+
+function pickSrc(p: Photo, target = 960) {
+  return [...p.srcset].sort((a, b) => Math.abs(a.w - target) - Math.abs(b.w - target))[0].src;
+}
+
+function rehypePostImages() {
+  return (tree: HastRoot, file: VFile) => {
+    const data = file.data as unknown as RenderData;
+    const images: Photo[] = [];
+
+    const upgrade = (img: Element) => {
+      const src = String(img.properties.src ?? '');
+      if (/^(https?:)?\/\//.test(src) || src.startsWith('/') || src.startsWith('data:')) {
+        img.properties.loading = 'lazy';
+        img.properties.decoding = 'async';
+        return;
+      }
+      const photo = findPhoto(data.manifest, src);
+      if (!photo) {
+        throw new ContentError(
+          `Image "${src}" in ${data.source} was not found in content/media/posts/${data.slug}.json.\n` +
+            `  → Add the photo to the collection in media.config.ts and run "npm run photos".`,
+        );
+      }
+      images.push(photo);
+      const alt = String(img.properties.alt ?? '');
+      img.properties = {
+        src: pickSrc(photo),
+        srcSet: srcsetAttr(photo),
+        sizes: '(max-width: 820px) 100vw, 760px',
+        width: photo.width,
+        height: photo.height,
+        alt,
+        loading: 'lazy',
+        decoding: 'async',
+        className: ['md-img'],
+        dataPhotoId: photo.id,
+        style: `background-color:${photo.color};background-image:url(${photo.lqip})`,
+        ...(img.properties.title ? { title: img.properties.title } : {}),
+      };
+    };
+
+    const figureFor = (child: Element): Element => {
+      const img = isElement(child, 'img') ? child : (child.children.find((c) => isElement(c, 'img')) as Element);
+      const caption = img?.properties.title ? String(img.properties.title) : '';
+      if (img) delete img.properties.title;
+      const kids: ElementContent[] = [child];
+      if (caption) kids.push({ type: 'element', tagName: 'figcaption', properties: {}, children: [{ type: 'text', value: caption }] });
+      return { type: 'element', tagName: 'figure', properties: { className: ['md-figure'] }, children: kids };
+    };
+
+    visit(tree, 'element', (node, index, parent) => {
+      // gallery container: flatten every image into figures
+      if (node.tagName === 'div' && (node.properties.className as string[] | undefined)?.includes('md-gallery')) {
+        const found: Element[] = [];
+        visit(node, 'element', (n) => {
+          if (n.tagName === 'img') found.push(n);
+        });
+        found.forEach(upgrade);
+        node.children = found.map((img) => figureFor(img));
+        return SKIP;
+      }
+      if (node.tagName === 'img') {
+        upgrade(node);
+        return;
+      }
+      // a paragraph that only holds one image (optionally wrapped in a link) becomes a <figure>
+      if (node.tagName === 'p' && parent && index !== undefined) {
+        const meaningful = node.children.filter((c) => !(c.type === 'text' && !c.value.trim()));
+        const only = meaningful[0];
+        if (meaningful.length === 1 && (isElement(only, 'img') || (isElement(only, 'a') && only.children.some((c) => isElement(c, 'img'))))) {
+          visit(only, 'element', (n) => {
+            if (n.tagName === 'img') upgrade(n);
+          });
+          parent.children[index] = figureFor(only as Element);
+          return SKIP;
+        }
+      }
+    });
+    data.images = images;
+  };
+}
+
+function rehypeExternalLinks() {
+  return (tree: HastRoot) => {
+    visit(tree, 'element', (node) => {
+      if (node.tagName !== 'a') return;
+      const href = String(node.properties.href ?? '');
+      if (/^https?:\/\//.test(href) && !href.includes('raindowstudio.com')) {
+        node.properties.target = '_blank';
+        node.properties.rel = ['noopener', 'noreferrer'];
+      }
+    });
+  };
+}
+
+function rehypeCollect() {
+  return (tree: HastRoot, file: VFile) => {
+    const data = file.data as unknown as RenderData;
+    const toc: TocItem[] = [];
+    visit(tree, 'element', (node) => {
+      if ((node.tagName === 'h2' || node.tagName === 'h3') && node.properties.id) {
+        toc.push({ id: String(node.properties.id), text: hastToString(node), depth: node.tagName === 'h2' ? 2 : 3 });
+      }
+    });
+    data.toc = toc;
+    data.text = hastToString(tree).replace(/\s+/g, ' ').trim();
+  };
+}
+
+let processorPromise: ReturnType<typeof createProcessor> | null = null;
+function createProcessor() {
+  return unified()
+    .use(remarkParse)
+    .use(remarkGfm)
+    .use(remarkDirective)
+    .use(remarkContainers)
+    .use(remarkRehype)
+    .use(rehypeSlug)
+    .use(rehypeShiki, {
+      themes: { light: 'github-light', dark: 'github-dark-default' },
+      defaultColor: false,
+      fallbackLanguage: 'text',
+      addLanguageClass: true,
+    })
+    .use(rehypePostImages)
+    .use(rehypeExternalLinks)
+    .use(rehypeCollect)
+    .use(rehypeStringify);
+}
+
+export interface Rendered extends PostBody {
+  text: string;
+}
+
+const renderCache = new Map<string, Rendered>();
+
+export async function renderPost(pf: PostFile): Promise<Rendered> {
+  const manifest = loadManifest(`posts/${pf.slug}`);
+  const cacheKey = `${pf.file}\n${pf.body}\n${manifest?.updatedAt ?? ''}`;
+  const hit = renderCache.get(cacheKey);
+  if (hit) return hit;
+  processorPromise ??= createProcessor();
+  const data: RenderData = { slug: pf.slug, manifest, source: path.relative(ROOT, pf.file) };
+  const file = await processorPromise.process({ value: pf.body, data: data as never });
+  const out: Rendered = { html: String(file), toc: data.toc ?? [], images: data.images ?? [], text: data.text ?? '' };
+  renderCache.set(cacheKey, out);
+  return out;
+}
+
+// ---------------------------------------------------------------- posts index
+export interface LoadedPosts {
+  metas: PostMeta[];
+  files: PostFile[];
+}
+
+export async function loadPosts({ includeDrafts }: { includeDrafts: boolean }): Promise<LoadedPosts> {
+  const files = listPostFiles();
+  const bySlug = new Map<string, PostFile[]>();
+  for (const f of files) bySlug.set(f.slug, [...(bySlug.get(f.slug) ?? []), f]);
+
+  const metas: PostMeta[] = [];
+  for (const [slug, versions] of bySlug) {
+    const base = versions[0]; // LANGS order: ko → en → zh
+    const d = base.data;
+    if (!d.date) throw new ContentError(`${path.relative(ROOT, base.file)}: "date" is required in the main language file.`);
+    const draft = d.draft ?? false;
+    if (draft && !includeDrafts) continue;
+
+    let cover: Photo | undefined;
+    if (d.cover) {
+      cover = findPhoto(loadManifest(`posts/${slug}`), d.cover);
+      if (!cover) throw new ContentError(`${path.relative(ROOT, base.file)}: cover "${d.cover}" not found in content/media/posts/${slug}.json`);
+    }
+
+    const meta: PostMeta = {
+      slug,
+      date: d.date,
+      updated: d.updated,
+      category: d.category ?? 'life',
+      tags: d.tags ?? [],
+      cover,
+      draft,
+      legacyIds: d.legacyIds ?? [],
+      baseLang: base.lang,
+      langs: versions.map((v) => v.lang),
+      versions: {},
+    };
+    for (const v of versions) {
+      const rendered = await renderPost(v);
+      meta.versions[v.lang] = { lang: v.lang, title: v.data.title, summary: v.data.summary, readingMinutes: readingMinutes(rendered.text) };
+    }
+    metas.push(meta);
+  }
+  metas.sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
+  const visible = new Set(metas.map((m) => m.slug));
+  return { metas, files: files.filter((f) => visible.has(f.slug)) };
+}
+
+export async function buildSearchDocs(loaded: LoadedPosts): Promise<SearchDoc[]> {
+  const docs: SearchDoc[] = [];
+  for (const f of loaded.files) {
+    const meta = loaded.metas.find((m) => m.slug === f.slug)!;
+    const r = await renderPost(f);
+    docs.push({
+      id: `${f.slug}:${f.lang}`,
+      type: 'post',
+      slug: f.slug,
+      lang: f.lang,
+      title: f.data.title,
+      summary: f.data.summary,
+      tags: meta.tags.join(' '),
+      text: r.text.slice(0, 6000),
+      date: meta.date,
+    });
+  }
+  return docs;
+}

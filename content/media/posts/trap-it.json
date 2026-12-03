@@ -1,0 +1,26 @@
+{
+  "collection": "posts/trap-it",
+  "updatedAt": "2026-12-03T10:17:58.945Z",
+  "photos": [
+    {
+      "id": "20261203-2bd5ca",
+      "hash": "2bd5cacfb1b7",
+      "key": "trapit-banner",
+      "source": "trapit-banner.png",
+      "album": "daily",
+      "width": 1024,
+      "height": 500,
+      "takenAt": "2026-12-03T10:14:11.325Z",
+      "addedAt": "2026-12-03T10:16:54.458Z",
+      "srcset": [
+        {
+          "w": 1024,
+          "src": "/media/posts/trap-it/20261203-2bd5ca-1024.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQAQCdASoQAAgAA4BaJbAC7ADvt9jdOAD+29HwfuNLeAt+P7oT232z9KK68k6EIEu0Pp+/uuKwzmfl+G2/CdxhU9e3XORLMJxkQKbYUSnLE91HaBvSJWlvF6kKwZlJb9RS0Fkgzz+AAA==",
+      "color": "#383838",
+      "og": "/media/posts/trap-it/20261203-2bd5ca-og.jpg"
+    }
+  ]
+}

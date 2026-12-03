@@ -1,0 +1,91 @@
+{
+  "collection": "avatar",
+  "updatedAt": "2026-12-03T10:17:25.299Z",
+  "photos": [
+    {
+      "id": "20261203-558f5b",
+      "hash": "558f5be81834",
+      "key": "avatar-03-negative",
+      "source": "avatar-03-negative.jpg",
+      "album": "daily",
+      "width": 1280,
+      "height": 1280,
+      "takenAt": "2026-12-03T09:57:44.909Z",
+      "addedAt": "2026-12-03T10:16:26.537Z",
+      "srcset": [
+        {
+          "w": 256,
+          "src": "/media/avatar/20261203-558f5b-256.webp"
+        },
+        {
+          "w": 512,
+          "src": "/media/avatar/20261203-558f5b-512.webp"
+        },
+        {
+          "w": 1024,
+          "src": "/media/avatar/20261203-558f5b-1024.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAQAgCdASoQABAAA4BaJbACdAD6RYy9OExAAP61OL5d+RAtggJhNjKpe3N+QxG34uncWMzD+ye24hZNLPuaxVoYzsfOQCMzCuiZuDAyWzpKAAAA",
+      "color": "#f8f8f8",
+      "og": "/media/avatar/20261203-558f5b-og.jpg",
+      "hidden": true
+    },
+    {
+      "id": "20261203-f10e6a",
+      "hash": "f10e6a7bbf02",
+      "key": "avatar-02-shadow",
+      "source": "avatar-02-shadow.jpg",
+      "album": "daily",
+      "width": 1280,
+      "height": 1280,
+      "takenAt": "2026-12-03T09:57:44.897Z",
+      "addedAt": "2026-12-03T10:16:26.178Z",
+      "srcset": [
+        {
+          "w": 256,
+          "src": "/media/avatar/20261203-f10e6a-256.webp"
+        },
+        {
+          "w": 512,
+          "src": "/media/avatar/20261203-f10e6a-512.webp"
+        },
+        {
+          "w": 1024,
+          "src": "/media/avatar/20261203-f10e6a-1024.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAwAgCdASoQABAAA4BaJagCdH8AF/uQtKIcAAD+3pI8mRU9BJXwR/TOuYVVX3f+P0ATvW6u3KoR2NuluU+diBNRCXTg82LFmDMT8Ew90Xk3rPow2tRyVvktpg2yIAAA",
+      "color": "#282838",
+      "og": "/media/avatar/20261203-f10e6a-og.jpg"
+    },
+    {
+      "id": "20261203-fc3e4f",
+      "hash": "fc3e4f050761",
+      "key": "avatar-01-camera",
+      "source": "avatar-01-camera.jpg",
+      "album": "daily",
+      "width": 1088,
+      "height": 1088,
+      "takenAt": "2026-12-03T09:57:44.887Z",
+      "addedAt": "2026-12-03T10:16:25.686Z",
+      "srcset": [
+        {
+          "w": 256,
+          "src": "/media/avatar/20261203-fc3e4f-256.webp"
+        },
+        {
+          "w": 512,
+          "src": "/media/avatar/20261203-fc3e4f-512.webp"
+        },
+        {
+          "w": 1024,
+          "src": "/media/avatar/20261203-fc3e4f-1024.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADQAQCdASoQABAAA4BaJQBdgBjdT0wAAAD+3XjvEOVhg5Uyw9hSqmdcmrXwgIFaAjcR2BitV18ZXb2F720RV+SRB8RGAAAA",
+      "color": "#080808",
+      "og": "/media/avatar/20261203-fc3e4f-og.jpg"
+    }
+  ]
+}

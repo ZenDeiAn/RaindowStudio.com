@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local Netlify folder
+.netlify
+
+# Original photos (only optimized WebP in public/media is committed)
+media-src/
+.tmp/

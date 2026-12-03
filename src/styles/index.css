@@ -1,0 +1,41 @@
+@import 'tailwindcss';
+/* Our component CSS lives in the "components" layer: it overrides Tailwind's preflight,
+   while Tailwind utilities (used mostly in widgets) can still override it. */
+@import './neon.css' layer(components);
+@import './site.css' layer(components);
+@import './prose.css' layer(components);
+@import './widgets.css' layer(components);
+@import './fx.css' layer(components);
+@import './gallery-edit.css' layer(components);
+@import './clean.css' layer(components);
+
+/* Design tokens exposed to Tailwind utilities (text-muted, bg-card, border-line, text-cyan …) */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg2: var(--bg2);
+  --color-card: var(--card);
+  --color-card2: var(--card2);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-mag: var(--mag);
+  --color-cyan: var(--cyan);
+  --color-lime: var(--lime);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+:root {
+  --font-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Segoe UI', 'Malgun Gothic', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'D2Coding', ui-monospace, 'Cascadia Mono', Consolas, 'Pretendard Variable', monospace;
+}
+/* Chinese: Pretendard only covers a subset of Han characters, so use the system CJK font for consistent glyphs */
+:root:lang(zh) {
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', 'Source Han Sans SC', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace;
+}
+:root:lang(ko) body { word-break: keep-all; overflow-wrap: anywhere; }
+
+/* animatable angle used by the rotating neon borders (must be top-level, outside layers) */
+@property --a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }

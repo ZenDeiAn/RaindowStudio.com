@@ -1,0 +1,681 @@
+{
+  "collection": "gallery",
+  "updatedAt": "2026-12-03T10:17:44.671Z",
+  "photos": [
+    {
+      "id": "20261203-7ea968",
+      "hash": "7ea96817dd92",
+      "key": "image-20261203185103-84-12",
+      "source": "Image_20261203185103_84_12.jpg",
+      "album": "daily",
+      "width": 1280,
+      "height": 1280,
+      "takenAt": "2026-12-03T18:51:03+09:00",
+      "addedAt": "2026-12-03T10:16:41.249Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/gallery/20261203-7ea968-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/gallery/20261203-7ea968-960.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/gallery/20261203-7ea968-1280.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAAAQAgCdASoQABAAA4BaJbACdAYv1LuNBbHQAP6JlZHDjgM3+snTEiSm2v6PI26YGYgTXLSodGMPbVQ/bMqnadLXjjNCfx7BPx7Is1g7v31uQpQAIUfQE/s9ulxR2iLb6ymE3WtjXJ7OAAAA",
+      "color": "#080808"
+    },
+    {
+      "id": "20261203-591398",
+      "hash": "59139826cdc1",
+      "key": "image-20261203185102-83-12",
+      "source": "Image_20261203185102_83_12.jpg",
+      "album": "daily",
+      "width": 1280,
+      "height": 1280,
+      "takenAt": "2026-12-03T18:51:02+09:00",
+      "addedAt": "2026-12-03T10:16:40.652Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/gallery/20261203-591398-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/gallery/20261203-591398-960.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/gallery/20261203-591398-1280.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAABQAgCdASoQABAAA4BaJYgCdAYtVm4yf7BOmHgA/gGz0SR2Oh/H/b+GaKKuA/E/evm4BThGzW5J2TR9et/C7Nuq14blo4Y9qlpQAukqfl1oURzHiKxqwiwX7A9IOAricCz0bR7uCs2LK5Y6zNby/LINnA3tH6DdsPBMUNcEl/dkukOogcKS/xkMxpUoAA==",
+      "color": "#180808"
+    },
+    {
+      "id": "20261203-2cbe13",
+      "hash": "2cbe13e419bd",
+      "key": "image-20261203185102-82-12",
+      "source": "Image_20261203185102_82_12.jpg",
+      "album": "daily",
+      "width": 1280,
+      "height": 1280,
+      "takenAt": "2026-12-03T18:51:02+09:00",
+      "addedAt": "2026-12-03T10:16:40.077Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/gallery/20261203-2cbe13-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/gallery/20261203-2cbe13-960.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/gallery/20261203-2cbe13-1280.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAABQAgCdASoQABAAA4BaJZgCsAYubwe4YytUQsAA/vI+KW5cK88OR6gm+GG9xP5vHjyFTG/FslhdM8w32dextpQGZnpYscAQdTlVf5EdhkNDXuRY7FZLlkoHyHcz+WbkM/5rx5MnolU9d/rY+lGAYHVuqGC1wIy2PMoAAA==",
+      "color": "#f8f8f8"
+    },
+    {
+      "id": "20261203-4b5ed8",
+      "hash": "4b5ed8689251",
+      "key": "image-20261203185101-81-12",
+      "source": "Image_20261203185101_81_12.jpg",
+      "album": "daily",
+      "width": 1280,
+      "height": 1280,
+      "takenAt": "2026-12-03T18:51:01+09:00",
+      "addedAt": "2026-12-03T10:16:39.464Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/gallery/20261203-4b5ed8-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/gallery/20261203-4b5ed8-960.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/gallery/20261203-4b5ed8-1280.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAwAgCdASoQABAAA4BaJYgCdAEUt+mDVK5MFAD5etz4fqxwTuanLFfmdFm7ZqLZbi+mHYXVlOV2nDBTw30dJOQ+VoZzElz6CRqtL0RigPqSrPbZI2xslUdr8AA=",
+      "color": "#f8f8f8"
+    },
+    {
+      "id": "20261203-b0b057",
+      "hash": "b0b057cf8588",
+      "key": "image-20261203185100-80-12",
+      "source": "Image_20261203185100_80_12.jpg",
+      "album": "daily",
+      "width": 1280,
+      "height": 1280,
+      "takenAt": "2026-12-03T18:51:00+09:00",
+      "addedAt": "2026-12-03T10:16:38.784Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/gallery/20261203-b0b057-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/gallery/20261203-b0b057-960.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/gallery/20261203-b0b057-1280.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAACQAgCdASoQABAAA4BaJZACdAdwLfwzTwSvysbdQAD6noLL09uh0Nat31mPqskTVgu+6lBAu1SfRvgZp0GQjVgAKFMbBbPdD3mKbwGmwYRjtiidv07fnRtdAhUp3PDR3uZjpaa+qcqzKFYhBwAAAA==",
+      "color": "#f8f8f8"
+    },
+    {
+      "id": "20261203-fde9ed",
+      "hash": "fde9ed99ef14",
+      "key": "image-20261203185059-79-12",
+      "source": "Image_20261203185059_79_12.jpg",
+      "album": "daily",
+      "width": 1280,
+      "height": 1280,
+      "takenAt": "2026-12-03T18:50:59+09:00",
+      "addedAt": "2026-12-03T10:16:38.116Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/gallery/20261203-fde9ed-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/gallery/20261203-fde9ed-960.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/gallery/20261203-fde9ed-1280.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAwAgCdASoQABAAA4BaJYgCdAYwTt/RDuMKyAD5N0a42Vfq04pNuMUSbTukWxtGq8LsfawUbO+d++gbluCw4c70UQRhpr9NWX7YTjuvYq0Nxusi5w5AenwLYipX4GKuXEWqXmbW0AA=",
+      "color": "#f8f8f8"
+    },
+    {
+      "id": "20261203-466c91",
+      "hash": "466c917d3c1b",
+      "key": "image-20261203185058-78-12",
+      "source": "Image_20261203185058_78_12.jpg",
+      "album": "daily",
+      "width": 1280,
+      "height": 1280,
+      "takenAt": "2026-12-03T18:50:58+09:00",
+      "addedAt": "2026-12-03T10:16:37.445Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/gallery/20261203-466c91-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/gallery/20261203-466c91-960.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/gallery/20261203-466c91-1280.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAAAwAgCdASoQABAAA4BaJbACdAYuHvPgDoPveAD2QOKkegjCNl3B0z+XvouZcgnKiec7V3BxUu0ibO48Rog4psC66dhnU5aI1lVzufRnNK7SUPpLXm+BYVJoS41tqa0o7qHzX/IeYM89hNvD5/sP0m9jnCEP7wNP7edEwubcYzgkAA==",
+      "color": "#f8c898"
+    },
+    {
+      "id": "20261203-99df6e",
+      "hash": "99df6ee6707f",
+      "key": "image-20261203185058-77-12",
+      "source": "Image_20261203185058_77_12.jpg",
+      "album": "daily",
+      "width": 1280,
+      "height": 1280,
+      "takenAt": "2026-12-03T18:50:58+09:00",
+      "addedAt": "2026-12-03T10:16:36.920Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/gallery/20261203-99df6e-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/gallery/20261203-99df6e-960.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/gallery/20261203-99df6e-1280.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAAAwAgCdASoQABAAA4BaJYwCdAYsPgbH7gToAADOPxWJGYjV/C8nhtp5cS65TPsPg/j5lR79ZYhT+ObvtdD6dDVzawwxKxIBZmSIKPwB378MRl3DhN+nZg+g8p1TkQojWwvlEiRAAJ6LcJQvm9fz+miIVCZMeRwBLW4/N7SxXkd3rq9IAwAAAA==",
+      "color": "#f8f8f8"
+    },
+    {
+      "id": "20261203-d016dc",
+      "hash": "d016dcc1dfa3",
+      "key": "image-20261203185057-76-12",
+      "source": "Image_20261203185057_76_12.jpg",
+      "album": "daily",
+      "width": 1280,
+      "height": 1280,
+      "takenAt": "2026-12-03T18:50:57+09:00",
+      "addedAt": "2026-12-03T10:16:36.339Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/gallery/20261203-d016dc-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/gallery/20261203-d016dc-960.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/gallery/20261203-d016dc-1280.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAACwAQCdASoQABAAA4BaJZACw7Co3uNgAPlykTdeS4wfgY/sH1X1GwxTyLkNqQ6dvwMZLpJLjgmOV8On0uJ0F5LzQG/Y/0p2EAA=",
+      "color": "#384848"
+    },
+    {
+      "id": "20261203-14e35f",
+      "hash": "14e35fb4bf74",
+      "key": "image-20261203185056-75-12",
+      "source": "Image_20261203185056_75_12.jpg",
+      "album": "daily",
+      "width": 1280,
+      "height": 1280,
+      "takenAt": "2026-12-03T18:50:56+09:00",
+      "addedAt": "2026-12-03T10:16:35.668Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/gallery/20261203-14e35f-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/gallery/20261203-14e35f-960.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/gallery/20261203-14e35f-1280.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAQAgCdASoQABAAA4BaJZgCdADdSocPQgKAAP66XSK8zbVfmIWCpx0X7LugWRsT902SPsuc9zOCDdCGzQ/NOYUS0itTmxiQMtUz6edmQ6J0xxgxWzvj6zrwYnnIuBZ1JluzPCgAAAA=",
+      "color": "#181818"
+    },
+    {
+      "id": "20261203-c89a52",
+      "hash": "c89a5213b946",
+      "key": "image-20261203185055-74-12",
+      "source": "Image_20261203185055_74_12.jpg",
+      "album": "daily",
+      "width": 1280,
+      "height": 1280,
+      "takenAt": "2026-12-03T18:50:55+09:00",
+      "addedAt": "2026-12-03T10:16:35.019Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/gallery/20261203-c89a52-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/gallery/20261203-c89a52-960.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/gallery/20261203-c89a52-1280.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAAAQAgCdASoQABAAA4BaJbACdADv0X14ZvPAAPz81ysxko685rNcguBiRK+sHxHPcloy4QBwYlJY5Z13GVD2G9ZpqBSSea1RZ4g/qA5Q9Fyu0fa+FOaqW2mpVHaEVl18uk05ZQqx1rnwdrAvsG076oYQq3+zktnhtvuh6y3fFcAAAA==",
+      "color": "#1888e8"
+    },
+    {
+      "id": "20261203-c1ebd0",
+      "hash": "c1ebd0ee3962",
+      "key": "image-20261203185054-73-12",
+      "source": "Image_20261203185054_73_12.jpg",
+      "album": "daily",
+      "width": 1280,
+      "height": 1280,
+      "takenAt": "2026-12-03T18:50:54+09:00",
+      "addedAt": "2026-12-03T10:16:34.414Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/gallery/20261203-c1ebd0-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/gallery/20261203-c1ebd0-960.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/gallery/20261203-c1ebd0-1280.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADQAQCdASoQABAAA4BaJYgAAuUrFpW4IAD++Q5tih2HYCDWTXtTdX7ycoJFUcmaMMsuB16Z754nE+FeHiv0sckOA0tYDeft6wtL6Ly19mcvPhhQVzO5QAAA",
+      "color": "#080808"
+    },
+    {
+      "id": "20261203-1383c7",
+      "hash": "1383c776c54f",
+      "key": "image-20261203185053-72-12",
+      "source": "Image_20261203185053_72_12.jpg",
+      "album": "daily",
+      "width": 1116,
+      "height": 1116,
+      "takenAt": "2026-12-03T18:50:53+09:00",
+      "addedAt": "2026-12-03T10:16:33.865Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/gallery/20261203-1383c7-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/gallery/20261203-1383c7-960.webp"
+        },
+        {
+          "w": 1116,
+          "src": "/media/gallery/20261203-1383c7-1116.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAAAwAgCdASoQABAAA4BaJQBOj+AC/xuPeYdiAAD+w0cZd8jmvCLQzlBc+6ea+/i0N6JGSv1LzSY674vNQMICNGrsCBHMVYwIGzAAAA==",
+      "color": "#a8b8d8"
+    },
+    {
+      "id": "20261203-7bb8e3",
+      "hash": "7bb8e3a2736f",
+      "key": "image-20261203185038-53-12",
+      "source": "Image_20261203185038_53_12.jpg",
+      "album": "daily",
+      "width": 1920,
+      "height": 1280,
+      "takenAt": "2026-12-03T18:50:38+09:00",
+      "addedAt": "2026-12-03T10:16:33.463Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/gallery/20261203-7bb8e3-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/gallery/20261203-7bb8e3-960.webp"
+        },
+        {
+          "w": 1600,
+          "src": "/media/gallery/20261203-7bb8e3-1600.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADwAQCdASoQAAsAA4BaJagCdAEHN6D15AAA/uILgFjJJoWSW51LNvPKpcrMfp4QUbI5zpsBWqXHmomCAzAaxTSJsPjpAXG+d5Ox5bUezfAWxuLs4GIpBm+o/9DiE2KAAAA=",
+      "color": "#e8d8b8"
+    },
+    {
+      "id": "20261203-646da5",
+      "hash": "646da5b430e3",
+      "key": "image-20261203185037-51-12",
+      "source": "Image_20261203185037_51_12.jpg",
+      "album": "daily",
+      "width": 1276,
+      "height": 851,
+      "takenAt": "2026-12-03T18:50:37+09:00",
+      "addedAt": "2026-12-03T10:16:32.905Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/gallery/20261203-646da5-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/gallery/20261203-646da5-960.webp"
+        },
+        {
+          "w": 1276,
+          "src": "/media/gallery/20261203-646da5-1276.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAABQAgCdASoQAAsAA4BaJZQCdAYvDN4lRbFnfAAA/s4Grb/I7mvmkkpeElNvxnxfOUi9rKzjQJYskne+UzA6gFLSGorDBWTDPz9caoFT48WfXuquuZbZY6L5EoAAAA==",
+      "color": "#f8f8f8"
+    },
+    {
+      "id": "20261203-be935f",
+      "hash": "be935f62b992",
+      "key": "image-20261203185035-49-12",
+      "source": "Image_20261203185035_49_12.jpg",
+      "album": "daily",
+      "width": 1080,
+      "height": 1080,
+      "takenAt": "2026-12-03T18:50:35+09:00",
+      "addedAt": "2026-12-03T10:16:32.444Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/gallery/20261203-be935f-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/gallery/20261203-be935f-960.webp"
+        },
+        {
+          "w": 1080,
+          "src": "/media/gallery/20261203-be935f-1080.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAACwAQCdASoQABAAA4BaJZQCsAC8hvqAAP7rhbdeCYs/dYwqaPKK0mdkXFqe2MFv17oaWjHNzTrNB3rszGGuLJTrLY8kx0Jq/q2ziCjeGb9Nm7Ki1YExHC6AAAA=",
+      "color": "#181818"
+    },
+    {
+      "id": "20261203-023d44",
+      "hash": "023d44a2f8db",
+      "key": "image-20261203185033-47-12",
+      "source": "Image_20261203185033_47_12.jpg",
+      "album": "daily",
+      "width": 1280,
+      "height": 1280,
+      "takenAt": "2026-12-03T18:50:33+09:00",
+      "addedAt": "2026-12-03T10:16:31.976Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/gallery/20261203-023d44-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/gallery/20261203-023d44-960.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/gallery/20261203-023d44-1280.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAAAwAgCdASoQABAAA4BaJZACdAEQYdz9+BcwAAD+7z2vI+zs+k/9Rh81tJ0xOWeFZc3IdZ5Z+lOfszrGHhve7BWnmrerw199aHckSLEUan3PAEKKk88zEUdn5D0hmTKfp71MlmqtGP/hkmX9Zy8XMtj/AAA=",
+      "color": "#182848"
+    },
+    {
+      "id": "20261203-343261",
+      "hash": "343261e1a568",
+      "key": "image-20261203185032-46-12",
+      "source": "Image_20261203185032_46_12.jpg",
+      "album": "daily",
+      "width": 1280,
+      "height": 1280,
+      "takenAt": "2026-12-03T18:50:32+09:00",
+      "addedAt": "2026-12-03T10:16:31.389Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/gallery/20261203-343261-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/gallery/20261203-343261-960.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/gallery/20261203-343261-1280.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAABwAgCdASoQABAAA4BaJaACdH8AgsTAKxBDpgMkAP7duBVNHFy/tn/o4STWDo15b6zeHbmgwPrhpw+FrNu5Z8AVUubDRWzs6VioYh72hfPGtpHmfZAZwTbMU/a7GYv1W5TBXxfuw9p/HELvxNLPUk2YpAAAAA==",
+      "color": "#f8f8f8"
+    },
+    {
+      "id": "20261203-50892b",
+      "hash": "50892b0cea11",
+      "key": "image-20261203185032-45-12",
+      "source": "Image_20261203185032_45_12.jpg",
+      "album": "daily",
+      "width": 1280,
+      "height": 1280,
+      "takenAt": "2026-12-03T18:50:32+09:00",
+      "addedAt": "2026-12-03T10:16:30.819Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/gallery/20261203-50892b-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/gallery/20261203-50892b-960.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/gallery/20261203-50892b-1280.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAABwAgCdASoQABAAA4BaJZACdAYs3krCTFAg+7AAAP7sMekyWUeq6MIpMHNL5dvs8MXr6Yik4V10H//oZYNvXS51CXpEiXTAl9nBKJjaITwtbUu3aHiBJqC+bw29jdaoqH0dT4I5iaFe4BN8UbGaRhcAAAA=",
+      "color": "#281818"
+    },
+    {
+      "id": "20261203-d84f8a",
+      "hash": "d84f8a0f9261",
+      "key": "image-20261203185031-44-12",
+      "source": "Image_20261203185031_44_12.jpg",
+      "album": "daily",
+      "width": 1280,
+      "height": 1280,
+      "takenAt": "2026-12-03T18:50:31+09:00",
+      "addedAt": "2026-12-03T10:16:30.259Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/gallery/20261203-d84f8a-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/gallery/20261203-d84f8a-960.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/gallery/20261203-d84f8a-1280.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAACwAgCdASoQABAAA4BaJbACdEf/i1tO3KV5MkFRKIAA/I3AwuvmqlumKX4cDnaUM4qj7vPyjjedRBiVPNAsCp/cN7RiuqLmbiKvdhoHKUvW0WMoub7BmgPjy33W8EPwsrxbBg4DAuwZwzOst3+P2346qscXZoB3sswrAx4SMjro4QyyfgAAAA==",
+      "color": "#0888f8"
+    },
+    {
+      "id": "20261203-b95da9",
+      "hash": "b95da9f96e35",
+      "key": "image-20261203185030-43-12",
+      "source": "Image_20261203185030_43_12.jpg",
+      "album": "daily",
+      "width": 1280,
+      "height": 1280,
+      "takenAt": "2026-12-03T18:50:30+09:00",
+      "addedAt": "2026-12-03T10:16:29.643Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/gallery/20261203-b95da9-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/gallery/20261203-b95da9-960.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/gallery/20261203-b95da9-1280.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAABQAgCdASoQABAAA4BaJbACdAYvXsZUHk3SuwAA/Xa3SZhHQaRXdb4noJeH4x3mcj2Ay/YsfjgprpNmr3k2RitjEn1beTm7mel2xpXgJ/jl2apvE2tzxALJrJOAYO2WKdoAcxTWlqRzMGeeOOQj668sgsoAAA==",
+      "color": "#f8f8f8"
+    },
+    {
+      "id": "20261203-65d2d4",
+      "hash": "65d2d4a6f46b",
+      "key": "image-20261203185029-42-12",
+      "source": "Image_20261203185029_42_12.jpg",
+      "album": "daily",
+      "width": 1280,
+      "height": 1280,
+      "takenAt": "2026-12-03T18:50:29+09:00",
+      "addedAt": "2026-12-03T10:16:29.074Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/gallery/20261203-65d2d4-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/gallery/20261203-65d2d4-960.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/gallery/20261203-65d2d4-1280.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAACQAgCdASoQABAAA4BaJbACdEH/jA/+0glmg6UzgAD441i0nxWWDYyYCZmkvinFdpfocane6208iA8B2XORoRYFQbs7FM9nuYftynFgKqOhmCmxGqA3F+cyJ1kQndg/JP+gqaxAKI+/KO/0xjftphqMMb9wsd1inaswQzlsfGJNaK8IjiQTkgAA",
+      "color": "#c8d8f8"
+    },
+    {
+      "id": "20261203-19fbf5",
+      "hash": "19fbf5175df7",
+      "key": "image-20261203185028-41-12",
+      "source": "Image_20261203185028_41_12.jpg",
+      "album": "daily",
+      "width": 1280,
+      "height": 1280,
+      "takenAt": "2026-12-03T18:50:28+09:00",
+      "addedAt": "2026-12-03T10:16:28.411Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/gallery/20261203-19fbf5-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/gallery/20261203-19fbf5-960.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/gallery/20261203-19fbf5-1280.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAAAwAgCdASoQABAAA4BaJbACdLoAAnPS+jE1IAD+2iruPkBJydKw46s1UTVaUUvQrelSOvFbURQ/RpOBcTa6+Osop8Rs7mmTOFDkhzVcQ/FTNz8UxedQa+uYkB9dwibFoQi/W0rIGnDse0vko8BGWLLAAAA=",
+      "color": "#0888f8"
+    },
+    {
+      "id": "20261203-9375b2",
+      "hash": "9375b28f982f",
+      "key": "image-20261203185028-40-12",
+      "source": "Image_20261203185028_40_12.jpg",
+      "album": "daily",
+      "width": 1280,
+      "height": 1280,
+      "takenAt": "2026-12-03T18:50:28+09:00",
+      "addedAt": "2026-12-03T10:16:27.834Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/gallery/20261203-9375b2-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/gallery/20261203-9375b2-960.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/gallery/20261203-9375b2-1280.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADwAQCdASoQABAAA4BaJbACdAD0uYIwLgAA/vfGzZRMV5EMH5KE0RLPgS1r2PKOxq+z/bTXN91aiaHjwOzoQy34xijoqaCnGGiPL+H7zKDfQcCMHbf0SP8s19lhgnrCZnkbyBwP76cAAA==",
+      "color": "#080808"
+    },
+    {
+      "id": "20261203-dc9f1f",
+      "hash": "dc9f1ff90aea",
+      "key": "image-20261203185027-39-12",
+      "source": "Image_20261203185027_39_12.jpg",
+      "album": "daily",
+      "width": 1280,
+      "height": 1280,
+      "takenAt": "2026-12-03T18:50:27+09:00",
+      "addedAt": "2026-12-03T10:16:27.239Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/gallery/20261203-dc9f1f-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/gallery/20261203-dc9f1f-960.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/gallery/20261203-dc9f1f-1280.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAACwAQCdASoQABAAA4BaJQBdgMW0O/UAAP3VrRup4r3FNps4PTJpvqLjdDXYT9bWMqYMA6CfXewHhaYU9vBP/JL2JaqYi9o82ow06WpmuVkn6zP+7vBYgjVcm5QtBjy8zrmzIfR3MUWnSwLdAAA=",
+      "color": "#d8e8e8"
+    }
+  ]
+}

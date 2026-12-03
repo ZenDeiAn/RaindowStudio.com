@@ -1,0 +1,110 @@
+{
+  "alien-monster": {
+    "anim": true,
+    "char": "👾"
+  },
+  "camera-with-flash": {
+    "anim": true,
+    "char": "📸"
+  },
+  "dragon": {
+    "anim": true,
+    "char": "🐉"
+  },
+  "robot": {
+    "anim": true,
+    "char": "🤖"
+  },
+  "waving-hand": {
+    "anim": true,
+    "char": "👋"
+  },
+  "writing-hand": {
+    "anim": true,
+    "char": "✍️"
+  },
+  "ghost": {
+    "anim": true,
+    "char": "👻"
+  },
+  "hot-beverage": {
+    "anim": true,
+    "char": "☕"
+  },
+  "hundred-points": {
+    "anim": true,
+    "char": "💯"
+  },
+  "love-letter": {
+    "anim": true,
+    "char": "💌"
+  },
+  "mechanical-arm": {
+    "anim": true,
+    "char": "🦾"
+  },
+  "rocket": {
+    "anim": true,
+    "char": "🚀"
+  },
+  "rainbow": {
+    "anim": true,
+    "char": "🌈"
+  },
+  "musical-notes": {
+    "anim": true,
+    "char": "🎶"
+  },
+  "compass": {
+    "anim": true,
+    "char": "🧭"
+  },
+  "flexed-biceps": {
+    "anim": true,
+    "char": "💪"
+  },
+  "roller-skate": {
+    "anim": true,
+    "char": "🛼"
+  },
+  "milky-way": {
+    "anim": true,
+    "char": "🌌"
+  },
+  "glowing-star": {
+    "anim": true,
+    "char": "🌟"
+  },
+  "video-game": {
+    "anim": false,
+    "char": "🎮"
+  },
+  "clapper-board": {
+    "anim": false,
+    "char": "🎬"
+  },
+  "artist-palette": {
+    "anim": false,
+    "char": "🎨"
+  },
+  "light-bulb": {
+    "anim": false,
+    "char": "💡"
+  },
+  "hammer-and-wrench": {
+    "anim": false,
+    "char": "🛠️"
+  },
+  "magnifying-glass": {
+    "anim": false,
+    "char": "🔍"
+  },
+  "guitar": {
+    "anim": false,
+    "char": "🎸"
+  },
+  "videocassette": {
+    "anim": false,
+    "char": "📼"
+  }
+}

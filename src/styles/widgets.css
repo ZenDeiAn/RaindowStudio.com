@@ -1,0 +1,49 @@
+/* ───────── Widget UI kit — shared by every tool in src/widgets/ ─────────
+   Use these classes (plus Tailwind utilities with the theme colors: text-muted, bg-card2, border-line, text-cyan …). */
+.w-stack { display: grid; gap: 16px; }
+.w-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.w-label { display: block; font: 500 12px var(--font-mono); color: var(--faint); letter-spacing: .04em; margin-bottom: 6px; }
+.w-panel { padding: 18px; border-radius: 16px; border: 1px solid var(--line); background: color-mix(in srgb, var(--card2) 85%, transparent); }
+.w-muted { color: var(--muted); font-size: 14px; }
+.w-mono { font-family: var(--font-mono); }
+.w-big { font: 700 clamp(56px, 14vw, 132px)/1 var(--font-mono); letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.w-glow { text-shadow: 0 0 calc(var(--glow) * 40px) color-mix(in srgb, var(--cyan) 70%, transparent); }
+
+.w-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 42px; padding: 0 16px; border-radius: 11px; font: 600 14px var(--font-sans); color: var(--text); border: 1px solid var(--line); background: color-mix(in srgb, var(--card) 80%, transparent); cursor: pointer; transition: border-color .2s, color .2s, box-shadow .2s, transform .15s; white-space: nowrap; }
+.w-btn:hover:not(:disabled) { border-color: var(--cyan); color: var(--cyan); }
+.w-btn:active:not(:disabled) { transform: translateY(1px); }
+.w-btn:disabled { opacity: .45; cursor: not-allowed; }
+.w-btn svg { width: 17px; height: 17px; }
+.w-btn.primary { color: #07060c; border-color: transparent; background: linear-gradient(100deg, var(--cyan), var(--lime)); box-shadow: 0 8px 26px -10px color-mix(in srgb, var(--cyan) calc(var(--glow) * 140%), transparent); }
+[data-theme='light'] .w-btn.primary { color: #fff; background: linear-gradient(100deg, #0083a3, #3f7d00); }
+.w-btn.primary:hover:not(:disabled) { color: #07060c; box-shadow: 0 10px 34px -8px color-mix(in srgb, var(--cyan) calc(var(--glow) * 170%), transparent); }
+[data-theme='light'] .w-btn.primary:hover:not(:disabled) { color: #fff; }
+.w-btn.danger:hover:not(:disabled) { border-color: #ff4d6d; color: #ff4d6d; }
+.w-btn.icon { width: 42px; padding: 0; }
+.w-btn.sm { height: 34px; padding: 0 12px; font-size: 13px; border-radius: 9px; }
+.w-btn.sm.icon { width: 34px; padding: 0; }
+.w-btn.round { border-radius: 999px; }
+.w-btn.xl { height: 64px; min-width: 64px; border-radius: 999px; }
+.w-btn.xl svg { width: 26px; height: 26px; }
+
+.w-input, .w-textarea, .w-select { width: 100%; min-width: 0; font: 500 15px var(--font-sans); color: var(--text); background: color-mix(in srgb, var(--bg) 60%, var(--card)); border: 1px solid var(--line); border-radius: 11px; padding: 10px 13px; outline: 0; transition: border-color .2s, box-shadow .2s; }
+.w-input { height: 44px; }
+.w-textarea { resize: vertical; line-height: 1.6; min-height: 140px; }
+.w-input:focus, .w-textarea:focus, .w-select:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px color-mix(in srgb, var(--cyan) 18%, transparent); }
+.w-input::placeholder, .w-textarea::placeholder { color: var(--faint); }
+.w-select { height: 44px; appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 18px) 19px, calc(100% - 13px) 19px; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 34px; }
+
+.w-seg { display: inline-flex; padding: 3px; gap: 2px; border-radius: 12px; border: 1px solid var(--line); background: color-mix(in srgb, var(--card) 70%, transparent); }
+.w-seg button { height: 34px; padding: 0 13px; border-radius: 9px; border: 0; background: none; color: var(--muted); font: 600 13px var(--font-sans); cursor: pointer; white-space: nowrap; }
+.w-seg button[aria-pressed='true'] { background: var(--card2); color: var(--text); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cyan) 45%, transparent), 0 0 14px -6px var(--cyan); }
+
+.w-check { appearance: none; width: 22px; height: 22px; flex: none; border-radius: 7px; border: 1.5px solid color-mix(in srgb, var(--muted) 60%, transparent); display: grid; place-items: center; cursor: pointer; transition: background .2s, border-color .2s; }
+.w-check:checked { background: var(--lime); border-color: var(--lime); box-shadow: 0 0 12px -2px var(--lime); }
+.w-check:checked::after { content: ''; width: 6px; height: 11px; border: solid #07060c; border-width: 0 2.5px 2.5px 0; transform: translateY(-1px) rotate(45deg); }
+
+.w-range { width: 100%; accent-color: var(--cyan); }
+.w-kbd { font: 600 11px var(--font-mono); padding: 2px 6px; border-radius: 5px; border: 1px solid var(--line); color: var(--faint); background: var(--card2); }
+.w-drop { display: grid; place-items: center; gap: 10px; text-align: center; padding: 36px 18px; border-radius: 16px; border: 1.5px dashed color-mix(in srgb, var(--cyan) 40%, var(--line)); background: color-mix(in srgb, var(--cyan) 4%, transparent); color: var(--muted); cursor: pointer; transition: border-color .2s, background .2s; }
+.w-drop:hover, .w-drop.over { border-color: var(--cyan); background: color-mix(in srgb, var(--cyan) 9%, transparent); color: var(--text); }
+.w-drop svg { width: 30px; height: 30px; color: var(--cyan); }
+.w-toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 99; padding: 10px 16px; border-radius: 12px; font: 600 13px var(--font-mono); color: #07060c; background: var(--lime); box-shadow: 0 0 30px -6px var(--lime); animation: lbIn .2s ease; }

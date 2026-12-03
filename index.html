@@ -1,70 +1,37 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Raindow Studio</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        darkMode: 'class',
-        theme: {
-          extend: {
-            colors: {
-              primary: '#6366f1',
-              secondary: '#a855f7',
-            },
-            fontFamily: {
-              sans: ['Inter', 'Noto Sans SC', 'Noto Sans KR', 'sans-serif'],
-            },
-          },
-        },
-      }
-    </script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Noto+Sans+KR:wght@300;400;700&family=Noto+Sans+SC:wght@300;400;700&display=swap" rel="stylesheet">
-    <style>
-      /* Custom Scrollbar */
-      ::-webkit-scrollbar {
-        width: 8px;
-      }
-      ::-webkit-scrollbar-track {
-        background: transparent;
-      }
-      ::-webkit-scrollbar-thumb {
-        background: #888;
-        border-radius: 4px;
-      }
-      ::-webkit-scrollbar-thumb:hover {
-        background: #555;
-      }
-      
-      @keyframes spin {
-        0% { transform: rotate(0deg); }
-        100% { transform: rotate(360deg); }
-      }
-      @keyframes rainbow {
-        0% { filter: hue-rotate(0deg); }
-        100% { filter: hue-rotate(360deg); }
-      }
-    </style>
-  <script type="importmap">
-{
-  "imports": {
-    "react": "https://aistudiocdn.com/react@^19.2.1",
-    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.1/",
-    "react/": "https://aistudiocdn.com/react@^19.2.1/",
-    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.556.0",
-    "framer-motion": "https://aistudiocdn.com/framer-motion@^12.23.25",
-    "react-router-dom": "https://aistudiocdn.com/react-router-dom@^7.10.1"
-  }
-}
-</script>
-<link rel="stylesheet" href="/index.css">
-<link rel="icon" href="/resources/favicon/favicon.ico">
-</head>
-  <body class="bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-gray-100 transition-colors duration-300">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!--seo:start-->
+    <title>DeiAn · 대안 · 大安</title>
+    <meta name="description" content="대안(DeiAn)의 개인 블로그 — 게임 개발, 사진, 그리고 만드는 이야기." />
+    <link rel="canonical" href="https://raindowstudio.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="DeiAn" />
+    <meta property="og:title" content="DeiAn · 대안 · 大安" />
+    <meta property="og:description" content="대안(DeiAn)의 개인 블로그 — 게임 개발, 사진, 그리고 만드는 이야기." />
+    <meta property="og:url" content="https://raindowstudio.com/" />
+    <meta property="og:image" content="https://raindowstudio.com/media/og-default.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!--seo:end-->
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" href="/resources/favicon/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/resources/favicon/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="/resources/favicon/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="alternate" type="application/rss+xml" title="DeiAn" href="/rss.xml" />
+    <script src="/theme-init.js"></script>
+  </head>
+  <body>
     <div id="root"></div>
-  <script type="module" src="/index.tsx"></script>
-</body>
+    <noscript>
+      <p style="padding:2rem;font-family:sans-serif">이 사이트는 JavaScript가 필요합니다 · This site needs JavaScript · 本站需要启用 JavaScript</p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
