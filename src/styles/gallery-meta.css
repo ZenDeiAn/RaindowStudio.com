@@ -59,7 +59,7 @@ button.lb-tag:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .gmeta-badge { padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line); font-size: 11px; color: var(--muted); }
 .gmeta-badge.is-dirty { border-color: var(--cyan); color: var(--cyan); }
 
-.gmeta-fields { display: grid; grid-template-columns: minmax(0, 230px) minmax(0, 1fr); gap: 10px 12px; align-content: start; }
+.gmeta-fields { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 10px 12px; align-content: start; }
 .gmeta-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
 .gmeta-field.is-wide { grid-column: 1 / -1; }
 .gmeta-field > label, .gmeta-caps summary, .gmeta-cap > span { font: 600 12px var(--font-sans); color: var(--muted); }
@@ -112,3 +112,10 @@ button.lb-tag:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
   .gmeta-bulk .gmeta-input { width: auto; flex: 1 1 140px; }
   .gmeta-bulk .gedit-btn { padding: 0 10px; }
 }
+
+/* date (+ optional last day of a trip) */
+.gmeta-dates { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.gmeta-dates .gmeta-date, .gmeta-bulk .gmeta-date { width: 150px; }
+.gmeta-x { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--muted); cursor: pointer; }
+.gmeta-x svg { width: 14px; height: 14px; }
+.gmeta-x:hover { color: var(--text); }

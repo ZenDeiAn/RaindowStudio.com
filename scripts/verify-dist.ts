@@ -1,7 +1,9 @@
 /** Last build step: fail the deploy if something users or app stores rely on went missing. */
 import fs from 'node:fs';
 import path from 'node:path';
+import { loadEnv } from 'vite';
 import { ROOT } from '../vite-plugins/content-core';
+import { buildCsp, driveSyncConfigured } from './csp';
 import { site } from '../content/site';
 
 const DIST = path.join(ROOT, 'dist');
@@ -33,6 +35,16 @@ for (const dir of fs.readdirSync(path.join(ROOT, 'content/posts'), { withFileTyp
 const index = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
 for (const bad of ['cdn.tailwindcss.com', 'aistudiocdn', 'importmap']) if (index.includes(bad)) errors.push(`index.html still references ${bad}`);
 if (!/<meta http-equiv="Content-Security-Policy"/.test(index)) errors.push('index.html has no CSP meta');
+
+// CSP must match scripts/csp.ts: Google sources only when the optional Drive sync is configured.
+const driveSync = driveSyncConfigured(loadEnv('production', ROOT, 'VITE_'));
+if (!index.includes(`content="${buildCsp(driveSync)}"`)) errors.push(`index.html CSP differs from scripts/csp.ts (drive sync ${driveSync ? 'on' : 'off'})`);
+
+// Drive sync is lazy: none of it (nor the Google script URL) may be in the entry bundle.
+for (const m of index.matchAll(/<script[^>]+src="\/(assets\/[^"]+\.js)"/g)) {
+  const js = fs.readFileSync(path.join(DIST, m[1]), 'utf8');
+  for (const bad of ['accounts.google.com', 'googleapis.com', 'appDataFolder']) if (js.includes(bad)) errors.push(`entry bundle ${m[1]} contains "${bad}" (Drive sync must stay lazy)`);
+}
 
 if (errors.length) {
   console.error(`[verify-dist] ${errors.length} problem(s):\n  - ${errors.join('\n  - ')}`);

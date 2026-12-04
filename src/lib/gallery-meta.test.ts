@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { collectPlaces, collectTags, filterPhotos, fmtTakenAt, fromWallTime, isValidTakenAt, normalizePlace, normalizeTag, tagChips, toWallTime } from './gallery-meta';
-import { orderPhotos } from './gallery-order';
+import { collectPlaces, collectTags, filterPhotos, fmtPhotoDate, fmtPhotoDateShort, fromWallTime, isValidDay, isValidTakenAt, normalizePlace, normalizeTag, photoDay, tagChips, toWallTime } from './gallery-meta';
+import { sortPhotos } from './gallery-order';
 
 const ph = (id: string, album: string, tags?: string[], place?: string) => ({ id, album, tags, place, takenAt: `2026-01-0${id.length}T10:00:00+09:00`, source: `${id}.jpg` });
 
@@ -46,10 +46,7 @@ describe('filterPhotos / tagChips', () => {
   });
   it('respects a custom order and the hidden flag the way the Gallery page applies them', () => {
     const withHidden: (ReturnType<typeof ph> & { hidden?: boolean })[] = [...photos, { ...ph('eeeee', 'trip', ['Tokyo']), hidden: true }];
-    const visible = orderPhotos(
-      withHidden.filter((p) => !p.hidden),
-      ['ccc', 'bb', 'a'],
-    );
+    const visible = sortPhotos(withHidden.filter((p) => !p.hidden));
     expect(ids(filterPhotos(visible, { tag: 'Tokyo' }))).toEqual(['bb', 'a']);
     expect(ids(filterPhotos(visible, { tag: 'cafe' }))).toEqual(['ccc', 'bb']);
   });
@@ -90,7 +87,28 @@ describe('dates', () => {
     expect(isValidTakenAt('2026-12-03T18:51:03+09:00<script>')).toBe(false);
   });
   it('formats in the photo’s time zone, not the viewer’s', () => {
-    expect(fmtTakenAt('2026-12-03T18:51:03+09:00', 'en')).toBe('December 3, 2026 at 6:51 PM');
-    expect(fmtTakenAt('2026-12-03T18:51:03+09:00', 'ko')).toContain('2026년 12월 3일');
+    expect(fmtPhotoDate({ takenAt: '2026-12-03T18:51:03+09:00' }, 'en')).toBe('December 3, 2026');
+    expect(fmtPhotoDate({ takenAt: '2026-12-03' }, 'ko')).toContain('2026년 12월 3일');
+  });
+});
+
+describe('days and date ranges', () => {
+  it('validates calendar days', () => {
+    expect(isValidDay('2024-09-20')).toBe(true);
+    expect(isValidDay('2024-02-30')).toBe(false);
+    expect(isValidDay('2024-9-20')).toBe(false);
+  });
+  it('reads the day in the photo time zone', () => {
+    expect(photoDay('2024-09-20')).toBe('2024-09-20');
+    expect(photoDay('2026-12-03T18:51:03+09:00')).toBe('2026-12-03');
+    expect(photoDay('2026-12-02T20:00:00Z')).toBe('2026-12-03');
+  });
+  it('formats single days and ranges', () => {
+    expect(fmtPhotoDateShort({ takenAt: '2024-09-20' })).toBe('2024.09.20');
+    expect(fmtPhotoDateShort({ takenAt: '2024-09-20', takenTo: '2024-09-24' })).toBe('2024.09.20–24');
+    expect(fmtPhotoDateShort({ takenAt: '2024-09-28', takenTo: '2024-10-02' })).toBe('2024.09.28–10.02');
+    expect(fmtPhotoDateShort({ takenAt: '2024-12-30', takenTo: '2025-01-02' })).toBe('2024.12.30–2025.01.02');
+    expect(fmtPhotoDateShort({ takenAt: '2024-09-20', takenTo: '2024-09-20' })).toBe('2024.09.20');
+    expect(fmtPhotoDate({ takenAt: '2024-09-20', takenTo: '2024-09-24' }, 'en')).toMatch(/September 20\s*[–-]\s*24, 2024/);
   });
 });

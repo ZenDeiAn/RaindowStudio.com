@@ -85,7 +85,7 @@ export function toHex(r: number, g: number, b: number): string {
  * editors). The media script never overwrites them: unchanged photos are skipped entirely, and on
  * `--force` re-processing these are copied over from the existing manifest entry.
  */
-export const HAND_EDITABLE_KEYS = ['caption', 'alt', 'featured', 'hidden', 'addedAt', 'takenAt', 'place', 'tags'] as const;
+export const HAND_EDITABLE_KEYS = ['caption', 'alt', 'featured', 'hidden', 'addedAt', 'takenAt', 'takenTo', 'place', 'tags'] as const;
 
 type HandEditable = Partial<Record<(typeof HAND_EDITABLE_KEYS)[number], unknown>>;
 

@@ -1,22 +1,16 @@
-import { ArrowUpRight, Play } from 'lucide-react';
+import { Play } from 'lucide-react';
 import { useI18n } from '@/app/providers';
+import { ChannelCard, feed, watchUrl as watch } from '@/components/ChannelCard';
 import { Emoji } from '@/components/Emoji';
 import { GameCard } from '@/components/GameCard';
 import { PageHead } from '@/components/ui';
 import { fmtDate } from '@/lib/format';
 import { usePageMeta } from '@/lib/hooks';
-import type { YoutubeFeed } from '@/lib/types';
 import { site } from '../../content/site';
-import youtubeFeed from '../../content/generated/youtube.json';
-
-const feed = youtubeFeed as YoutubeFeed;
-const watch = (id: string) => `https://www.youtube.com/watch?v=${id}`;
 
 export default function Studio() {
   const { t, lang } = useI18n();
   usePageMeta(site.studio.name, t.studio.subtitle, lang);
-  const yt = site.youtube;
-  const latest = feed.videos[0];
 
   return (
     <div className="wrap page">
@@ -44,36 +38,7 @@ export default function Studio() {
           <Emoji id="clapper-board" size={30} /> {t.studio.video}
         </h2>
         <div className="projects">
-          <article className="gcard proj reveal">
-            <a className={`cover${latest ? '' : ' noimg'}`} href={latest ? watch(latest.id) : yt.url} target="_blank" rel="noopener noreferrer" aria-label={latest ? latest.title : yt.name}>
-              {latest ? <img src={latest.thumbnail} width={480} height={360} alt="" loading="lazy" decoding="async" /> : <Emoji id="dragon" size={80} />}
-              <span className="yt-play" aria-hidden="true">
-                <Play />
-              </span>
-            </a>
-            <div className="proj-body">
-              <div className="proj-head">
-                <h3>{yt.name}</h3>
-                <span className="status">{t.studio.onAir} · YOUTUBE</span>
-              </div>
-              <p>{yt.description[lang]}</p>
-              <div className="pl-tags" style={{ marginBottom: 20 }}>
-                {[yt.series, ...yt.tools].map((x) => (
-                  <span key={x} className="tag">
-                    {x}
-                  </span>
-                ))}
-              </div>
-              <div className="proj-links">
-                <a className="btn btn-primary" href={latest ? watch(latest.id) : yt.url} target="_blank" rel="noopener noreferrer">
-                  <Play /> {t.home.watchLatest}
-                </a>
-                <a className="btn btn-ghost" href={yt.url} target="_blank" rel="noopener noreferrer">
-                  {yt.handle} <ArrowUpRight />
-                </a>
-              </div>
-            </div>
-          </article>
+          <ChannelCard />
         </div>
 
         {feed.videos.length > 0 && (

@@ -2,6 +2,7 @@ import { Component, Suspense, lazy, useMemo, type CSSProperties, type ReactNode 
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { useI18n } from '@/app/providers';
+import { DriveSyncButton } from '@/components/DriveSync';
 import { usePageMeta } from '@/lib/hooks';
 import { widgetById } from '@/widgets/meta';
 import { WIDGET_ICONS, WIDGET_LOADERS } from '@/widgets/registry';
@@ -43,6 +44,7 @@ export default function WidgetPage() {
             {meta.desc[lang]}
           </p>
         </div>
+        <DriveSyncButton />
       </div>
       <div className="gcard wshell-body">
         <Boundary>

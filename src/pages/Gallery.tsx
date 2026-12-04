@@ -1,41 +1,46 @@
-import { Fragment, Suspense, lazy, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import type { PointerEvent as ReactPointerEvent, KeyboardEvent as ReactKeyboardEvent } from 'react';
+import { Fragment, Suspense, lazy, useMemo, useRef, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { ArrowDownUp, ChevronLeft, ChevronRight, Columns3, GripVertical, Grid3x3, Instagram, PencilLine } from 'lucide-react';
+import { Columns3, Grid3x3, Instagram, MapPin, PencilLine } from 'lucide-react';
 import { useI18n } from '@/app/providers';
 import { Lightbox } from '@/components/Lightbox';
 import { PageHead } from '@/components/ui';
 import { avatars, imgProps } from '@/content/media';
-import { fmtMonth } from '@/lib/format';
-import { filterPhotos, tagChips } from '@/lib/gallery-meta';
-import { byDateDesc, hasCustomOrder, orderPhotos } from '@/lib/gallery-order';
+import { filterPhotos, fmtPhotoDateShort, photoSortDay, tagChips } from '@/lib/gallery-meta';
+import { sortPhotos } from '@/lib/gallery-order';
 import { usePageMeta } from '@/lib/hooks';
-import type { Lang, MediaManifest, Photo } from '@/lib/types';
+import type { MediaManifest, Photo } from '@/lib/types';
 import manifest from '../../content/media/gallery.json';
 import { site } from '../../content/site';
 
 const data = manifest as MediaManifest;
-const photos = orderPhotos(
-  data.photos.filter((p) => !p.hidden),
-  data.order,
-);
-// month headers only make sense in date order
-const customOrder = hasCustomOrder(data.order);
+// always newest first (a trip sorts by its last day)
+const photos = sortPhotos(data.photos.filter((p) => !p.hidden));
 const anyTags = photos.some((p) => p.tags?.length);
+const yearOf = (p: Photo) => photoSortDay(p).slice(0, 4);
+const years = [...new Set(photos.map(yearOf))]; // newest first, like the photos
+// places by number of photos, then name
+const places = [...photos.reduce((m, p) => (p.place ? m.set(p.place, (m.get(p.place) ?? 0) + 1) : m), new Map<string, number>())]
+  .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+  .map(([pl]) => pl);
+type Filter = { album?: string | null; tag?: string | null; place?: string | null; year?: string | null };
+const pick = (f: Filter) => filterPhotos(photos, { album: f.album, tag: f.tag }).filter((p) => (!f.place || p.place === f.place) && (!f.year || yearOf(p) === f.year));
 const VIEW_KEY = 'deian:gallery-view';
 
 // Owner-only info editor (dev server only). `import.meta.env.DEV` is a build-time constant, so in
 // production this is `null` and the editor chunk is never emitted.
 const GalleryMetaEditor = import.meta.env.DEV ? lazy(() => import('@/components/GalleryMetaEditor')) : null;
 const META_REOPEN_KEY = 'deian:gallery-meta-saved';
-type EditMode = false | 'order' | 'info';
+type EditMode = false | 'info';
 
 export default function Gallery() {
   const { t, lang } = useI18n();
   const { photoId } = useParams();
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
-  const tag = params.get('tag') || null; // shareable: /gallery?tag=Tokyo
+  // filters live in the URL, so a filtered view can be shared: /gallery?place=Japan&year=2024&tag=night
+  const tag = params.get('tag') || null;
+  const place = params.get('place') || null;
+  const year = params.get('year') || null;
   const [album, setAlbum] = useState<string | null>(null);
   const [view, setView] = useState<'square' | 'masonry'>(() => (localStorage.getItem(VIEW_KEY) === 'masonry' ? 'masonry' : 'square'));
   // owner-only editors (dev server only); the info editor reopens itself after its save-reload
@@ -43,12 +48,12 @@ export default function Gallery() {
   const barRef = useRef<HTMLDivElement>(null);
   usePageMeta(t.nav.gallery, t.gallery.subtitle, lang);
 
-  // album chips keep date order even when the photos are hand-ordered
-  const albums = useMemo(() => [...new Set([...photos].sort(byDateDesc).map((p) => p.album))], []);
-  const list = useMemo(() => filterPhotos(photos, { album, tag }), [album, tag]);
-  const tags = useMemo(() => (anyTags ? tagChips(photos, album, tag) : []), [album, tag]);
-  const qs = tag ? `?${new URLSearchParams({ tag })}` : '';
-  const months = useMemo(() => new Set(list.map((p) => p.takenAt.slice(0, 7))).size, [list]);
+  const albums = useMemo(() => [...new Set(photos.map((p) => p.album))], []);
+  const list = useMemo(() => pick({ album, tag, place, year }), [album, tag, place, year]);
+  // tag chips count what the other filters leave
+  const tags = useMemo(() => (anyTags ? tagChips(pick({ album, place, year }), null, tag) : []), [album, tag, place, year]);
+  const filtered = !!(tag || place || year || album);
+  const qs = params.toString() ? `?${params}` : '';
 
   const openIndex = photoId ? list.findIndex((p) => p.id === photoId) : -1;
   // deep link to a photo hidden by the album filter → show it from the full list
@@ -65,16 +70,21 @@ export default function Gallery() {
   };
   const albumName = (a: string) => t.gallery.albumNames[a] ?? a.replace(/-/g, ' ');
   const open = (id: string) => navigate(`/gallery/${id}${qs}`, { preventScrollReset: true });
-  const setTag = (next: string | null) =>
+  const setFilter = (key: 'tag' | 'place' | 'year', next: string | null) =>
     setParams(
       (prev) => {
         const p = new URLSearchParams(prev);
-        if (next) p.set('tag', next);
-        else p.delete('tag');
+        if (next) p.set(key, next);
+        else p.delete(key);
         return p;
       },
       { replace: true, preventScrollReset: true },
     );
+  const setTag = (next: string | null) => setFilter('tag', next);
+  const clearAll = () => {
+    setAlbum(null);
+    setParams(new URLSearchParams(), { replace: true, preventScrollReset: true });
+  };
   // tag chip in the lightbox: close it, filter the grid, bring the filter bar into view
   const showTag = (next: string, from: Photo) => {
     if (album && from.album !== album) setAlbum(null);
@@ -99,7 +109,6 @@ export default function Gallery() {
     </div>
   );
 
-  let lastMonth = '';
   return (
     <div className="wrap page">
       <PageHead kicker={t.gallery.kicker} title={t.gallery.title} emoji="camera-with-flash">
@@ -128,30 +137,42 @@ export default function Gallery() {
           </div>
         </div>
         <a className="btn btn-ig" href={site.instagram.url} target="_blank" rel="noopener noreferrer">
-          <Instagram /> {t.gallery.follow}
+          <Instagram /> Instagram
         </a>
       </div>
 
       <div className="gal-bar reveal" ref={barRef}>
         {import.meta.env.DEV && editing ? (
-          <p className="gedit-hint">
-            {editing === 'order'
-              ? 'Drag photos (or focus one and use the arrow keys) to set the order. All albums are shown.'
-              : 'Set the date, place, tags and caption of each photo. Tick several photos (Shift-click for a range) to set a place or tag on all of them.'}
-          </p>
+          <p className="gedit-hint">Set the date (or the days of a trip), place, tags and caption of each photo. Tick several photos (Shift-click for a range) to set a date, place or tag on all of them.</p>
         ) : (
-          <div className="fbar" role="group" aria-label={t.gallery.albums}>
-            <button className="fchip" aria-pressed={!album} onClick={() => setAlbum(null)}>
+          <div className="fbar" role="group" aria-label={t.gallery.filters}>
+            <button className="fchip" aria-pressed={!filtered} onClick={clearAll}>
               {t.gallery.all}
               <span className="n">{photos.length}</span>
             </button>
             {albums.length > 1 &&
               albums.map((a) => (
-                <button key={a} className="fchip" aria-pressed={album === a} onClick={() => setAlbum(a)}>
+                <button key={a} className="fchip" aria-pressed={album === a} onClick={() => setAlbum(album === a ? null : a)}>
                   {albumName(a)}
-                  <span className="n">{filterPhotos(photos, { album: a, tag }).length}</span>
+                  <span className="n">{pick({ album: a, tag, place, year }).length}</span>
                 </button>
               ))}
+            {years.length > 1 && <span className="fsep" aria-hidden="true" />}
+            {years.length > 1 &&
+              years.map((y) => (
+                <button key={y} className="fchip" aria-pressed={year === y} aria-label={`${t.gallery.year} ${y}`} onClick={() => setFilter('year', year === y ? null : y)}>
+                  {y}
+                  <span className="n">{pick({ album, tag, place, year: y }).length}</span>
+                </button>
+              ))}
+            {places.length > 0 && <span className="fsep" aria-hidden="true" />}
+            {places.map((pl) => (
+              <button key={pl} className="fchip" aria-pressed={place === pl} aria-label={`${t.gallery.place}: ${pl}`} onClick={() => setFilter('place', place === pl ? null : pl)}>
+                <MapPin className="fchip-ico" aria-hidden="true" />
+                {pl}
+                <span className="n">{pick({ album, tag, place: pl, year }).length}</span>
+              </button>
+            ))}
           </div>
         )}
         {import.meta.env.DEV ? (
@@ -162,7 +183,6 @@ export default function Gallery() {
                 <PencilLine /> Edit info
               </button>
             )}
-            <OrderEditToggle editing={!!editing} onToggle={() => setEditing((e) => (e ? false : 'order'))} />
           </div>
         ) : (
           viewToggle
@@ -179,25 +199,35 @@ export default function Gallery() {
         )}
       </div>
 
-      {import.meta.env.DEV && editing === 'order' ? (
-        <OrderEditor photos={photos} custom={customOrder} lang={lang} onDone={() => setEditing(false)} />
-      ) : import.meta.env.DEV && editing === 'info' && GalleryMetaEditor ? (
+      {import.meta.env.DEV && editing === 'info' && GalleryMetaEditor ? (
         <Suspense fallback={<p className="gedit-hint">Loading the editor…</p>}>
-          <GalleryMetaEditor photos={orderPhotos(data.photos, data.order)} lang={lang} reopenKey={META_REOPEN_KEY} onDone={() => setEditing(false)} />
+          <GalleryMetaEditor photos={sortPhotos(data.photos)} lang={lang} reopenKey={META_REOPEN_KEY} onDone={() => setEditing(false)} />
         </Suspense>
       ) : list.length === 0 ? (
-        <p className="empty">{tag || album ? t.gallery.noMatch : t.gallery.empty}</p>
+        <p className="empty">{filtered ? t.gallery.noMatch : t.gallery.empty}</p>
       ) : (
         <div className={`pgrid${view === 'masonry' ? ' masonry' : ''}`}>
           {list.map((p, i) => {
-            const month = p.takenAt.slice(0, 7);
-            const head = !customOrder && view === 'square' && months > 1 && month !== lastMonth;
-            lastMonth = month;
+            const date = fmtPhotoDateShort(p);
             return (
               <Fragment key={p.id}>
-                {head && <div className="month-head">{fmtMonth(p.takenAt, lang)}</div>}
-                <button type="button" className="tile-ph" onClick={() => open(p.id)} aria-label={p.alt?.[lang] ?? t.gallery.photoOf(i + 1, list.length)}>
+                <button
+                  type="button"
+                  className="tile-ph"
+                  onClick={() => open(p.id)}
+                  aria-label={[p.alt?.[lang] ?? t.gallery.photoOf(i + 1, list.length), p.place, date].filter(Boolean).join(' · ')}
+                >
                   <img {...imgProps(p, view === 'square' ? '(max-width: 900px) 33vw, 400px' : '(max-width: 900px) 50vw, 400px', { eager: i < 6, target: 480 })} alt="" />
+                  <span className="tile-info" aria-hidden="true">
+                    {p.place && (
+                      <span className="ti-place">
+                        <MapPin />
+                        {p.place}
+                      </span>
+                    )}
+                    <span className="ti-date">{date}</span>
+                    {!!p.tags?.length && <span className="ti-tags">{p.tags.map((x) => `#${x}`).join(' ')}</span>}
+                  </span>
                 </button>
               </Fragment>
             );
@@ -217,254 +247,5 @@ export default function Gallery() {
         />
       )}
     </div>
-  );
-}
-
-// ---------------------------------------------------------------------------------------------
-// Owner-only order editor. Only rendered behind `import.meta.env.DEV`, so it is dropped from the
-// production bundle. Saving POSTs to the dev-server middleware in vite-plugins/content.ts, which
-// writes `order` into content/media/gallery.json (commit that file to publish the new order).
-
-const ORDER_ENDPOINT = '/__deian/gallery-order';
-const ORDER_FLASH_KEY = 'deian:gallery-order-saved';
-
-function OrderEditToggle({ editing, onToggle }: { editing: boolean; onToggle: () => void }) {
-  const [flash, setFlash] = useState<string | null>(null);
-  useEffect(() => {
-    // message left by a successful save just before the dev server reloaded the page
-    const v = sessionStorage.getItem(ORDER_FLASH_KEY);
-    if (!v) return;
-    sessionStorage.removeItem(ORDER_FLASH_KEY);
-    setFlash(v === 'date' ? 'Order reset to newest first.' : 'Custom order saved.');
-    const id = window.setTimeout(() => setFlash(null), 5000);
-    return () => window.clearTimeout(id);
-  }, []);
-  return (
-    <>
-      {flash && !editing && (
-        <span className="gedit-status is-ok" role="status">
-          {flash}
-        </span>
-      )}
-      {!editing && (
-        <button type="button" className="gedit-btn" onClick={onToggle} title="Owner tool (dev server only)">
-          <ArrowDownUp /> Edit order
-        </button>
-      )}
-    </>
-  );
-}
-
-type SaveStatus = { kind: 'idle' | 'saving' | 'saved' | 'error'; msg?: string };
-
-const sameIds = (a: string[], b: string[]) => a.length === b.length && a.every((x, i) => x === b[i]);
-
-/** Move `id` to index `to` (clamped); returns `cur` itself when nothing changes. */
-function moveId(cur: string[], id: string, to: number): string[] {
-  const from = cur.indexOf(id);
-  const t = Math.max(0, Math.min(cur.length - 1, to));
-  if (from < 0 || t === from) return cur;
-  const next = cur.slice();
-  next.splice(from, 1);
-  next.splice(t, 0, id);
-  return next;
-}
-
-function OrderEditor({ photos, custom, lang, onDone }: { photos: Photo[]; custom: boolean; lang: Lang; onDone: () => void }) {
-  const initial = useMemo(() => photos.map((p) => p.id), [photos]);
-  const dateOrder = useMemo(() => orderPhotos(photos).map((p) => p.id), [photos]);
-  const byId = useMemo(() => new Map(photos.map((p) => [p.id, p])), [photos]);
-  const [ids, setIds] = useState(initial);
-  const [dragId, setDragId] = useState<string | null>(null);
-  const [status, setStatus] = useState<SaveStatus>({ kind: 'idle' });
-  const [announce, setAnnounce] = useState('');
-  const tiles = useRef(new Map<string, HTMLLIElement>());
-  const refocus = useRef<string | null>(null);
-  const drag = useRef<{ id: string; pointerId: number; x: number; y: number; active: boolean } | null>(null);
-
-  const idsNow = useRef(ids);
-  idsNow.current = ids;
-  const same = sameIds;
-  const isDateOrder = same(ids, dateOrder);
-  const canSave = status.kind !== 'saving' && status.kind !== 'saved' && (!same(ids, initial) || (custom && isDateOrder));
-
-  const update = (next: string[]) => {
-    setIds(next);
-    if (status.kind !== 'saving') setStatus({ kind: 'idle' });
-  };
-
-  const moveBy = (id: string, to: number) => {
-    const next = moveId(ids, id, to);
-    if (next === ids) return;
-    refocus.current = id;
-    update(next);
-    setAnnounce(`Moved to position ${next.indexOf(id) + 1} of ${next.length}`);
-  };
-
-  // keep keyboard focus on the photo that was just moved (React re-inserts its DOM node)
-  useLayoutEffect(() => {
-    if (!refocus.current) return;
-    tiles.current.get(refocus.current)?.focus({ preventScroll: false });
-    refocus.current = null;
-  }, [ids]);
-
-  // Pointer-based drag & drop (mouse, touch, pen). Listeners live on window so the drag survives
-  // the dragged tile being moved around in the DOM.
-  useEffect(() => {
-    const onMove = (e: PointerEvent) => {
-      const d = drag.current;
-      if (!d || e.pointerId !== d.pointerId) return;
-      if (!d.active) {
-        if (Math.hypot(e.clientX - d.x, e.clientY - d.y) < 6) return;
-        d.active = true;
-        setDragId(d.id);
-      }
-      e.preventDefault();
-      const over = document.elementFromPoint(e.clientX, e.clientY)?.closest<HTMLElement>('[data-photo-id]')?.dataset.photoId;
-      if (over && over !== d.id) {
-        setIds((cur) => moveId(cur, d.id, cur.indexOf(over)));
-        setStatus((s) => (s.kind === 'saving' ? s : { kind: 'idle' }));
-      }
-      // auto-scroll near the top/bottom edge of the viewport
-      const edge = 70;
-      if (e.clientY < edge) window.scrollBy(0, -14);
-      else if (e.clientY > window.innerHeight - edge) window.scrollBy(0, 14);
-    };
-    const onEnd = (e: PointerEvent) => {
-      const d = drag.current;
-      if (!d || e.pointerId !== d.pointerId) return;
-      drag.current = null;
-      if (d.active) {
-        setDragId(null);
-        const cur = idsNow.current;
-        setAnnounce(`Dropped at position ${cur.indexOf(d.id) + 1} of ${cur.length}`);
-      }
-    };
-    window.addEventListener('pointermove', onMove, { passive: false });
-    window.addEventListener('pointerup', onEnd);
-    window.addEventListener('pointercancel', onEnd);
-    return () => {
-      window.removeEventListener('pointermove', onMove);
-      window.removeEventListener('pointerup', onEnd);
-      window.removeEventListener('pointercancel', onEnd);
-    };
-  }, []);
-
-  const onPointerDown = (e: ReactPointerEvent<HTMLLIElement>, id: string) => {
-    if (e.button !== 0 || status.kind === 'saving') return;
-    const target = e.target as HTMLElement;
-    if (target.closest('button')) return; // the ←/→ buttons
-    // touch / pen: only from the grip, so the page can still be scrolled by swiping over photos
-    if (e.pointerType !== 'mouse' && !target.closest('.gedit-grip')) return;
-    drag.current = { id, pointerId: e.pointerId, x: e.clientX, y: e.clientY, active: false };
-  };
-
-  const onKeyDown = (e: ReactKeyboardEvent<HTMLLIElement>, id: string, i: number) => {
-    if (e.target !== e.currentTarget) return;
-    const to = { ArrowLeft: i - 1, ArrowUp: i - 1, ArrowRight: i + 1, ArrowDown: i + 1, Home: 0, End: ids.length - 1 }[e.key];
-    if (to === undefined) return;
-    e.preventDefault();
-    moveBy(id, to);
-  };
-
-  const save = async () => {
-    setStatus({ kind: 'saving' });
-    // date order is the default: store no `order` at all, so new uploads keep sorting by date
-    const order = isDateOrder ? [] : ids;
-    try {
-      const res = await fetch(ORDER_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ order }) });
-      const body = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
-      if (!res.ok || !body.ok) throw new Error(body.error || `HTTP ${res.status}`);
-      try {
-        sessionStorage.setItem(ORDER_FLASH_KEY, order.length ? 'custom' : 'date');
-      } catch {
-        /* ignore */
-      }
-      setStatus({ kind: 'saved' });
-      // The dev server reloads the page when gallery.json changes; reload ourselves if it does not.
-      window.setTimeout(() => location.reload(), 2500);
-    } catch (err) {
-      setStatus({ kind: 'error', msg: err instanceof Error ? err.message : String(err) });
-    }
-  };
-
-  const statusText =
-    status.kind === 'saving'
-      ? 'Saving…'
-      : status.kind === 'saved'
-        ? 'Saved — reloading…'
-        : status.kind === 'error'
-          ? `Save failed: ${status.msg ?? 'unknown error'}`
-          : same(ids, initial)
-            ? isDateOrder
-              ? 'Newest first (date order)'
-              : 'Custom order'
-            : 'Unsaved changes';
-
-  return (
-    <section className="gedit" aria-label="Edit gallery order">
-      <div className="gedit-bar">
-        <div className="gedit-actions">
-          <button type="button" className="gedit-btn" onClick={() => update([...ids].reverse())} disabled={status.kind === 'saving'}>
-            Reverse all
-          </button>
-          <button type="button" className="gedit-btn" onClick={() => update(dateOrder)} disabled={status.kind === 'saving' || isDateOrder}>
-            Newest first
-          </button>
-        </div>
-        <span className={`gedit-status${status.kind === 'error' ? ' is-err' : status.kind === 'saved' ? ' is-ok' : ''}`} role="status">
-          {statusText}
-        </span>
-        <div className="gedit-actions">
-          <button type="button" className="gedit-btn" onClick={onDone} disabled={status.kind === 'saving'}>
-            Cancel
-          </button>
-          <button type="button" className="gedit-btn is-primary" onClick={save} disabled={!canSave}>
-            Save
-          </button>
-        </div>
-      </div>
-
-      <ol className={`gedit-grid${dragId ? ' is-dragging' : ''}`}>
-        {ids.map((id, i) => {
-          const p = byId.get(id);
-          if (!p) return null;
-          const label = p.alt?.[lang] || p.caption?.[lang] || p.source;
-          return (
-            <li
-              key={id}
-              ref={(el) => {
-                if (el) tiles.current.set(id, el);
-                else tiles.current.delete(id);
-              }}
-              data-photo-id={id}
-              className={`gedit-tile${dragId === id ? ' is-drag' : ''}`}
-              tabIndex={0}
-              aria-label={`${i + 1} of ${ids.length}: ${label}. Arrow keys move it, Home and End move it to the start or end.`}
-              onPointerDown={(e) => onPointerDown(e, id)}
-              onKeyDown={(e) => onKeyDown(e, id, i)}
-              onDragStart={(e) => e.preventDefault()}
-            >
-              <img {...imgProps(p, '160px', { target: 240 })} alt="" draggable={false} />
-              <span className="gedit-num">{i + 1}</span>
-              <span className="gedit-grip" aria-hidden="true">
-                <GripVertical />
-              </span>
-              <span className="gedit-move">
-                <button type="button" tabIndex={-1} aria-label="Move earlier" disabled={i === 0} onClick={() => moveBy(id, i - 1)}>
-                  <ChevronLeft />
-                </button>
-                <button type="button" tabIndex={-1} aria-label="Move later" disabled={i === ids.length - 1} onClick={() => moveBy(id, i + 1)}>
-                  <ChevronRight />
-                </button>
-              </span>
-            </li>
-          );
-        })}
-      </ol>
-      <p className="sr-only" aria-live="polite">
-        {announce}
-      </p>
-    </section>
   );
 }

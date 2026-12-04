@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { ChevronLeft, ChevronRight, Link2, MapPin, X } from 'lucide-react';
 import { useI18n } from '@/app/providers';
 import { largest } from '@/content/media';
-import { fmtTakenAt } from '@/lib/gallery-meta';
+import { fmtPhotoDate, photoDay } from '@/lib/gallery-meta';
 import type { Photo } from '@/lib/types';
 
 interface Props {
@@ -113,7 +113,7 @@ export function Lightbox({ photos, index, onIndex, onClose, shareUrl, showMeta, 
         {caption}
         {showMeta && (
           <span className="lb-meta">
-            <time dateTime={p.takenAt}>{fmtTakenAt(p.takenAt, lang)}</time>
+            <time dateTime={photoDay(p.takenAt)}>{fmtPhotoDate(p, lang)}</time>
             {p.place && (
               <span className="lb-place">
                 <MapPin aria-hidden="true" />

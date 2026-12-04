@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { Download, Upload } from 'lucide-react';
 import { useI18n } from '@/app/providers';
 import { PageHead } from '@/components/ui';
+import { DriveSyncPanel } from '@/components/DriveSync';
 import { WidgetCard } from '@/components/WidgetCard';
 import { usePageMeta } from '@/lib/hooks';
 import { WIDGETS, WIDGET_CATEGORIES, type WidgetCategory } from '@/widgets/meta';
@@ -57,6 +58,7 @@ export default function Widgets() {
           <WidgetCard key={w.id} w={w} />
         ))}
       </div>
+      <DriveSyncPanel />
       <div className="backup reveal">
         <span className="grow">
           <b className="lbl-mono">{`// ${t.widgets.backupTitle}`}</b>

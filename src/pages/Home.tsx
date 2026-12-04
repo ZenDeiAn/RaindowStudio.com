@@ -14,6 +14,7 @@ import {
   StatsTile,
   YoutubeTile,
 } from '@/components/bento';
+import { ChannelCard } from '@/components/ChannelCard';
 import { GameCard } from '@/components/GameCard';
 import { PostCard } from '@/components/PostCard';
 import { SectionHead } from '@/components/ui';
@@ -95,6 +96,7 @@ export default function Home() {
             {site.studio.games.map((g) => (
               <GameCard key={g.id} game={g} />
             ))}
+            <ChannelCard />
           </div>
         </div>
       </section>

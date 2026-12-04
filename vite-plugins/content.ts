@@ -5,20 +5,18 @@
 //   virtual:search-photos  → PhotoSearchDoc[] (gallery photos with a place, tags or caption; lazy chunk)
 //   /content/posts/<slug>/<lang>.md → { html, toc, images } (one lazy chunk per post version)
 // Dev server only (owner tools on /gallery):
-//   POST /__deian/gallery-order saves the gallery display order;
-//   POST /__deian/gallery-meta  saves photo info (takenAt, place, tags, caption).
+//   POST /__deian/gallery-meta  saves photo info (day / last day, place, tags, caption).
 import { readFileSync, writeFileSync } from 'node:fs';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import path from 'node:path';
 import type { Plugin, ViteDevServer } from 'vite';
 import { ContentError, MEDIA_DIR, POSTS_DIR, buildSearchDocs, listPostFiles, loadManifest, loadPosts, renderPost } from './content-core.ts';
-import { hasCustomOrder, orderPhotos } from '../src/lib/gallery-order.ts';
+import { sortPhotos } from '../src/lib/gallery-order.ts';
 import { GALLERY_META_ENDPOINT, applyMetaUpdates, validateMetaBody } from '../src/lib/gallery-meta-edit.ts';
 import type { Lang, MediaManifest, PhotoSearchDoc } from '../src/lib/types.ts';
 
 const VIRTUAL = ['virtual:posts', 'virtual:search-docs', 'virtual:gallery-latest', 'virtual:search-photos'] as const;
 const RESOLVED = (id: string) => `\0${id}`;
-const GALLERY_ORDER_ENDPOINT = '/__deian/gallery-order';
 
 const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]', '::1']);
 const isLocalHostname = (h: string) => LOCAL_HOSTS.has(h);
@@ -55,34 +53,6 @@ function sendJson(res: ServerResponse, status: number, body: unknown) {
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   res.setHeader('Cache-Control', 'no-store');
   res.end(JSON.stringify(body));
-}
-
-/** Validate `{ order: string[] }` and write it into content/media/gallery.json (an empty list clears it). */
-async function handleGalleryOrder(req: IncomingMessage, res: ServerResponse) {
-  if (req.method !== 'POST') return sendJson(res, 405, { ok: false, error: 'POST only' });
-  if (!isLocalRequest(req)) return sendJson(res, 403, { ok: false, error: 'localhost only' });
-  let body: unknown;
-  try {
-    body = JSON.parse(await readBody(req));
-  } catch {
-    return sendJson(res, 400, { ok: false, error: 'invalid JSON body' });
-  }
-  const order = typeof body === 'object' && body !== null ? (body as { order?: unknown }).order : undefined;
-  if (!Array.isArray(order) || !order.every((x): x is string => typeof x === 'string')) {
-    return sendJson(res, 400, { ok: false, error: '"order" must be an array of strings' });
-  }
-  const file = path.join(MEDIA_DIR, 'gallery.json');
-  const manifest = JSON.parse(readFileSync(file, 'utf8')) as MediaManifest;
-  const known = new Set(manifest.photos.map((p) => p.id));
-  const unknown = order.filter((id) => !known.has(id));
-  if (unknown.length) return sendJson(res, 400, { ok: false, error: `unknown photo id(s): ${unknown.slice(0, 5).join(', ')}` });
-  if (new Set(order).size !== order.length) return sendJson(res, 400, { ok: false, error: 'duplicate photo ids' });
-
-  if (order.length) manifest.order = order;
-  else delete manifest.order;
-  writeFileSync(file, JSON.stringify(manifest, null, 2) + '\n');
-  // The content watcher sees the change and sends one full reload.
-  sendJson(res, 200, { ok: true });
 }
 
 /** Validate `{ updates: MetaUpdate[] }` and write only takenAt / place / tags / caption into content/media/gallery.json. */
@@ -143,9 +113,6 @@ export default function contentPlugin(): Plugin {
       s.watcher.on('unlink', reload);
       s.watcher.on('change', reload);
 
-      s.middlewares.use(GALLERY_ORDER_ENDPOINT, (req, res) => {
-        handleGalleryOrder(req, res).catch((err: unknown) => sendJson(res, 500, { ok: false, error: String(err) }));
-      });
       s.middlewares.use(GALLERY_META_ENDPOINT, (req, res) => {
         handleGalleryMeta(req, res).catch((err: unknown) => sendJson(res, 500, { ok: false, error: String(err) }));
       });
@@ -167,9 +134,9 @@ export default function contentPlugin(): Plugin {
         }
         if (id === RESOLVED('virtual:gallery-latest')) {
           const m = loadManifest('gallery');
-          // Same order as the Gallery page; "featured" photos only jump ahead in date order.
-          const photos = orderPhotos((m?.photos ?? []).filter((p) => !p.hidden), m?.order);
-          const featured = hasCustomOrder(m?.order) ? [] : photos.filter((p) => p.featured);
+          // Same order as the Gallery page (newest first); "featured" photos jump ahead.
+          const photos = sortPhotos((m?.photos ?? []).filter((p) => !p.hidden));
+          const featured = photos.filter((p) => p.featured);
           const latest = [...featured, ...photos.filter((p) => !featured.includes(p))].slice(0, 9);
           const albums = [...new Set(photos.map((p) => p.album))];
           return `export default ${JSON.stringify({ photos: latest, total: photos.length, albums })};`;
@@ -177,7 +144,7 @@ export default function contentPlugin(): Plugin {
         if (id === RESOLVED('virtual:search-photos')) {
           const docs: PhotoSearchDoc[] = (loadManifest('gallery')?.photos ?? [])
             .filter((p) => !p.hidden && (p.place || p.tags?.length || (p.caption && Object.values(p.caption).some(Boolean))))
-            .map((p) => ({ id: p.id, takenAt: p.takenAt, place: p.place, tags: p.tags, caption: p.caption }));
+            .map((p) => ({ id: p.id, takenAt: p.takenAt, takenTo: p.takenTo, place: p.place, tags: p.tags, caption: p.caption }));
           return `export default ${JSON.stringify(docs)};`;
         }
       } catch (err) {

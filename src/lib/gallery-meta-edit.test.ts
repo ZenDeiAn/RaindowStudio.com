@@ -38,7 +38,7 @@ describe('validateMetaBody', () => {
     [{ updates: [{ id: 'a' }, { id: 'a' }] }, 'duplicate photo id'],
     [{ updates: [{ id: 'a', hidden: true }] }, 'not editable here: hidden'],
     [{ updates: [{ id: 'a', srcset: [] }] }, 'not editable here: srcset'],
-    [{ updates: [{ id: 'a', takenAt: '2026-01-02' }] }, '"takenAt"'],
+    [{ updates: [{ id: 'a', takenAt: '2026-02-30' }] }, '"takenAt"'],
     [{ updates: [{ id: 'a', takenAt: 5 }] }, '"takenAt"'],
     [{ updates: [{ id: 'a', place: 5 }] }, '"place" must be a string'],
     [{ updates: [{ id: 'a', place: 'x'.repeat(200) }] }, 'longer than'],
@@ -61,7 +61,6 @@ describe('applyMetaUpdates', () => {
     collection: 'gallery',
     updatedAt: 'u',
     photos: [photo('a', { caption: { ko: '원래' }, alt: { ko: 'alt' }, featured: true }), photo('b', { place: 'Seoul', tags: ['x'] })],
-    order: ['b', 'a'],
   });
 
   it('sets only the edited fields and leaves everything else alone', () => {
@@ -71,7 +70,6 @@ describe('applyMetaUpdates', () => {
     expect(n).toBe(1);
     expect(m.photos[0]).toEqual({ ...before.photos[0], place: 'Tokyo', tags: ['Tokyo'], takenAt: '2026-01-01T00:00:00+09:00' });
     expect(m.photos[1]).toEqual(before.photos[1]);
-    expect(m.order).toEqual(['b', 'a']);
     expect(m.updatedAt).toBe('u');
   });
 
@@ -111,7 +109,7 @@ describe('drafts', () => {
   it('builds no update for an untouched form, even for a UTC date', () => {
     expect(draftUpdate(p, toDraft(p))).toEqual({ update: null });
     const utc = photo('b', { takenAt: '2026-12-03T10:16:41.249Z' });
-    expect(toDraft(utc).local).toBe('2026-12-03T19:16');
+    expect(toDraft(utc).day).toBe('2026-12-03');
     expect(draftUpdate(utc, toDraft(utc))).toEqual({ update: null });
   });
 
@@ -122,15 +120,28 @@ describe('drafts', () => {
     expect(draftUpdate(p, { ...d, caption: { ...d.caption, en: 'Hi ' } }).update).toEqual({ id: 'a', caption: { ko: '안녕', en: 'Hi' } });
   });
 
-  it('keeps the offset and seconds of a changed date', () => {
+  it('stores a changed date as a plain day, with an optional last day', () => {
     const d = toDraft(p);
-    expect(draftUpdate(p, { ...d, local: '2025-05-05T07:30' }).update).toEqual({ id: 'a', takenAt: '2025-05-05T07:30:03+09:00' });
-    expect(draftUpdate(p, { ...d, local: '' })).toEqual({ update: null, error: 'Enter a valid date and time' });
+    expect(draftUpdate(p, { ...d, day: '2025-05-05' }).update).toEqual({ id: 'a', takenAt: '2025-05-05' });
+    expect(draftUpdate(p, { ...d, day: '2024-09-20', to: '2024-09-24' }).update).toEqual({ id: 'a', takenAt: '2024-09-20', takenTo: '2024-09-24' });
+    expect(draftUpdate(p, { ...d, day: '' })).toEqual({ update: null, error: 'Enter a valid date' });
+    expect(draftUpdate(p, { ...d, day: '2024-09-24', to: '2024-09-20' }).error).toBe('The end date is before the start date');
+  });
+
+  it('treats a last day equal to the first day as a single day, and can remove a range', () => {
+    const trip = photo('t', { takenAt: '2024-09-20', takenTo: '2024-09-24' });
+    const d = toDraft(trip);
+    expect(d).toMatchObject({ day: '2024-09-20', to: '2024-09-24' });
+    expect(draftUpdate(trip, { ...d, to: '' }).update).toEqual({ id: 't', takenTo: '' });
+    expect(draftUpdate(trip, { ...d, to: '2024-09-20' }).update).toEqual({ id: 't', takenTo: '' });
+    const m: MediaManifest = { collection: 'gallery', updatedAt: '', photos: [structuredClone(trip)] };
+    applyMetaUpdates(m, [{ id: 't', takenTo: '' }]);
+    expect(m.photos[0]).not.toHaveProperty('takenTo');
   });
 
   it('produces updates the endpoint accepts', () => {
     const d = toDraft(p);
-    const { update } = draftUpdate(p, { ...d, local: '2025-05-05T07:30', place: '', tags: [], caption: { ko: '', en: '', zh: '' } });
+    const { update } = draftUpdate(p, { ...d, day: '2025-05-05', to: '2025-05-07', place: '', tags: [], caption: { ko: '', en: '', zh: '' } });
     const r = validateMetaBody({ updates: [update] }, new Set(['a']));
     expect(r.ok).toBe(true);
     const m: MediaManifest = { collection: 'gallery', updatedAt: '', photos: [structuredClone(p)] };
@@ -138,6 +149,7 @@ describe('drafts', () => {
     expect(m.photos[0]).not.toHaveProperty('place');
     expect(m.photos[0]).not.toHaveProperty('tags');
     expect(m.photos[0]).not.toHaveProperty('caption');
-    expect(m.photos[0].takenAt).toBe('2025-05-05T07:30:03+09:00');
+    expect(m.photos[0].takenAt).toBe('2025-05-05');
+    expect(m.photos[0].takenTo).toBe('2025-05-07');
   });
 });

@@ -29,7 +29,8 @@ export interface Photo {
   album: string;
   width: number;
   height: number;
-  takenAt: string; // ISO date-time (from EXIF / file name; hand-editable, kept by the media script)
+  takenAt: string; // ISO date-time from EXIF / the file, or a hand-set day "YYYY-MM-DD" (kept by the media script)
+  takenTo?: string; // last day "YYYY-MM-DD" for photos from a trip (shown as a date range)
   addedAt: string; // ISO date-time when first ingested
   srcset: PhotoSource[];
   lqip: string; // data URI
@@ -49,6 +50,7 @@ export interface Photo {
 export interface PhotoSearchDoc {
   id: string;
   takenAt: string;
+  takenTo?: string;
   place?: string;
   tags?: string[];
   caption?: PartialLocalized;
@@ -58,9 +60,6 @@ export interface MediaManifest {
   collection: string;
   updatedAt: string;
   photos: Photo[];
-  // optional hand-set display order (photo ids); photos not listed come first, newest first.
-  // Edited from the Gallery page under `npm run dev`; the media script preserves it.
-  order?: string[];
 }
 
 // ---------- posts ----------

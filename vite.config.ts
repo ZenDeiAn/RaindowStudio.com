@@ -1,27 +1,13 @@
 import path from 'node:path';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
-import { defineConfig, type Plugin } from 'vite';
+import { defineConfig, loadEnv, type Plugin } from 'vite';
+import { buildCsp, driveSyncConfigured } from './scripts/csp.ts';
 import contentPlugin from './vite-plugins/content.ts';
 
-/** Content-Security-Policy, production only (the dev server injects inline scripts). */
-const CSP = [
-  "default-src 'self'",
-  "script-src 'self' https://gc.zgo.at",
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://i.ytimg.com",
-  "font-src 'self' data:",
-  "connect-src 'self' https://*.goatcounter.com",
-  "media-src 'self' blob:",
-  "worker-src 'self' blob:",
-  "frame-src https://www.youtube-nocookie.com",
-  "object-src 'none'",
-  "base-uri 'self'",
-  "form-action 'self' mailto:",
-  'upgrade-insecure-requests',
-].join('; ');
-
-function csp(): Plugin {
+/** Content-Security-Policy, production only (the dev server injects inline scripts). See scripts/csp.ts. */
+function csp(driveSync: boolean): Plugin {
+  const CSP = buildCsp(driveSync);
   return {
     name: 'deian-csp',
     apply: 'build',
@@ -31,8 +17,9 @@ function csp(): Plugin {
   };
 }
 
-export default defineConfig({
-  plugins: [contentPlugin(), react(), tailwindcss(), csp()],
+export default defineConfig(({ mode }) => ({
+  // Google entries only when the optional Drive sync has a client ID (VITE_GOOGLE_CLIENT_ID, env or .env.local)
+  plugins: [contentPlugin(), react(), tailwindcss(), csp(driveSyncConfigured(loadEnv(mode, __dirname, 'VITE_')))],
   resolve: {
     alias: { '@': path.resolve(__dirname, 'src') },
   },
@@ -42,4 +29,4 @@ export default defineConfig({
     cssCodeSplit: true,
     assetsInlineLimit: 2048,
   },
-});
+}));

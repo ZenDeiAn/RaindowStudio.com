@@ -164,3 +164,37 @@ h1 .hi { font-weight: 600; color: var(--muted); }
   .studio-sec .proj { grid-template-columns: minmax(0, 1fr); }
   .studio-sec .proj .cover { border-radius: 16px 16px 0 0; }
 }
+
+/* Instagram button: gradient fills the border box too (no light seam at the rounded edges) */
+.btn-ig { border: 0; background: var(--ig) border-box; background-clip: border-box; color: #fff; }
+
+/* ---------- gallery tiles: place / date / tags on the photo ---------- */
+.tile-info { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 26px 10px 9px; text-align: left; color: #fff; font: 600 12px/1.35 var(--font-sans); background: linear-gradient(180deg, transparent, rgba(0, 0, 0, .62)); opacity: 0; transform: translateY(4px); transition: opacity .25s ease, transform .25s ease; pointer-events: none; }
+.tile-info > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-shadow: 0 1px 3px rgba(0, 0, 0, .45); }
+.ti-place { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; }
+.ti-place svg { flex: none; width: 12px; height: 12px; }
+.ti-date { font-weight: 500; opacity: .9; }
+.ti-tags { font-weight: 500; opacity: .85; }
+.pgrid .tile-ph:hover .tile-info, .pgrid .tile-ph:focus-visible .tile-info { opacity: 1; transform: none; }
+.pgrid .tile-ph:hover::after, .pgrid .tile-ph:focus-visible::after { opacity: 0; }
+/* touch screens: no hover — keep a small, always-visible line */
+@media (hover: none) {
+  .tile-info { opacity: 1; transform: none; padding: 18px 6px 5px; font-size: 10.5px; }
+  .ti-tags { display: none; }
+}
+@media (max-width: 640px) { .tile-info { padding: 16px 5px 4px; font-size: 10px; } .ti-place svg { width: 10px; height: 10px; } .ti-date { display: none; } .tile-info:has(.ti-place) .ti-date { display: none; } }
+@media (max-width: 640px) { .tile-info:not(:has(.ti-place)) .ti-date { display: block; } }
+@media (prefers-reduced-motion: reduce) { .tile-info { transition: none; transform: none; } }
+
+/* gallery filters: wrap on wide screens, one swipeable row on phones; a thin divider between groups */
+.gal-bar .fbar { flex-wrap: wrap; row-gap: 8px; }
+.fsep { flex: none; width: 1px; height: 22px; margin: 0 4px; align-self: center; background: var(--line); }
+.fchip { white-space: nowrap; }
+.gal-bar > .seg, .gal-bar > .gedit-tools { margin-left: auto; }
+.fchip .fchip-ico { display: inline-block; width: 13px; height: 13px; margin-right: 3px; vertical-align: -2px; color: var(--mag); }
+.fchip[aria-pressed="true"] .fchip-ico { color: inherit; }
+@media (max-width: 640px) {
+  .gal-bar .fbar { flex-wrap: nowrap; overflow-x: auto; flex: 0 0 calc(100% + 40px); margin: 0 -20px; padding: 2px 20px; scrollbar-width: none; scroll-padding-inline: 20px; }
+  .gal-bar .fbar::-webkit-scrollbar { display: none; }
+  .gal-bar .fchip { flex: none; }
+}

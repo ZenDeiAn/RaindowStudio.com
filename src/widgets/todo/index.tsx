@@ -4,7 +4,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEve
 import { useNavigate } from 'react-router-dom';
 import { Check, ChevronDown, ChevronUp, GripVertical, Pencil, Plus, Target, Trash2, X } from 'lucide-react';
 import type { WidgetProps } from '../registry';
-import { usePersistentState, wkey } from '../shared/storage';
+import { usePersistentState, wkey, writeKey } from '../shared/storage';
 import { pickStrings } from '../shared/utils';
 import {
   FILTERS,
@@ -103,11 +103,7 @@ const STRINGS = {
 
 /** Hand a task to the focus timer: written synchronously (same envelope as storage.ts) so it survives the navigation. */
 function writeFocusTask(text: string) {
-  try {
-    localStorage.setItem(wkey('focus-timer', 'task'), JSON.stringify({ v: 1, d: text }));
-  } catch {
-    /* storage unavailable */
-  }
+  writeKey(wkey('focus-timer', 'task'), JSON.stringify({ v: 1, d: text }));
 }
 
 export default function TodoWidget({ lang }: WidgetProps) {

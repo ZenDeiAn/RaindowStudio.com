@@ -78,7 +78,7 @@ async function processFile(c: CollectionConfig, file: SourceFile, buf: Buffer, h
   const { takenAt: exifDate, exif } = await readExif(buf);
   const mtime = (await stat(file.abs)).mtime;
   const takenAt = exifDate ?? dateFromFileName(file.name) ?? mtime.toISOString();
-  // --force keeps the existing id: the custom order and shared /gallery/<id> links refer to it
+  // --force keeps the existing id: shared /gallery/<id> links refer to it
   const id = keepId ?? photoId(takenAt, hash);
 
   const base = sharp(buf, { failOn: 'none' }).rotate(); // apply EXIF orientation; output carries no metadata
@@ -190,7 +190,6 @@ async function runCollection(c: CollectionConfig) {
   }
 
   const manifest: MediaManifest = { collection: c.name, updatedAt: added || pruned ? new Date().toISOString() : existing.updatedAt || new Date().toISOString(), photos };
-  if (existing.order) manifest.order = existing.order; // hand-set display order (edited from the Gallery page in dev)
   await writeFile(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
   console.log(`✓ ${c.name}: ${added} added · ${skipped} unchanged · ${pruned} file(s) pruned · ${photos.length} total`);
 }

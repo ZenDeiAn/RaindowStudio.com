@@ -110,9 +110,50 @@ export function isValidTakenAt(s: string): boolean {
 
 const LOCALE: Record<Lang, string> = { ko: 'ko-KR', en: 'en-US', zh: 'zh-CN' };
 
-/** "2026년 12월 3일 오후 6:51" in the photo's own time zone (not the viewer's). */
-export function fmtTakenAt(takenAt: string, lang: Lang): string {
-  const w = toWallTime(takenAt);
-  if (!w) return takenAt.slice(0, 10);
-  return new Intl.DateTimeFormat(LOCALE[lang], { dateStyle: 'long', timeStyle: 'short', timeZone: 'UTC' }).format(new Date(`${w.local}:00Z`));
+// ---------- dates: a photo has a day (takenAt) and, for a trip, an optional last day (takenTo) ----------
+
+const DAY_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
+
+/** A real calendar day "YYYY-MM-DD". */
+export function isValidDay(s: string): boolean {
+  const m = DAY_RE.exec(s);
+  if (!m) return false;
+  const [y, mo, d] = m.slice(1).map(Number);
+  if (y < 1900 || y > 2100 || mo < 1 || mo > 12) return false;
+  return d >= 1 && d <= new Date(Date.UTC(y, mo, 0)).getUTCDate();
+}
+
+/** The photo's day in its own time zone: "2026-12-03T18:51:03+09:00" → "2026-12-03"; "2024-09-20" stays. */
+export function photoDay(takenAt: string): string {
+  if (DAY_RE.test(takenAt)) return takenAt;
+  return toWallTime(takenAt)?.local.slice(0, 10) ?? takenAt.slice(0, 10);
+}
+
+type Dated = { takenAt: string; takenTo?: string };
+
+/** Sort key: the last day of the photo (a trip sorts by when it ended). */
+export function photoSortDay(p: Dated): string {
+  return p.takenTo && p.takenTo > photoDay(p.takenAt) ? p.takenTo : photoDay(p.takenAt);
+}
+
+const utc = (day: string) => new Date(`${day}T00:00:00Z`);
+
+/** Long, localized: "2024년 9월 20일~24일" / "September 20 – 24, 2024" / "2024年9月20日至24日". */
+export function fmtPhotoDate(p: Dated, lang: Lang): string {
+  const from = photoDay(p.takenAt);
+  const f = new Intl.DateTimeFormat(LOCALE[lang], { dateStyle: 'long', timeZone: 'UTC' });
+  if (!isValidDay(from)) return from;
+  if (!p.takenTo || p.takenTo <= from || !isValidDay(p.takenTo)) return f.format(utc(from));
+  return f.formatRange(utc(from), utc(p.takenTo));
+}
+
+/** Short, numeric: "2024.09.20", "2024.09.20–24", "2024.09.28–10.02", "2024.12.30–2025.01.02". */
+export function fmtPhotoDateShort(p: Dated): string {
+  const from = photoDay(p.takenAt);
+  const a = from.replace(/-/g, '.');
+  const to = p.takenTo;
+  if (!to || to <= from) return a;
+  if (to.slice(0, 7) === from.slice(0, 7)) return `${a}–${to.slice(8)}`;
+  if (to.slice(0, 4) === from.slice(0, 4)) return `${a}–${to.slice(5).replace('-', '.')}`;
+  return `${a}–${to.replace(/-/g, '.')}`;
 }

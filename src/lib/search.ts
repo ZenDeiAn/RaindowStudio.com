@@ -3,7 +3,7 @@
 import type MiniSearchType from 'minisearch';
 import { WIDGETS } from '@/widgets/meta';
 import type { Dict } from '@/i18n/ko';
-import { fmtDate } from './format';
+import { fmtPhotoDateShort } from './gallery-meta';
 import { LANGS, type Lang, type PhotoSearchDoc } from './types';
 
 const CJK_RUN = /[ㄱ-ㆎ가-힣㐀-鿿豈-﫿]+/g;
@@ -58,8 +58,9 @@ export function photoDocs(photos: readonly PhotoSearchDoc[]): Doc[] {
     for (const l of LANGS) {
       const caption = p.caption?.[l] || '';
       const tagLine = tags.map((t) => `#${t}`).join(' ');
-      const title = caption || p.place || tagLine || fmtDate(p.takenAt);
-      const summary = [title !== p.place ? p.place : '', fmtDate(p.takenAt), title !== tagLine ? tagLine : '']
+      const date = fmtPhotoDateShort(p);
+      const title = caption || p.place || tagLine || date;
+      const summary = [title !== p.place ? p.place : '', date, title !== tagLine ? tagLine : '']
         .filter(Boolean)
         .join(' · ');
       const otherCaptions = Object.values(p.caption ?? {}).filter((c) => c && c !== caption);

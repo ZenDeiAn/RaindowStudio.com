@@ -4,9 +4,9 @@
 // fields into content/media/gallery.json (commit that file to publish).
 import { memo, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { ChangeEvent, KeyboardEvent as ReactKeyboardEvent, MouseEvent as ReactMouseEvent } from 'react';
-import { MapPin, Tag, X } from 'lucide-react';
+import { CalendarDays, MapPin, Tag, X } from 'lucide-react';
 import { imgProps } from '@/content/media';
-import { collectPlaces, collectTags, normalizePlace, normalizeTag, toWallTime } from '@/lib/gallery-meta';
+import { collectPlaces, collectTags, isValidDay, normalizePlace, normalizeTag } from '@/lib/gallery-meta';
 import { GALLERY_META_ENDPOINT, addTags, canonicalTag, draftUpdate, removeTag, toDraft, type MetaDraft, type MetaUpdate } from '@/lib/gallery-meta-edit';
 import { LANGS, type Lang, type Photo } from '@/lib/types';
 
@@ -206,6 +206,7 @@ export default function GalleryMetaEditor({ photos, lang, onDone, reopenKey }: P
             knownTags={knownTags}
             disabled={busy}
             onPlace={(place) => patchSelected(() => ({ place }))}
+            onDate={(day, to) => patchSelected(() => ({ day, to }))}
             onAddTag={(typed) => patchSelected((d) => ({ tags: addTags(d.tags, typed, knownTags) }))}
             onRemoveTag={(typed) => {
               const tag = canonicalTag(typed, knownTags).toLocaleLowerCase();
@@ -265,13 +266,17 @@ function BulkBar(props: {
   knownTags: string[];
   disabled: boolean;
   onPlace: (place: string) => void;
+  onDate: (day: string, to: string) => void;
   onAddTag: (typed: string) => void;
   onRemoveTag: (typed: string) => void;
   onClear: () => void;
 }) {
   const [place, setPlace] = useState('');
   const [tag, setTag] = useState('');
+  const [day, setDay] = useState('');
+  const [to, setTo] = useState('');
   const uid = useId();
+  const dateOk = isValidDay(day) && (!to || (isValidDay(to) && to >= day));
   const hasTag = !!normalizeTag(tag.replace(TAG_SPLIT, ''));
   const addTag = () => {
     if (!hasTag) return;
@@ -293,6 +298,21 @@ function BulkBar(props: {
   return (
     <div className="gmeta-bulk" role="group" aria-label="Edit selected photos">
       <b className="gmeta-bulk-n">{props.count} selected</b>
+      <span className="gmeta-bulk-item">
+        <CalendarDays aria-hidden="true" />
+        <label className="sr-only" htmlFor={`${uid}-day`}>
+          Date for the selected photos
+        </label>
+        <input id={`${uid}-day`} type="date" className="gmeta-input gmeta-date" value={day} onChange={(e) => setDay(e.target.value)} disabled={props.disabled} />
+        <span aria-hidden="true">–</span>
+        <label className="sr-only" htmlFor={`${uid}-to`}>
+          Last day (optional, for a trip)
+        </label>
+        <input id={`${uid}-to`} type="date" className="gmeta-input gmeta-date" value={to} min={day || undefined} onChange={(e) => setTo(e.target.value)} disabled={props.disabled} />
+        <button type="button" className="gedit-btn" onClick={() => props.onDate(day, to > day ? to : '')} disabled={props.disabled || !dateOk}>
+          Set date
+        </button>
+      </span>
       <span className="gmeta-bulk-item">
         <label className="sr-only" htmlFor={`${uid}-place`}>
           Place for the selected photos
@@ -373,7 +393,6 @@ interface RowProps {
 
 const MetaRow = memo(function MetaRow({ photo: p, index, total, lang, draft, dirty, error, selected, disabled, placesListId, tagsListId, knownTags, onPatch, onSelect }: RowProps) {
   const uid = useId();
-  const offset = toWallTime(p.takenAt)?.offset ?? '+09:00';
   const label = p.alt?.[lang] || p.caption?.[lang] || p.source;
   const hasCaption = LANGS.some((l) => draft.caption[l]);
   const [capsOpen] = useState(hasCaption); // initial state only: never collapse while typing
@@ -406,18 +425,35 @@ const MetaRow = memo(function MetaRow({ photo: p, index, total, lang, draft, dir
       <div className="gmeta-fields">
         <div className="gmeta-field">
           <label htmlFor={`${uid}-date`}>
-            Date &amp; time <span className="gmeta-hint">UTC{offset}</span>
+            Date <span className="gmeta-hint">to = last day of a trip (optional)</span>
           </label>
-          <input
-            id={`${uid}-date`}
-            type="datetime-local"
-            className={`gmeta-input${error ? ' is-err' : ''}`}
-            value={draft.local}
-            onChange={(e) => onPatch(p.id, { local: e.target.value })}
-            aria-invalid={!!error}
-            aria-describedby={error ? `${uid}-err` : undefined}
-            disabled={disabled}
-          />
+          <span className="gmeta-dates">
+            <input
+              id={`${uid}-date`}
+              type="date"
+              className={`gmeta-input gmeta-date${error ? ' is-err' : ''}`}
+              value={draft.day}
+              onChange={(e) => onPatch(p.id, { day: e.target.value })}
+              aria-invalid={!!error}
+              aria-describedby={error ? `${uid}-err` : undefined}
+              disabled={disabled}
+            />
+            <span aria-hidden="true">–</span>
+            <input
+              type="date"
+              aria-label="Last day (optional)"
+              className={`gmeta-input gmeta-date${error ? ' is-err' : ''}`}
+              value={draft.to}
+              min={draft.day || undefined}
+              onChange={(e) => onPatch(p.id, { to: e.target.value })}
+              disabled={disabled}
+            />
+            {draft.to && (
+              <button type="button" className="gmeta-x" aria-label="Single day (remove the last day)" onClick={() => onPatch(p.id, { to: '' })} disabled={disabled}>
+                <X />
+              </button>
+            )}
+          </span>
           {error && (
             <span id={`${uid}-err`} className="gmeta-err">
               {error}

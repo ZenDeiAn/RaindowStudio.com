@@ -1,13 +1,13 @@
 // Owner-only photo info editing: request validation and manifest patching for the dev endpoint
 // (vite-plugins/content.ts), plus tag-entry helpers for the editor UI. Never imported by public
 // page code, so none of this reaches the production bundle. Unit-tested in gallery-meta-edit.test.ts.
-import { MAX_PLACE_LENGTH, MAX_TAGS_PER_PHOTO, fromWallTime, isValidTakenAt, normalizePlace, normalizeTag, toWallTime } from './gallery-meta';
+import { MAX_PLACE_LENGTH, MAX_TAGS_PER_PHOTO, isValidDay, isValidTakenAt, normalizePlace, normalizeTag, photoDay } from './gallery-meta';
 import { LANGS, type Lang, type MediaManifest, type PartialLocalized, type Photo } from './types';
 
 export const GALLERY_META_ENDPOINT = '/__deian/gallery-meta';
 export const MAX_CAPTION_LENGTH = 500;
 /** The only Photo fields the info editor may change. */
-export const META_FIELDS = ['takenAt', 'place', 'tags', 'caption'] as const;
+export const META_FIELDS = ['takenAt', 'takenTo', 'place', 'tags', 'caption'] as const;
 
 /**
  * One photo's changes. A field that is present replaces the stored value; a field that is absent is
@@ -15,7 +15,8 @@ export const META_FIELDS = ['takenAt', 'place', 'tags', 'caption'] as const;
  */
 export interface MetaUpdate {
   id: string;
-  takenAt?: string;
+  takenAt?: string; // a day "YYYY-MM-DD" (or a full ISO date-time)
+  takenTo?: string; // last day of a trip "YYYY-MM-DD"; "" removes it
   place?: string;
   tags?: string[];
   caption?: PartialLocalized;
@@ -43,10 +44,17 @@ export function validateMetaBody(body: unknown, knownIds: ReadonlySet<string>): 
     const u: MetaUpdate = { id };
 
     if ('takenAt' in raw) {
-      if (typeof raw.takenAt !== 'string' || !isValidTakenAt(raw.takenAt)) {
-        return { ok: false, error: `${at}: "takenAt" must be an ISO date-time with an offset, e.g. 2026-12-03T18:51:00+09:00` };
+      if (typeof raw.takenAt !== 'string' || !(isValidDay(raw.takenAt) || isValidTakenAt(raw.takenAt))) {
+        return { ok: false, error: `${at}: "takenAt" must be a day like 2024-09-20` };
       }
       u.takenAt = raw.takenAt;
+    }
+    if ('takenTo' in raw) {
+      if (typeof raw.takenTo !== 'string' || (raw.takenTo !== '' && !isValidDay(raw.takenTo))) {
+        return { ok: false, error: `${at}: "takenTo" must be a day like 2024-09-24, or "" to remove it` };
+      }
+      if (raw.takenTo && u.takenAt && raw.takenTo < photoDay(u.takenAt)) return { ok: false, error: `${at}: "takenTo" is before "takenAt"` };
+      u.takenTo = raw.takenTo;
     }
     if ('place' in raw) {
       if (typeof raw.place !== 'string') return { ok: false, error: `${at}: "place" must be a string` };
@@ -91,6 +99,7 @@ export function applyMetaUpdates(manifest: MediaManifest, updates: readonly Meta
     if (!p) continue;
     const before = JSON.stringify(pickMeta(p));
     if (u.takenAt !== undefined) p.takenAt = u.takenAt;
+    if (u.takenTo !== undefined) setOrDelete(p, 'takenTo', u.takenTo && u.takenTo > photoDay(p.takenAt) ? u.takenTo : undefined);
     if (u.place !== undefined) setOrDelete(p, 'place', u.place || undefined);
     if (u.tags !== undefined) setOrDelete(p, 'tags', u.tags.length ? u.tags : undefined);
     if (u.caption !== undefined) setOrDelete(p, 'caption', Object.keys(u.caption).length ? u.caption : undefined);
@@ -100,10 +109,10 @@ export function applyMetaUpdates(manifest: MediaManifest, updates: readonly Meta
 }
 
 function pickMeta(p: Photo) {
-  return { takenAt: p.takenAt, place: p.place, tags: p.tags, caption: p.caption };
+  return { takenAt: p.takenAt, takenTo: p.takenTo, place: p.place, tags: p.tags, caption: p.caption };
 }
 
-function setOrDelete<K extends 'place' | 'tags' | 'caption'>(p: Photo, key: K, value: Photo[K] | undefined) {
+function setOrDelete<K extends 'takenTo' | 'place' | 'tags' | 'caption'>(p: Photo, key: K, value: Photo[K] | undefined) {
   if (value === undefined) delete p[key];
   else p[key] = value;
 }
@@ -145,15 +154,17 @@ export function removeTag(current: readonly string[], tag: string): string[] {
 
 /** What the editor form holds for one photo. */
 export interface MetaDraft {
-  local: string; // <input type="datetime-local"> value, in the photo's own offset
+  day: string; // <input type="date">: the photo's day, or the first day of a trip
+  to: string; // optional last day of a trip ("" = a single day)
   place: string;
   tags: string[];
   caption: Record<Lang, string>;
 }
 
-export function toDraft(p: Pick<Photo, 'takenAt' | 'place' | 'tags' | 'caption'>): MetaDraft {
+export function toDraft(p: Pick<Photo, 'takenAt' | 'takenTo' | 'place' | 'tags' | 'caption'>): MetaDraft {
   return {
-    local: toWallTime(p.takenAt)?.local ?? '',
+    day: photoDay(p.takenAt),
+    to: p.takenTo ?? '',
     place: p.place ?? '',
     tags: p.tags ? [...p.tags] : [],
     caption: { ko: p.caption?.ko ?? '', en: p.caption?.en ?? '', zh: p.caption?.zh ?? '' },
@@ -164,17 +175,17 @@ const sameList = (a: readonly string[], b: readonly string[]) => a.length === b.
 
 /**
  * The update to send for one photo, or null when the form matches what is stored.
- * Only changed fields are included. A date that was not touched is never rewritten (even a UTC one),
- * and a changed date keeps the photo's offset and seconds.
+ * Only changed fields are included; a day that was not touched is never rewritten.
+ * A last day equal to the first day means "a single day".
  */
-export function draftUpdate(p: Pick<Photo, 'id' | 'takenAt' | 'place' | 'tags' | 'caption'>, d: MetaDraft): { update: MetaUpdate | null; error?: string } {
+export function draftUpdate(p: Pick<Photo, 'id' | 'takenAt' | 'takenTo' | 'place' | 'tags' | 'caption'>, d: MetaDraft): { update: MetaUpdate | null; error?: string } {
   const u: MetaUpdate = { id: p.id };
-  const wall = toWallTime(p.takenAt);
-  if (d.local !== (wall?.local ?? '')) {
-    const iso = fromWallTime(d.local, wall?.offset, wall?.seconds);
-    if (!iso) return { update: null, error: 'Enter a valid date and time' };
-    u.takenAt = iso;
-  }
+  if (!isValidDay(d.day)) return { update: null, error: 'Enter a valid date' };
+  if (d.to && !isValidDay(d.to)) return { update: null, error: 'Enter a valid end date' };
+  if (d.to && d.to < d.day) return { update: null, error: 'The end date is before the start date' };
+  const to = d.to && d.to > d.day ? d.to : '';
+  if (d.day !== photoDay(p.takenAt)) u.takenAt = d.day;
+  if (to !== (p.takenTo ?? '') || (u.takenAt && to)) u.takenTo = to;
   const place = normalizePlace(d.place);
   if (place !== (p.place ?? '')) u.place = place;
   if (!sameList(d.tags, p.tags ?? [])) u.tags = [...d.tags];

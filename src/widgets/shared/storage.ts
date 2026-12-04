@@ -16,13 +16,52 @@ function readRaw(k: string): string | null {
     return null;
   }
 }
-function writeRaw(k: string, v: string) {
+function writeRaw(k: string, v: string, silent = false) {
   try {
     localStorage.setItem(k, v);
   } catch {
     /* quota / private mode: keep working in memory */
+    return;
   }
+  if (!silent) for (const fn of changeListeners) fn(k);
 }
+
+// ───────────── change notifications (used by the optional Google Drive sync)
+type ChangeListener = (key: string) => void;
+const changeListeners = new Set<ChangeListener>();
+const externalListeners = new Map<string, Set<(raw: string) => void>>();
+
+/** Called after any tool key is written in this tab (by usePersistentState or writeKey). */
+export function onKeyChange(fn: ChangeListener): () => void {
+  changeListeners.add(fn);
+  return () => changeListeners.delete(fn);
+}
+
+/** Write a raw value coming from outside (e.g. Drive) and push it into mounted tools. Does not fire onKeyChange. */
+export function applyExternal(k: string, raw: string) {
+  writeRaw(k, raw, true);
+  for (const fn of externalListeners.get(k) ?? []) fn(raw);
+}
+
+/** Write a raw envelope string for a tool key (keeps sync informed). */
+export function writeKey(k: string, raw: string) {
+  writeRaw(k, raw);
+}
+
+/** Every tool key currently in localStorage. */
+export function listKeys(): string[] {
+  const out: string[] = [];
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith(PREFIX)) out.push(k);
+    }
+  } catch {
+    /* ignore */
+  }
+  return out;
+}
+export const readKey = readRaw;
 
 export interface PersistOptions<T> {
   /** bump when the stored shape changes, and provide `migrate` */
@@ -98,19 +137,27 @@ export function usePersistentState<T>(widget: string, key: string, initial: T, o
     };
   }, [persist]);
 
-  // cross-tab sync
+  // cross-tab sync + values pulled from Google Drive
   useEffect(() => {
-    const on = (e: StorageEvent) => {
-      if (e.key !== k || e.newValue == null) return;
+    const take = (raw: string) => {
       try {
-        const env = JSON.parse(e.newValue) as Envelope<T>;
+        const env = JSON.parse(raw) as Envelope<T>;
         if (env.v === (optsRef.current.version ?? 1)) setValue(env.d);
       } catch {
         /* ignore */
       }
     };
+    const on = (e: StorageEvent) => {
+      if (e.key === k && e.newValue != null) take(e.newValue);
+    };
+    let set = externalListeners.get(k);
+    if (!set) externalListeners.set(k, (set = new Set()));
+    set.add(take);
     window.addEventListener('storage', on);
-    return () => window.removeEventListener('storage', on);
+    return () => {
+      window.removeEventListener('storage', on);
+      set.delete(take);
+    };
   }, [k]);
 
   return [value, setValue] as const;
@@ -136,7 +183,8 @@ export function importAll(json: string): number {
   let n = 0;
   for (const [k, v] of Object.entries(parsed.data)) {
     if (k.startsWith(PREFIX) && typeof v === 'string') {
-      writeRaw(k, v);
+      applyExternal(k, v);
+      for (const fn of changeListeners) fn(k);
       n++;
     }
   }

@@ -292,9 +292,9 @@ export const site = {
   ] satisfies { glyph: string; level: 1 | 2 | 3 | 4 | 5; name: Localized; note: Localized }[],
 
   mottos: {
-    ko: ['어둠은 나에게 검은 눈을 주었지만, 나는 그것으로 빛을 찾는다.', '항상 갈망하라, 항상 우직하라.'],
-    en: ['Darkness gave me black eyes, but I use them to seek light.', 'Stay hungry, stay foolish.'],
-    zh: ['黑夜给了我一双黑色的眼睛，我却用它寻找光明。', '求知若饥，虚心若愚。'],
+    ko: ['어둠은 나에게 검은 눈을 주었지만, 나는 그것으로 빛을 찾는다.', '비가 내려도, 구름 위의 무지개는 여전히 보인다.'],
+    en: ['Darkness gave me black eyes, but I use them to seek light.', 'Even the sky raining though rainbow over the cloud still visible.'],
+    zh: ['黑夜给了我一双黑色的眼睛，我却用它寻找光明。', '即使天空下着雨，云层之上的彩虹依然可见。'],
   } satisfies Localized<string[]>,
 
   studio: {
