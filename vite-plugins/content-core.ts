@@ -70,6 +70,7 @@ const frontmatterSchema = z
     facts: z.array(z.object({ label: z.string().min(1), value: z.string().min(1) }).strict()).optional(),
     gear: z.array(z.object({ icon: z.enum(GEAR_ICONS), name: z.string().min(1), note: z.string().optional() }).strict()).optional(),
     gearLabel: z.string().min(1).optional(),
+    links: z.array(z.object({ label: z.string().min(1), href: z.string().regex(/^https:\/\//, 'must start with https://') }).strict()).optional(),
     legacyIds: z.array(z.union([z.string(), z.number()]).transform(String)).optional(),
   })
   .strict();
@@ -454,7 +455,7 @@ export async function loadPosts({ includeDrafts }: { includeDrafts: boolean }): 
     };
     for (const v of versions) {
       const rendered = await renderPost(v);
-      meta.versions[v.lang] = { lang: v.lang, title: v.data.title, summary: v.data.summary, readingMinutes: readingMinutes(rendered.text), facts: v.data.facts, gear: v.data.gear, gearLabel: v.data.gearLabel };
+      meta.versions[v.lang] = { lang: v.lang, title: v.data.title, summary: v.data.summary, readingMinutes: readingMinutes(rendered.text), facts: v.data.facts, gear: v.data.gear, gearLabel: v.data.gearLabel, links: v.data.links };
     }
     metas.push(meta);
   }

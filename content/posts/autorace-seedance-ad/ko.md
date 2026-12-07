@@ -7,6 +7,9 @@ tags: [AI, Seedance, Video, Game, Ad]
 cover: cover
 layout: case
 draft: false
+links:
+  - { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.peb.autorace" }
+  - { label: "App Store", href: "https://apps.apple.com/app/id6829970428" }
 gearLabel: "제작 도구"
 gear:
   - { icon: ai, name: "Seedance", note: "AI 영상 · 사운드 생성" }
@@ -50,12 +53,6 @@ AutoRace는 한 손으로 즐기는 레이싱 게임입니다. 차는 알아서 
 2. **프롬프트 · 레퍼런스** 장면별로 텍스트 프롬프트를 쓰고, 멀티모달 레퍼런스를 함께 넣어 차량과 화면의 톤을 맞췄습니다.
 3. **Seedance 생성** 컷마다 영상을 생성했습니다. 엔진음과 효과음도 Seedance가 영상과 함께 생성한 것을 썼습니다.
 4. **CapCut 편집** 고른 컷을 이어 붙여 리듬을 맞추고, 로고와 버튼이 들어간 엔드 카드로 마무리했습니다.
-:::
-
-:::cta[AutoRace, 지금 플레이해 보세요.]
-Google Play에서 무료로 받을 수 있습니다.
-
-[Google Play에서 보기](https://play.google.com/store/apps/details?id=com.peb.autorace) [메일 보내기](mailto:zendeian@raindowstudio.com)
 :::
 
 :::fine

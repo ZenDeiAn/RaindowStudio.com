@@ -1,6 +1,9 @@
 ---
 title: "Making a Game Ad with Seedance: AutoRace"
 summary: "A 30-second vertical ad for the mobile racing game AutoRace, generated with the AI video model Seedance and edited in CapCut."
+links:
+  - { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.peb.autorace" }
+  - { label: "App Store", href: "https://apps.apple.com/app/id6829970428" }
 gearLabel: "Made with"
 gear:
   - { icon: ai, name: "Seedance", note: "AI video and sound generation" }
@@ -44,12 +47,6 @@ Nothing was filmed. The shots were made from text prompts and reference material
 2. **Prompts · References** I wrote a text prompt for each scene and added multimodal references to keep the car and the look consistent.
 3. **Seedance generation** I generated the video shot by shot. The engine sounds and effects are the ones Seedance generated together with the video.
 4. **CapCut edit** I joined the selected shots, set the rhythm, and closed with an end card that carries the logo and the button.
-:::
-
-:::cta[Play AutoRace now.]
-It is free to download on Google Play.
-
-[View on Google Play](https://play.google.com/store/apps/details?id=com.peb.autorace) [Send an email](mailto:zendeian@raindowstudio.com)
 :::
 
 :::fine

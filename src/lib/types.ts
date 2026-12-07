@@ -82,6 +82,8 @@ export interface PostVersion {
   gear?: { icon: GearIcon; name: string; note?: string }[];
   /** heading of the gear strip when it is not camera equipment (default: "Shot with") */
   gearLabel?: string;
+  /** case layout: small outbound buttons under the lead (store pages, live site …) */
+  links?: { label: string; href: string }[];
 }
 
 export interface PostMeta {

@@ -11,6 +11,7 @@
 @import './gallery-meta.css' layer(components);
 @import './clean.css' layer(components);
 @import './case.css' layer(components);
+@import './music.css' layer(components);
 
 /* Design tokens exposed to Tailwind utilities (text-muted, bg-card, border-line, text-cyan …) */
 @theme inline {

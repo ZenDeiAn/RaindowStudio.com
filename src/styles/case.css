@@ -8,6 +8,13 @@
 .case-head h1 { font-size: clamp(38px, 7vw, 88px); line-height: 1.05; letter-spacing: -.045em; font-weight: 800; margin: 18px 0 26px; max-width: 10.5em; text-wrap: balance; }
 .case-lead { font-size: clamp(17px, 1.6vw, 21px); line-height: 1.7; color: color-mix(in srgb, var(--text) 80%, var(--muted)); max-width: 46ch; margin: 0; }
 
+/* outbound links (store pages …): small quiet pills, not a call to action */
+.case-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; }
+.case-links a { display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 12px 0 16px; border-radius: 999px; border: 1px solid var(--line); color: var(--text); font-weight: 600; font-size: 13.5px; text-decoration: none; transition: border-color .2s, background-color .2s; }
+.case-links a:hover { border-color: var(--text); background: var(--case-soft); }
+.case-links svg { width: 15px; height: 15px; color: var(--muted); transition: transform .2s; }
+.case-links a:hover svg { transform: translate(1px, -1px); color: var(--text); }
+
 /* the kit: icon + icon + … */
 .case-gear { margin-top: clamp(34px, 5vw, 52px); }
 .case-gear-h { font: 600 12px var(--font-sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
@@ -138,6 +145,7 @@
 .js .case-head.in > .case-kicker, .js .case-head.in > h1, .js .case-head.in > .case-lead, .js .case-head.in > .case-gear > .case-gear-h, .js .case-head.in > .post-meta { animation: case-up .9s cubic-bezier(.2, .8, .2, 1) backwards; }
 .js .case-head.in > h1 { animation-delay: .08s; }
 .js .case-head.in > .case-lead { animation-delay: .18s; }
+.js .case-head.in > .case-links { animation: case-up .9s cubic-bezier(.2, .8, .2, 1) .24s backwards; }
 .js .case-head.in > .case-gear > .case-gear-h { animation-delay: .3s; }
 .js .case-head.in > .post-meta { animation-delay: .9s; }
 .js .case-head.in .case-gear .item { animation: case-up .7s cubic-bezier(.2, .8, .2, 1) backwards; animation-delay: calc(.36s + var(--i, 0) * .22s); }

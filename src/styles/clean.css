@@ -99,7 +99,7 @@ h1 .hi { font-weight: 600; color: var(--muted); }
 .cover.noimg { background: var(--bg2); }
 
 /* ---------- mono only for code, keys and clock digits ---------- */
-.search-btn, .lang-btn, .pop .sub, .cover.noimg span, .langs span, .empty, .post-meta, .lang-switch button,
+.search-btn, .lang-btn, .pop .sub, .cover.noimg span, .langs span, .empty, .post-meta,
 .toc, .toc-inline summary, .post-nav small, .ig .ig-stats b, .month-head, .lb-top, .proj-links .small, .motto,
 .yt-ch, .wcard .new, .wcard .go, .sgroup h2, .cmdk-foot, .mono, .socials .lbl-find, .t-ig .handle, .t-ig .sub,
 .now-item small, .stat b, .meta, .read, .ig-handle, .ig-stats, .ph figcaption, footer small, footer a.small,

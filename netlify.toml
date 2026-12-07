@@ -33,6 +33,12 @@
   [headers.values]
     Cache-Control = "public, max-age=86400"
 
+# Background music (public/audio/*.mp3, listed in content/music.ts)
+[[headers]]
+  for = "/audio/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
 [[headers]]
   for = "/*"
   [headers.values]

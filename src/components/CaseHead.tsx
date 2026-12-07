@@ -1,5 +1,6 @@
 // Header of a "case" post (portfolio case study): kicker, big title, lead, the kit as icons joined by "+", facts.
 import { Fragment, type CSSProperties, type ReactNode } from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import type { GearIcon, PostVersion } from '@/lib/types';
 
 // Original line drawings (not product photos): a mirrorless body, a zoom lens, a round reflector, a small LED light,
@@ -68,6 +69,16 @@ export function CaseHead({ kicker, v, meta, shotWith }: { kicker: string; v: Pos
       <div className="case-kicker">{kicker}</div>
       <h1>{v.title}</h1>
       <p className="case-lead">{v.summary}</p>
+      {!!v.links?.length && (
+        <p className="case-links">
+          {v.links.map((l) => (
+            <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer">
+              {l.label}
+              <ArrowUpRight aria-hidden="true" />
+            </a>
+          ))}
+        </p>
+      )}
       {!!v.gear?.length && (
         <div className="case-gear" role="group" aria-label={v.gearLabel ?? shotWith}>
           <span className="case-gear-h">{v.gearLabel ?? shotWith}</span>

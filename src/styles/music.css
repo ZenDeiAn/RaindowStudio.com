@@ -1,0 +1,88 @@
+/* Background music player (MusicPlayer.tsx): a round button fixed to the corner + a small panel above it. */
+.mp { position: fixed; right: max(20px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); z-index: 60; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+
+/* the bar: a pill that is just the round button until the console slides out of it */
+.mp-bar { display: flex; align-items: center; height: 48px; border-radius: 24px; border: 1px solid var(--line); background: color-mix(in srgb, var(--card) 90%, transparent); backdrop-filter: blur(12px); box-shadow: 0 6px 24px -10px rgba(0, 0, 0, .35); transition: border-color .25s, box-shadow .25s; }
+.mp-bar:hover, .mp-bar:has(:focus-visible), .mp.peek .mp-bar { border-color: color-mix(in srgb, var(--text) 22%, var(--line)); box-shadow: 0 10px 30px -12px rgba(0, 0, 0, .4); }
+
+.mp-console { max-width: 0; overflow: hidden; opacity: 0; transition: max-width .55s cubic-bezier(.3, .9, .3, 1), opacity .3s ease; }
+.mp-console-in { display: flex; align-items: center; gap: 2px; width: 272px; padding: 0 2px 0 18px; }
+.mp-title { flex: 1; min-width: 0; margin-right: 6px; font-size: 13.5px; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mp-console .mp-ic svg { fill: currentColor; }
+.mp-bar:hover .mp-console, .mp-bar:has(:focus-visible) .mp-console, .mp.peek .mp-console { max-width: 272px; opacity: 1; }
+/* sliding away again takes its time, like a drawer closing */
+.mp-bar:not(:hover):not(:has(:focus-visible)) .mp-console { transition-duration: .7s, .45s; transition-delay: .12s, .12s; }
+.mp.peek .mp-bar .mp-console { transition-delay: 0s, 0s; }
+
+.mp-fab { flex: none; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; color: var(--text); cursor: pointer; transition: transform .25s cubic-bezier(.3, 1.5, .5, 1), background-color .2s, color .2s; }
+.mp-fab:hover { transform: scale(1.06); }
+.mp-fab:active { transform: scale(.94); }
+.mp-fab svg { width: 20px; height: 20px; }
+.mp.playing .mp-fab, .mp.open .mp-fab { background: var(--text); color: var(--bg); }
+.mp-fab { position: relative; overflow: hidden; }
+.mp-fab-ic { position: relative; display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; }
+.mp-fab-cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; animation: mp-spin 12s linear infinite paused; }
+.mp.playing .mp-fab-cover { animation-play-state: running; }
+.mp-fab.has-cover .mp-fab-ic { background: rgba(0, 0, 0, .42); color: #fff; }
+.mp-fab.has-cover { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); }
+
+/* three bars that bounce while a track is playing */
+.mp-eq { display: inline-flex; align-items: flex-end; gap: 3px; height: 16px; }
+.mp-eq b { width: 3px; height: 100%; border-radius: 2px; background: currentColor; transform-origin: bottom; animation: mp-eq 1.1s ease-in-out infinite; }
+.mp-eq b:nth-child(2) { animation-duration: .8s; animation-delay: -.3s; }
+.mp-eq b:nth-child(3) { animation-duration: 1.3s; animation-delay: -.6s; }
+@keyframes mp-eq { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
+
+.mp-panel { width: min(300px, calc(100vw - 32px)); padding: 14px 16px 10px; border-radius: 20px; border: 1px solid var(--line); background: color-mix(in srgb, var(--card) 94%, transparent); backdrop-filter: blur(18px); box-shadow: 0 24px 60px -24px rgba(0, 0, 0, .45); animation: mp-in .28s cubic-bezier(.2, .8, .2, 1) backwards; transform-origin: bottom right; }
+@keyframes mp-in { from { opacity: 0; transform: translateY(10px) scale(.96); } }
+.mp-head { display: flex; align-items: center; justify-content: space-between; font: 600 11px var(--font-sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+
+.mp-ic { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; color: var(--muted); cursor: pointer; transition: color .2s, background-color .2s; }
+.mp-ic:hover { color: var(--text); background: var(--bg2); }
+.mp-ic svg { width: 17px; height: 17px; }
+.mp-head .mp-ic { margin-right: -8px; }
+
+.mp-now { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+/* a little record: label in the middle, grooves around it; it turns while playing */
+.mp-disc { flex: none; width: 46px; height: 46px; border-radius: 50%; background-image: radial-gradient(circle, var(--card) 0 11%, #e39468 12% 30%, transparent 31%), conic-gradient(from 20deg, transparent, rgba(255, 255, 255, .16), transparent 25%, transparent 50%, rgba(255, 255, 255, .16), transparent 75%), repeating-radial-gradient(circle, #1f1f1f 0 2px, #111 2px 4px); box-shadow: 0 0 0 1px var(--line); animation: mp-spin 5s linear infinite paused; }
+.mp.playing .mp-disc { animation-play-state: running; }
+.mp-cover { flex: none; width: 52px; height: 52px; border-radius: 12px; object-fit: cover; box-shadow: 0 0 0 1px var(--line), 0 8px 18px -10px rgba(0, 0, 0, .5); }
+@keyframes mp-spin { to { transform: rotate(360deg); } }
+.mp-meta { min-width: 0; }
+.mp-meta b { display: block; font-size: 15.5px; font-weight: 700; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mp-meta small { display: block; font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.mp input[type='range'] { width: 100%; height: 18px; margin: 0; accent-color: var(--text); cursor: pointer; }
+.mp input[type='range']:disabled { cursor: default; opacity: .5; }
+.mp-seek { display: grid; grid-template-columns: 1fr 1fr; margin-top: 12px; font: 500 11px var(--font-mono); color: var(--faint); font-variant-numeric: tabular-nums; }
+.mp-seek input { grid-column: 1 / -1; }
+.mp-seek span:last-child { text-align: right; }
+
+.mp-ctl { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 4px; }
+.mp-play { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; background: var(--text); color: var(--bg); cursor: pointer; transition: transform .2s cubic-bezier(.3, 1.5, .5, 1); }
+.mp-play:hover { transform: scale(1.06); }
+.mp-play:active { transform: scale(.94); }
+.mp-play svg { width: 19px; height: 19px; fill: currentColor; }
+
+.mp-vol { display: flex; align-items: center; gap: 6px; margin: 6px 0 0 -8px; }
+
+.mp-list { list-style: none; margin: 10px -8px 0; padding: 8px 0 0; border-top: 1px solid var(--line); max-height: 216px; overflow-y: auto; }
+.mp-list .c { flex: none; width: 30px; height: 30px; border-radius: 7px; object-fit: cover; box-shadow: 0 0 0 1px var(--line); }
+.mp-list .c.none { background: radial-gradient(circle, var(--card) 0 14%, #e39468 15% 34%, #1a1a1a 35%); border-radius: 50%; }
+.mp-list button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 5px 8px; border-radius: 10px; text-align: left; font-size: 13.5px; color: var(--muted); cursor: pointer; transition: background-color .2s, color .2s; }
+.mp-list button:hover { background: var(--bg2); color: var(--text); }
+.mp-list button.on { color: var(--text); font-weight: 600; }
+.mp-list .n { flex: none; width: 20px; display: grid; place-items: center; font: 500 11px var(--font-mono); color: var(--faint); }
+.mp-list .n .mp-eq { height: 11px; gap: 2px; color: #b4552d; }
+.mp-list .n .mp-eq b { width: 2px; }
+[data-theme='dark'] .mp-list .n .mp-eq { color: #e39468; }
+.mp-list .t { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.mp button:focus-visible, .mp input:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
+@media (max-width: 640px) {
+  .mp { right: max(14px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom)); }
+  .mp-console-in { width: 236px; padding-left: 16px; }
+  .mp-bar:hover .mp-console, .mp-bar:has(:focus-visible) .mp-console, .mp.peek .mp-console { max-width: 236px; }
+}
+@media print { .mp { display: none; } }

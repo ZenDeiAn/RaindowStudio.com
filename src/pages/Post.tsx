@@ -12,7 +12,7 @@ import { zh } from '@/i18n/zh';
 import { fetchViews, analyticsEnabled } from '@/lib/analytics';
 import { fmtDate } from '@/lib/format';
 import { usePageMeta, useReducedMotion } from '@/lib/hooks';
-import { LANGS, type Lang, type PostBody, type TocItem } from '@/lib/types';
+import type { Lang, PostBody, TocItem } from '@/lib/types';
 import NotFound from './NotFound';
 
 const LANG_NAMES: Record<Lang, string> = { ko: ko.langName, en: en.langName, zh: zh.langName };
@@ -64,9 +64,8 @@ export default function Post() {
   const { post, redirect } = findPost(slug);
   const reduce = useReducedMotion();
 
-  const initial = post ? versionFor(post, lang).lang : lang;
-  const [viewLang, setViewLang] = useState<Lang>(initial);
-  useEffect(() => setViewLang(initial), [initial, slug]);
+  // the post follows the site language (switched in the top navigation); a missing translation falls back to the main one
+  const viewLang: Lang = post ? versionFor(post, lang).lang : lang;
 
   const [body, setBody] = useState<PostBody | null>(null);
   const [loadedKey, setLoadedKey] = useState('');
@@ -169,15 +168,6 @@ export default function Post() {
             <Eye /> {t.common.views(views)}
           </span>
         </>
-      )}
-      {post.langs.length > 1 && (
-        <span className="lang-switch" role="group" aria-label={t.nav.language}>
-          {LANGS.filter((l) => post.langs.includes(l)).map((l) => (
-            <button key={l} type="button" aria-pressed={viewLang === l} onClick={() => setViewLang(l)} lang={l} title={LANG_NAMES[l]}>
-              {l.toUpperCase()}
-            </button>
-          ))}
-        </span>
       )}
       {post.draft && <span className="badge draft" style={{ position: 'static' }}>{t.common.draft}</span>}
     </>

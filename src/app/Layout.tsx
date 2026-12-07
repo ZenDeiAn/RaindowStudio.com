@@ -1,6 +1,7 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
 import { Outlet, ScrollRestoration, useLocation, useNavigation } from 'react-router-dom';
 import { Footer } from '@/components/Footer';
+import { MusicPlayer } from '@/components/MusicPlayer';
 import { Nav } from '@/components/Nav';
 import { initAnalytics, trackPage } from '@/lib/analytics';
 import { useI18n } from './providers';
@@ -99,6 +100,7 @@ export function Layout() {
         <Outlet />
       </main>
       <Footer />
+      <MusicPlayer />
       {palette && (
         <Suspense fallback={null}>
           <CommandPalette onClose={() => setPalette(false)} />

@@ -1,6 +1,9 @@
 ---
 title: "用 Seedance 制作游戏广告视频：AutoRace"
 summary: "为手机赛车游戏 AutoRace 制作的 30 秒竖版广告视频：用 AI 视频生成模型 Seedance 生成，用剪映剪辑。"
+links:
+  - { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.peb.autorace" }
+  - { label: "App Store", href: "https://apps.apple.com/app/id6829970428" }
 gearLabel: "制作工具"
 gear:
   - { icon: ai, name: "Seedance", note: "AI 视频与声音生成" }
@@ -44,12 +47,6 @@ AutoRace 是一款单指操作的赛车游戏。赛车自动行驶，玩家只�
 2. **提示词 · 参考** 为每个场景写文字提示词，并加入多模态参考，让赛车和画面风格保持一致。
 3. **Seedance 生成** 逐个镜头生成视频。引擎声和音效用的也是 Seedance 随视频一起生成的声音。
 4. **剪映剪辑** 把选好的镜头接起来，调整节奏，最后加上带标志和按钮的结尾卡。
-:::
-
-:::cta[现在就来玩 AutoRace。]
-可以在 Google Play 免费下载。
-
-[在 Google Play 查看](https://play.google.com/store/apps/details?id=com.peb.autorace) [发送邮件](mailto:zendeian@raindowstudio.com)
 :::
 
 :::fine
