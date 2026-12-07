@@ -35,7 +35,7 @@ export const flush = async () => {
 };
 
 /** In-memory Drive REST v3 (appDataFolder only), served through a fake fetch. */
-export function fakeDrive(validTokens: Set<string>) {
+export function fakeDrive(validTokens: Set<string>, user: { permissionId?: string; emailAddress?: string } = { permissionId: 'u-me', emailAddress: 'me@example.com' }) {
   const files = new Map<string, { name: string; content: string; version: number; modified: number }>();
   const calls: string[] = [];
   let seq = 0;
@@ -54,7 +54,7 @@ export function fakeDrive(validTokens: Set<string>) {
     const auth = new Headers(init.headers).get('Authorization') ?? '';
     if (!validTokens.has(auth.replace('Bearer ', ''))) return err(401, 'authError');
     const parts = url.pathname.split('/').filter(Boolean);
-    if (url.pathname === '/drive/v3/about') return json({ user: { emailAddress: 'me@example.com' } });
+    if (url.pathname === '/drive/v3/about') return json({ user });
     if (url.pathname === '/drive/v3/files' && method === 'GET') {
       if (url.searchParams.get('spaces') !== 'appDataFolder') return err(400, 'badSpace');
       const list = [...files.keys()].map(meta).sort((a, b) => b.modifiedTime.localeCompare(a.modifiedTime));
@@ -130,6 +130,7 @@ export function fakeBrowser() {
         data.set(k, raw);
         external.push([k, raw]);
       },
+      remove: (k: string) => void data.delete(k),
       onKeyChange: (fn: (k: string) => void) => {
         changeFns.add(fn);
         return () => void changeFns.delete(fn);

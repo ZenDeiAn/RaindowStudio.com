@@ -72,6 +72,7 @@ export const zh: Dict = {
     oneStudio: '一人工作室',
   },
   blog: {
+    shotWith: '拍摄器材',
     title: ['', '博客'],
     subtitle: '开发日志、摄影日记，以及一个人做东西时学到的事。',
     all: '全部',
@@ -169,7 +170,7 @@ export const zh: Dict = {
   sync: {
     title: 'Google Drive 同步',
     short: 'Drive 同步',
-    intro: '把工具数据自动保存到你自己的 Google Drive，换台设备也能接着用。',
+    intro: '把小工具的数据自动保存到你自己的 Google Drive，换设备也能接着用。每个账号的数据分开保存。',
     privacy: '只保存在你自己 Google Drive 的私有应用文件夹里，本站看不到你 Drive 里的其他文件。',
     off: '未开启',
     loading: '加载中…',
@@ -186,6 +187,11 @@ export const zh: Dict = {
     disconnect: '断开连接',
     deleteCopy: '删除 Drive 副本',
     confirmDelete: '删除保存在 Google Drive 里的副本并关闭同步吗？这个浏览器里的数据会保留。',
+    confirmDisconnect: '要断开连接吗？这个账号的数据会按账号单独保存在这台设备上，小工具会恢复为空白。用同一个账号重新连接，数据会马上恢复。',
+    cached: '这台设备上保存的账号',
+    someAccount: 'Google 账号',
+    forget: (who: string) => `从这台设备删除 ${who} 的数据`,
+    confirmForget: (who: string) => `要从这台设备删除 ${who} 的小工具数据吗？Google Drive 里的副本会保留。`,
     account: (email: string) => `账号：${email}`,
     errors: {
       popup: 'Google 窗口被拦截了。请允许弹出窗口后重试。',

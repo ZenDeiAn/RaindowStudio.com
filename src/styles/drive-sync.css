@@ -59,3 +59,13 @@
 @media (prefers-reduced-motion: reduce) {
   .dsync-spin { animation: none; }
 }
+
+/* accounts whose data is kept on this device while signed out */
+.dsync-cached { margin: 10px 0 0; font-size: 13px; }
+.dsync-cached-h { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12.5px; }
+.dsync-cached-h svg { width: 14px; height: 14px; }
+.dsync-cached ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 0; padding: 0; list-style: none; }
+.dsync-cached li { display: inline-flex; align-items: center; gap: 2px; padding: 3px 4px 3px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg2, transparent); }
+.dsync-x { display: inline-grid; place-items: center; width: 22px; height: 22px; border: 0; border-radius: 50%; background: none; color: var(--muted); cursor: pointer; }
+.dsync-x:hover, .dsync-x:focus-visible { color: var(--text); background: color-mix(in srgb, var(--text) 8%, transparent); }
+.dsync-x svg { width: 13px; height: 13px; }

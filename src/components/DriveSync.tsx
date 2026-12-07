@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import { ChevronDown, CloudAlert, CloudCheck, CloudOff, CloudUpload, LoaderCircle, LockKeyhole, RefreshCw, Trash2, Unplug, type LucideIcon } from 'lucide-react';
+import { ChevronDown, CloudAlert, CloudCheck, CloudOff, CloudUpload, HardDrive, LoaderCircle, LockKeyhole, RefreshCw, Trash2, Unplug, X, type LucideIcon } from 'lucide-react';
 import { useI18n } from '@/app/providers';
-import { useDriveSync } from '@/sync/client';
+import { cachedAccounts, forgetCached, useDriveSync } from '@/sync/client';
 import type { SyncState, SyncStatus } from '@/sync/types';
 
 type Sync = NonNullable<ReturnType<typeof useDriveSync>>;
@@ -57,6 +57,15 @@ function Panel({ sync, headingId }: { sync: Sync; headingId: string }) {
   const text = useStatusText(s);
   const [busy, setBusy] = useState(false);
   const working = SPIN.has(s.state) || busy;
+  // accounts whose data waits in this browser (shown while signed out)
+  const [cacheRev, setCacheRev] = useState(0);
+  const cached = s.state === 'off' ? cachedAccounts() : [];
+  void cacheRev;
+  const forget = (id: string, label: string) => {
+    if (!window.confirm(t.sync.confirmForget(label))) return;
+    forgetCached(id);
+    setCacheRev((n) => n + 1);
+  };
 
   const del = async () => {
     if (!window.confirm(t.sync.confirmDelete)) return;
@@ -68,6 +77,7 @@ function Panel({ sync, headingId }: { sync: Sync; headingId: string }) {
     }
   };
   const off = async () => {
+    if (!window.confirm(t.sync.confirmDisconnect)) return;
     setBusy(true);
     try {
       await a.disconnect();
@@ -91,6 +101,27 @@ function Panel({ sync, headingId }: { sync: Sync; headingId: string }) {
           {s.pending && (s.state === 'reconnect' || s.state === 'error') && <span className="dsync-sub">{t.sync.pending}</span>}
           {s.account && s.on && <span className="dsync-sub">{t.sync.account(s.account)}</span>}
         </p>
+        {cached.length > 0 && (
+          <div className="dsync-cached">
+            <span className="dsync-cached-h">
+              <HardDrive aria-hidden="true" />
+              {t.sync.cached}
+            </span>
+            <ul>
+              {cached.map((c) => {
+                const label = c.label ?? t.sync.someAccount;
+                return (
+                  <li key={c.id}>
+                    <span>{label}</span>
+                    <button type="button" className="dsync-x" aria-label={t.sync.forget(label)} title={t.sync.forget(label)} onClick={() => forget(c.id, label)}>
+                      <X aria-hidden="true" />
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        )}
         <p className="dsync-note">
           <LockKeyhole aria-hidden="true" />
           {t.sync.privacy}

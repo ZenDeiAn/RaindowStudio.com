@@ -1,12 +1,284 @@
 {
   "collection": "posts/cafeversion-product-shoot",
-  "updatedAt": "2026-12-03T10:17:58.696Z",
+  "updatedAt": "2026-12-07T08:37:00.943Z",
   "photos": [
+    {
+      "id": "20261207-520e9c",
+      "hash": "520e9c7d32fc",
+      "key": "cut-latte",
+      "source": "cut-latte.jpg",
+      "album": "daily",
+      "width": 940,
+      "height": 900,
+      "takenAt": "2026-12-07T08:36:42.198Z",
+      "addedAt": "2026-12-07T08:36:53.519Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/cafeversion-product-shoot/20261207-520e9c-480.webp"
+        },
+        {
+          "w": 940,
+          "src": "/media/posts/cafeversion-product-shoot/20261207-520e9c-940.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADQAQCdASoQAA8AA4BaJbACdAEMM9KHgAD++Blu89GqtO20q6T++rTOm+bK5RSdfGrNMkuJ1mFprdeiES61QOHVN9IKhkQ9xI8iiMnlsmCpV9GgeH2S7QQoWAAAAA==",
+      "color": "#f8f8f8",
+      "og": "/media/posts/cafeversion-product-shoot/20261207-520e9c-og.jpg"
+    },
+    {
+      "id": "20261207-dedb05",
+      "hash": "dedb05cd68bf",
+      "key": "cut-scone",
+      "source": "cut-scone.jpg",
+      "album": "daily",
+      "width": 940,
+      "height": 900,
+      "takenAt": "2026-12-07T08:36:42.174Z",
+      "addedAt": "2026-12-07T08:36:53.925Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/cafeversion-product-shoot/20261207-dedb05-480.webp"
+        },
+        {
+          "w": 940,
+          "src": "/media/posts/cafeversion-product-shoot/20261207-dedb05-940.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAACQAgCdASoQAA8AA4BaJbACdAYuH2yarQVvY1goAAD++BnkyCahajbm862/5KWTpf7Qje7dek1qlFi2RLYSSY6VDxi8gn+VvCl+u2rqeG/i2Cz6Pq/rMJjadE8uTvvZG/hwGN+4oumNn0622pecgELbnAPdLP7fnWSUDjhAAAA=",
+      "color": "#f8f8f8",
+      "og": "/media/posts/cafeversion-product-shoot/20261207-dedb05-og.jpg"
+    },
+    {
+      "id": "20261207-8117eb",
+      "hash": "8117eb5b3efb",
+      "key": "sns-5",
+      "source": "sns-5.jpg",
+      "album": "daily",
+      "width": 1920,
+      "height": 1280,
+      "takenAt": "2026-12-07T08:19:27.862Z",
+      "addedAt": "2026-12-07T08:36:59.930Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/cafeversion-product-shoot/20261207-8117eb-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/posts/cafeversion-product-shoot/20261207-8117eb-960.webp"
+        },
+        {
+          "w": 1600,
+          "src": "/media/posts/cafeversion-product-shoot/20261207-8117eb-1600.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAABQAgCdASoQAAsAA4BaJQBOgMXmz6pJ8PWybAAA/k3jIrJDXXxuFqs3zR0Mvwx7HV03xchwaHZ1fb9k5IDiu7Cz820SyX2tderQ2y5NRcwVYdVRGZuEY0jK5yr8uiGFE1DuoIjEAAA=",
+      "color": "#a8a8a8",
+      "og": "/media/posts/cafeversion-product-shoot/20261207-8117eb-og.jpg"
+    },
+    {
+      "id": "20261207-88add8",
+      "hash": "88add86dac17",
+      "key": "post-3",
+      "source": "post-3.jpg",
+      "album": "daily",
+      "width": 1280,
+      "height": 1803,
+      "takenAt": "2026-12-07T08:17:13.521Z",
+      "addedAt": "2026-12-07T08:36:56.677Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/cafeversion-product-shoot/20261207-88add8-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/posts/cafeversion-product-shoot/20261207-88add8-960.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/posts/cafeversion-product-shoot/20261207-88add8-1280.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAQBACdASoQABcAPu1iqU2ppaOiMAgBMB2JZQAAXKOktrgr24ETMswfAAD+8dG5v/4U5eFOIJqwjYYhRwHse25ORztkMpfALsOj3CfWeJLI2Y0Rf/bWvoOACSgCkkUouClc+wIbcbjiniU1RmAAAA==",
+      "color": "#f8f8f8",
+      "og": "/media/posts/cafeversion-product-shoot/20261207-88add8-og.jpg"
+    },
+    {
+      "id": "20261207-7bb8e3",
+      "hash": "7bb8e3a2736f",
+      "key": "sns-2",
+      "source": "sns-2.jpg",
+      "album": "daily",
+      "width": 1920,
+      "height": 1280,
+      "takenAt": "2026-12-07T08:17:13.515Z",
+      "addedAt": "2026-12-07T08:36:59.237Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/cafeversion-product-shoot/20261207-7bb8e3-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/posts/cafeversion-product-shoot/20261207-7bb8e3-960.webp"
+        },
+        {
+          "w": 1600,
+          "src": "/media/posts/cafeversion-product-shoot/20261207-7bb8e3-1600.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADwAQCdASoQAAsAA4BaJagCdAEHN6D15AAA/uILgFjJJoWSW51LNvPKpcrMfp4QUbI5zpsBWqXHmomCAzAaxTSJsPjpAXG+d5Ox5bUezfAWxuLs4GIpBm+o/9DiE2KAAAA=",
+      "color": "#e8d8b8",
+      "og": "/media/posts/cafeversion-product-shoot/20261207-7bb8e3-og.jpg"
+    },
+    {
+      "id": "20261207-c75b09",
+      "hash": "c75b093146a8",
+      "key": "post-5",
+      "source": "post-5.jpg",
+      "album": "daily",
+      "width": 1280,
+      "height": 1803,
+      "takenAt": "2026-12-07T08:17:13.513Z",
+      "addedAt": "2026-12-07T08:36:58.437Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/cafeversion-product-shoot/20261207-c75b09-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/posts/cafeversion-product-shoot/20261207-c75b09-960.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/posts/cafeversion-product-shoot/20261207-c75b09-1280.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAADwAwCdASoQABcAPu1iqk2ppaQiMAgBMB2JZwAdoABQBhqjVYxlkrcAAP7x4MWNqq8V+KRwVfhoCpD4TotMBCr7PjKLbMHFr7OEkD1hjd8bcqp/vrma/ZthPZX7f59XMaeE7anc3XfPY9DwmnkE0BpGlGigKIJ+1jzm3r7ZsoAAAA==",
+      "color": "#f8f8f8",
+      "og": "/media/posts/cafeversion-product-shoot/20261207-c75b09-og.jpg"
+    },
+    {
+      "id": "20261207-af8d6f",
+      "hash": "af8d6fc36026",
+      "key": "post-2",
+      "source": "post-2.jpg",
+      "album": "daily",
+      "width": 1280,
+      "height": 1803,
+      "takenAt": "2026-12-07T08:17:13.510Z",
+      "addedAt": "2026-12-07T08:36:55.757Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/cafeversion-product-shoot/20261207-af8d6f-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/posts/cafeversion-product-shoot/20261207-af8d6f-960.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/posts/cafeversion-product-shoot/20261207-af8d6f-1280.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAQBACdASoQABcAPu1kqU2ppaOiMAgBMB2JQBibBEP3XDNLQ8iXLhdYMAD+8dG5v/4ToDUqJxP1MmfslqtslKFcMU6km7hL6LbZ8Jnrgy0+O/0l+Q+yNU4G5zeaw/hMcp27MY/BNUEAAA==",
+      "color": "#f8f8f8",
+      "og": "/media/posts/cafeversion-product-shoot/20261207-af8d6f-og.jpg"
+    },
+    {
+      "id": "20261207-b8dc02",
+      "hash": "b8dc02a1c913",
+      "key": "post-1",
+      "source": "post-1.jpg",
+      "album": "daily",
+      "width": 1280,
+      "height": 1803,
+      "takenAt": "2026-12-07T08:17:13.507Z",
+      "addedAt": "2026-12-07T08:36:54.899Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/cafeversion-product-shoot/20261207-b8dc02-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/posts/cafeversion-product-shoot/20261207-b8dc02-960.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/posts/cafeversion-product-shoot/20261207-b8dc02-1280.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAACwBACdASoQABcAPu1mqk4ppaOiMAgBMB2JagA+QG2gAcpFfPQKP89oPd5E/oGAAP7x0bm//hOdz2+bGH0X+H9qy2kMWH5NgrhkBVa8tBkR4cL/7KD25EXraFJD++hyiMnAggnj2sN6HuxXrRBrlW81V2eeKGoYq3eHgGqI55cAAA==",
+      "color": "#f8f8f8",
+      "og": "/media/posts/cafeversion-product-shoot/20261207-b8dc02-og.jpg"
+    },
+    {
+      "id": "20261207-b96f8a",
+      "hash": "b96f8a6ed86e",
+      "key": "post-4",
+      "source": "post-4.jpg",
+      "album": "daily",
+      "width": 1280,
+      "height": 1803,
+      "takenAt": "2026-12-07T08:17:13.504Z",
+      "addedAt": "2026-12-07T08:36:57.534Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/cafeversion-product-shoot/20261207-b96f8a-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/posts/cafeversion-product-shoot/20261207-b96f8a-960.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/posts/cafeversion-product-shoot/20261207-b96f8a-1280.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAAAwBACdASoQABcAPu1qrU8ppiQiMAgBMB2JagBTBNALAACOP8SlFI/iokAA/v19R8Xy1x270nk/dwZt0OHZAH/OCDk5krxur8FZn8w0P7LJ0MZ7V9LXVzvx5euM9Xp/qCo4OAP5Q2ZZ5fmgtv2P7yw7kVP8xgGO9zN3r/+GRcYlP8M5YzetBTDBBfAAAA==",
+      "color": "#f8f8f8",
+      "og": "/media/posts/cafeversion-product-shoot/20261207-b96f8a-og.jpg"
+    },
+    {
+      "id": "20261207-7f737d",
+      "hash": "7f737dfda0ac",
+      "key": "sns-7",
+      "source": "sns-7.jpg",
+      "album": "daily",
+      "width": 1188,
+      "height": 1782,
+      "takenAt": "2026-12-07T08:17:13.501Z",
+      "addedAt": "2026-12-07T08:37:00.942Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/cafeversion-product-shoot/20261207-7f737d-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/posts/cafeversion-product-shoot/20261207-7f737d-960.webp"
+        },
+        {
+          "w": 1188,
+          "src": "/media/posts/cafeversion-product-shoot/20261207-7f737d-1188.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAABQBACdASoQABgAPu1iqU2ppaQiMAgBMB2JZgCdMoRwACnJ9AqqOVqF/pxgAP7nK5sDshfKUn19TJzOZYIsw4Yg9qp/7nmnyNJHWV7W2XMY+J2Yd6uopBN/0FTrBwqPxH5ytyZt97N8WfZ1+nE8Ovgp3MU8CbjPNHiyJspIFvrLfheguAAAAA==",
+      "color": "#e8d8b8",
+      "og": "/media/posts/cafeversion-product-shoot/20261207-7f737d-og.jpg"
+    },
     {
       "id": "20261203-776d90",
       "hash": "776d90396233",
-      "key": "cafe",
-      "source": "Cafe.jpg",
+      "key": "sns-6",
+      "source": "sns-6.jpg",
       "album": "daily",
       "width": 1254,
       "height": 1881,
@@ -33,8 +305,8 @@
     {
       "id": "20261203-48e755",
       "hash": "48e755ad9b66",
-      "key": "cafe-2",
-      "source": "Cafe (2).jpg",
+      "key": "product-2",
+      "source": "product-2.jpg",
       "album": "daily",
       "width": 1280,
       "height": 1280,
@@ -61,8 +333,8 @@
     {
       "id": "20261203-f93139",
       "hash": "f931395da6f0",
-      "key": "cafe-3",
-      "source": "Cafe (3).jpg",
+      "key": "product-3",
+      "source": "product-3.jpg",
       "album": "daily",
       "width": 1280,
       "height": 1280,
@@ -89,8 +361,8 @@
     {
       "id": "20261203-cc066e",
       "hash": "cc066e4979a7",
-      "key": "cafe-4",
-      "source": "Cafe (4).jpg",
+      "key": "product-4",
+      "source": "product-4.jpg",
       "album": "daily",
       "width": 1280,
       "height": 1280,
@@ -117,8 +389,8 @@
     {
       "id": "20261203-d1a546",
       "hash": "d1a546cd1f54",
-      "key": "cafe-5",
-      "source": "Cafe (5).jpg",
+      "key": "product-5",
+      "source": "product-5.jpg",
       "album": "daily",
       "width": 1280,
       "height": 1280,
@@ -145,8 +417,8 @@
     {
       "id": "20261203-34f1f8",
       "hash": "34f1f8dda79b",
-      "key": "cafe-6",
-      "source": "Cafe (6).jpg",
+      "key": "product-6",
+      "source": "product-6.jpg",
       "album": "daily",
       "width": 1280,
       "height": 1280,
@@ -201,8 +473,8 @@
     {
       "id": "20261203-9516eb",
       "hash": "9516eb62756e",
-      "key": "cafe-8",
-      "source": "Cafe (8).jpg",
+      "key": "product-1",
+      "source": "product-1.jpg",
       "album": "daily",
       "width": 1280,
       "height": 1280,
@@ -425,8 +697,8 @@
     {
       "id": "20261203-0b9ab4",
       "hash": "0b9ab4341009",
-      "key": "cafe-16",
-      "source": "Cafe (16).jpg",
+      "key": "sns-3",
+      "source": "sns-3.jpg",
       "album": "daily",
       "width": 1000,
       "height": 1500,
@@ -453,8 +725,8 @@
     {
       "id": "20261203-c64b93",
       "hash": "c64b932ccc7b",
-      "key": "cafe-17",
-      "source": "Cafe (17).jpg",
+      "key": "sns-4",
+      "source": "sns-4.jpg",
       "album": "daily",
       "width": 1000,
       "height": 1500,
@@ -481,8 +753,8 @@
     {
       "id": "20261203-2d89d0",
       "hash": "2d89d0dbbc57",
-      "key": "cafe-18",
-      "source": "Cafe (18).jpg",
+      "key": "sns-1",
+      "source": "sns-1.jpg",
       "album": "daily",
       "width": 1920,
       "height": 1280,

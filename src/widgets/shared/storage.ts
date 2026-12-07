@@ -29,7 +29,7 @@ function writeRaw(k: string, v: string, silent = false) {
 // ───────────── change notifications (used by the optional Google Drive sync)
 type ChangeListener = (key: string) => void;
 const changeListeners = new Set<ChangeListener>();
-const externalListeners = new Map<string, Set<(raw: string) => void>>();
+const externalListeners = new Map<string, Set<(raw: string | null) => void>>();
 
 /** Called after any tool key is written in this tab (by usePersistentState or writeKey). */
 export function onKeyChange(fn: ChangeListener): () => void {
@@ -41,6 +41,16 @@ export function onKeyChange(fn: ChangeListener): () => void {
 export function applyExternal(k: string, raw: string) {
   writeRaw(k, raw, true);
   for (const fn of externalListeners.get(k) ?? []) fn(raw);
+}
+
+/** Delete a tool key from outside (sync switching accounts); mounted tools go back to their defaults. */
+export function removeExternal(k: string) {
+  try {
+    localStorage.removeItem(k);
+  } catch {
+    /* ignore */
+  }
+  for (const fn of externalListeners.get(k) ?? []) fn(null);
 }
 
 /** Write a raw envelope string for a tool key (keeps sync informed). */
@@ -105,6 +115,7 @@ function load<T>(k: string, initial: T, o: PersistOptions<T>): T {
 export function usePersistentState<T>(widget: string, key: string, initial: T, opts: PersistOptions<T> = {}) {
   const k = wkey(widget, key);
   const optsRef = useRef(opts);
+  const initialRef = useRef(initial);
   const [value, setValue] = useState<T>(() => load(k, initial, opts));
   const timer = useRef<number | undefined>(undefined);
   const latest = useRef(value);
@@ -137,9 +148,10 @@ export function usePersistentState<T>(widget: string, key: string, initial: T, o
     };
   }, [persist]);
 
-  // cross-tab sync + values pulled from Google Drive
+  // cross-tab sync + values pulled from Google Drive (null = the key was removed → back to the default)
   useEffect(() => {
-    const take = (raw: string) => {
+    const take = (raw: string | null) => {
+      if (raw == null) return setValue(initialRef.current);
       try {
         const env = JSON.parse(raw) as Envelope<T>;
         if (env.v === (optsRef.current.version ?? 1)) setValue(env.d);
@@ -148,7 +160,7 @@ export function usePersistentState<T>(widget: string, key: string, initial: T, o
       }
     };
     const on = (e: StorageEvent) => {
-      if (e.key === k && e.newValue != null) take(e.newValue);
+      if (e.key === k) take(e.newValue);
     };
     let set = externalListeners.get(k);
     if (!set) externalListeners.set(k, (set = new Set()));

@@ -20,6 +20,7 @@ import type { VFile } from 'vfile';
 import { z } from 'zod';
 import { slugKey } from '../scripts/media-lib.ts';
 import {
+  GEAR_ICONS,
   LANGS,
   POST_CATEGORIES,
   type Lang,
@@ -65,6 +66,9 @@ const frontmatterSchema = z
     tags: z.array(z.union([z.string(), z.number()]).transform(String)).optional(),
     cover: z.string().optional(),
     draft: z.boolean().optional(),
+    layout: z.enum(['case']).optional(),
+    facts: z.array(z.object({ label: z.string().min(1), value: z.string().min(1) }).strict()).optional(),
+    gear: z.array(z.object({ icon: z.enum(GEAR_ICONS), name: z.string().min(1), note: z.string().optional() }).strict()).optional(),
     legacyIds: z.array(z.union([z.string(), z.number()]).transform(String)).optional(),
   })
   .strict();
@@ -120,6 +124,7 @@ export function readingMinutes(text: string): number {
 // ---------------------------------------------------------------- markdown
 interface RenderData {
   slug: string;
+  layout?: string;
   manifest: MediaManifest | null;
   source: string;
   toc?: TocItem[];
@@ -127,9 +132,19 @@ interface RenderData {
   text?: string;
 }
 
-const CONTAINERS: Record<string, string> = { gallery: 'md-gallery', note: 'md-callout md-note', warn: 'md-callout md-warn' };
+const CONTAINERS: Record<string, string> = {
+  gallery: 'md-gallery',
+  note: 'md-callout md-note',
+  warn: 'md-callout md-warn',
+  // case-study blocks
+  steps: 'md-steps', // wraps an ordered list: numbered process cards
+  cta: 'md-cta', // closing call to action: :::cta[Big line] text + links
+  fine: 'md-fine', // small print
+};
+/** :::gallery{.mood} etc: named layouts for the case-study galleries */
+const GALLERY_STYLES = new Set(['mood', 'products', 'posters', 'flow']);
 
-/** :::gallery / :::note / :::warn containers; unknown directives fall back to plain text. */
+/** :::gallery / :::note / :::warn / :::steps / :::cta / :::fine containers; unknown directives fall back to plain text. */
 function remarkContainers() {
   return (tree: MdastRoot) => {
     visit(tree, (node, index, parent) => {
@@ -137,8 +152,9 @@ function remarkContainers() {
         const cls = CONTAINERS[node.name];
         if (!cls) return;
         const data = (node.data ??= {});
+        const extra = node.name === 'gallery' ? (node.attributes?.class ?? '').split(/\s+/).filter((c) => GALLERY_STYLES.has(c)) : [];
         data.hName = 'div';
-        data.hProperties = { className: cls.split(' ') };
+        data.hProperties = { className: [...cls.split(' '), ...extra] };
         // :::note[Title] → first paragraph flagged as directiveLabel
         const first = node.children[0] as Paragraph | undefined;
         if (first?.type === 'paragraph' && (first.data as { directiveLabel?: boolean } | undefined)?.directiveLabel) {
@@ -212,7 +228,10 @@ function rehypePostImages() {
       if (img) delete img.properties.title;
       const kids: ElementContent[] = [child];
       if (caption) kids.push({ type: 'element', tagName: 'figcaption', properties: {}, children: [{ type: 'text', value: caption }] });
-      return { type: 'element', tagName: 'figure', properties: { className: ['md-figure'] }, children: kids };
+      // orientation lets a gallery lay landscape and portrait pictures out differently
+      const w = Number(img?.properties.width), h = Number(img?.properties.height);
+      const shape = w && h ? (w > h * 1.1 ? 'land' : h > w * 1.1 ? 'port' : 'sq') : null;
+      return { type: 'element', tagName: 'figure', properties: { className: shape ? ['md-figure', shape] : ['md-figure'] }, children: kids };
     };
 
     visit(tree, 'element', (node, index, parent) => {
@@ -244,6 +263,28 @@ function rehypePostImages() {
       }
     });
     data.images = images;
+  };
+}
+
+/** Case-study posts: mark blocks for the site's reveal-on-scroll (Layout.tsx animates every `.reveal`). */
+function rehypeCaseMotion() {
+  return (tree: HastRoot, file: VFile) => {
+    if ((file.data as unknown as RenderData).layout !== 'case') return;
+    const classes = (el: Element) => [(el.properties.className ?? []) as string[] | string].flat().map(String);
+    const mark = (el: Element) => {
+      el.properties.className = [...classes(el), 'reveal'];
+    };
+    for (const node of tree.children) {
+      if (!isElement(node)) continue;
+      const cls = classes(node);
+      if (node.tagName === 'h2' || node.tagName === 'p' || cls.includes('md-cta')) mark(node);
+      else if (cls.includes('md-gallery')) node.children.forEach((c) => isElement(c) && mark(c));
+      else if (cls.includes('md-steps')) {
+        visit(node, 'element', (n) => {
+          if (n.tagName === 'li') mark(n);
+        });
+      }
+    }
   };
 }
 
@@ -290,6 +331,7 @@ function createProcessor() {
       addLanguageClass: true,
     })
     .use(rehypePostImages)
+    .use(rehypeCaseMotion)
     .use(rehypeExternalLinks)
     .use(rehypeCollect)
     .use(rehypeStringify);
@@ -303,11 +345,11 @@ const renderCache = new Map<string, Rendered>();
 
 export async function renderPost(pf: PostFile): Promise<Rendered> {
   const manifest = loadManifest(`posts/${pf.slug}`);
-  const cacheKey = `${pf.file}\n${pf.body}\n${manifest?.updatedAt ?? ''}`;
+  const cacheKey = `${pf.file}\n${pf.data.layout ?? ''}\n${pf.body}\n${manifest?.updatedAt ?? ''}`;
   const hit = renderCache.get(cacheKey);
   if (hit) return hit;
   processorPromise ??= createProcessor();
-  const data: RenderData = { slug: pf.slug, manifest, source: path.relative(ROOT, pf.file) };
+  const data: RenderData = { slug: pf.slug, layout: pf.data.layout, manifest, source: path.relative(ROOT, pf.file) };
   const file = await processorPromise.process({ value: pf.body, data: data as never });
   const out: Rendered = { html: String(file), toc: data.toc ?? [], images: data.images ?? [], text: data.text ?? '' };
   renderCache.set(cacheKey, out);
@@ -347,6 +389,7 @@ export async function loadPosts({ includeDrafts }: { includeDrafts: boolean }): 
       tags: d.tags ?? [],
       cover,
       draft,
+      layout: d.layout,
       legacyIds: d.legacyIds ?? [],
       baseLang: base.lang,
       langs: versions.map((v) => v.lang),
@@ -354,7 +397,7 @@ export async function loadPosts({ includeDrafts }: { includeDrafts: boolean }): 
     };
     for (const v of versions) {
       const rendered = await renderPost(v);
-      meta.versions[v.lang] = { lang: v.lang, title: v.data.title, summary: v.data.summary, readingMinutes: readingMinutes(rendered.text) };
+      meta.versions[v.lang] = { lang: v.lang, title: v.data.title, summary: v.data.summary, readingMinutes: readingMinutes(rendered.text), facts: v.data.facts, gear: v.data.gear };
     }
     metas.push(meta);
   }

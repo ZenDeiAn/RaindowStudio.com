@@ -72,6 +72,7 @@ export const en: Dict = {
     oneStudio: 'my one-person studio',
   },
   blog: {
+    shotWith: 'Shot with',
     title: ['', 'Blog'],
     subtitle: 'Devlogs, photo diaries and lessons from making things alone.',
     all: 'All',
@@ -169,7 +170,7 @@ export const en: Dict = {
   sync: {
     title: 'Google Drive sync',
     short: 'Drive sync',
-    intro: 'Save tool data to your own Google Drive automatically and pick up where you left off on any device.',
+    intro: 'Save your tool data to your own Google Drive automatically and pick up on any device. Each account keeps its own data.',
     privacy: 'Stored only in a private app folder in your own Google Drive. This site cannot see your other Drive files.',
     off: 'Off',
     loading: 'Loading…',
@@ -186,6 +187,11 @@ export const en: Dict = {
     disconnect: 'Disconnect',
     deleteCopy: 'Delete Drive copy',
     confirmDelete: 'Delete the copy stored in Google Drive and turn sync off? Data in this browser is kept.',
+    confirmDisconnect: "Disconnect? This account's data is put away on this device (separately for each account) and the tools start empty. Connect the same account again to get it back at once.",
+    cached: 'Accounts kept on this device',
+    someAccount: 'Google account',
+    forget: (who: string) => `Remove ${who}'s data from this device`,
+    confirmForget: (who: string) => `Remove ${who}'s tool data from this device? The copy in Google Drive stays.`,
     account: (email: string) => `Account: ${email}`,
     errors: {
       popup: 'The Google window was blocked. Allow pop-ups and try again.',

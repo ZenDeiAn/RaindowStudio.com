@@ -71,6 +71,7 @@ export const ko = {
     oneStudio: '1인 스튜디오',
   },
   blog: {
+    shotWith: '촬영 장비',
     title: ['', '블로그'],
     subtitle: '개발 일지, 사진 일기, 그리고 혼자 무언가를 만들며 배운 것들.',
     all: '전체',
@@ -168,7 +169,7 @@ export const ko = {
   sync: {
     title: 'Google Drive 동기화',
     short: 'Drive 동기화',
-    intro: '도구 데이터를 내 Google Drive에 자동으로 저장하고, 다른 기기에서도 이어서 쓸 수 있어요.',
+    intro: '도구 데이터를 내 Google Drive에 자동으로 저장하고, 다른 기기에서도 이어서 쓸 수 있어요. 계정마다 데이터가 따로 보관돼요.',
     privacy: '내 Google Drive 안의 비공개 앱 폴더에만 저장돼요. 이 사이트는 다른 Drive 파일을 볼 수 없어요.',
     off: '꺼짐',
     loading: '불러오는 중…',
@@ -185,6 +186,11 @@ export const ko = {
     disconnect: '연결 해제',
     deleteCopy: 'Drive 사본 삭제',
     confirmDelete: 'Google Drive에 저장된 사본을 삭제하고 동기화를 끌까요? 이 브라우저의 데이터는 그대로 남아요.',
+    confirmDisconnect: '연결을 해제할까요? 이 계정의 데이터는 이 기기에 계정별로 따로 보관되고, 도구는 빈 상태로 돌아가요. 같은 계정으로 다시 연결하면 바로 복원돼요.',
+    cached: '이 기기에 보관된 계정',
+    someAccount: 'Google 계정',
+    forget: (who: string) => `${who}의 데이터를 이 기기에서 삭제`,
+    confirmForget: (who: string) => `${who}의 도구 데이터를 이 기기에서 삭제할까요? Google Drive에 있는 사본은 그대로 남아요.`,
     account: (email: string) => `계정: ${email}`,
     errors: {
       popup: 'Google 창이 차단됐어요. 팝업을 허용한 뒤 다시 시도해 주세요.',

@@ -37,6 +37,12 @@ export class DriveError extends Error {
   }
 }
 
+export interface Account {
+  id: string;
+  email?: string;
+  name?: string;
+}
+
 export interface DriveApi {
   find(): Promise<RemoteFile[]>;
   meta(id: string): Promise<RemoteFile>;
@@ -44,8 +50,8 @@ export interface DriveApi {
   create(body: string): Promise<RemoteFile>;
   update(id: string, body: string): Promise<RemoteFile>;
   remove(id: string): Promise<void>;
-  /** e-mail of the signed-in account (best effort) */
-  account(): Promise<string | undefined>;
+  /** who is signed in: a stable id (Drive permissionId) and an e-mail / name to show */
+  account(): Promise<Account | undefined>;
 }
 
 export function createDrive(getToken: () => string, fetchImpl: typeof fetch = (...a) => fetch(...a), fileName = FILE_NAME_DEFAULT): DriveApi {
@@ -109,8 +115,9 @@ export function createDrive(getToken: () => string, fetchImpl: typeof fetch = (.
       }
     },
     async account() {
-      const res = await call('https://www.googleapis.com/drive/v3/about?fields=user(emailAddress)');
-      return ((await res.json()) as { user?: { emailAddress?: string } }).user?.emailAddress;
+      const res = await call('https://www.googleapis.com/drive/v3/about?fields=user(permissionId,emailAddress,displayName)');
+      const u = ((await res.json()) as { user?: { permissionId?: string; emailAddress?: string; displayName?: string } }).user;
+      return u?.permissionId ? { id: u.permissionId, email: u.emailAddress || undefined, name: u.displayName || undefined } : undefined;
     },
   };
 }

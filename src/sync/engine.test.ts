@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { K_META, K_ON, K_OVERWRITTEN, K_TOKEN } from './config';
+import { K_META, K_ON, K_OVERWRITTEN, K_OWNER, K_PROFILE, K_TOKEN } from './config';
 import { SyncEngine } from './engine';
 import { TokenError, type TokenProvider } from './gis';
 import type { Meta } from './merge';
@@ -206,7 +206,7 @@ describe('SyncEngine', () => {
     expect(s.drive.calls).toEqual([]);
   });
 
-  it('disconnect revokes and stops, keeping local data and the Drive file', async () => {
+  it('disconnect revokes and stops; the data is kept for this account only, and the Drive file stays', async () => {
     const s = setup();
     const A = s.device();
     A.b.write('notes:notes', ['keep me']);
@@ -217,7 +217,10 @@ describe('SyncEngine', () => {
     expect(A.e.getStatus().state).toBe('off');
     expect(A.b.kv.getItem(K_ON)).toBeNull();
     expect(A.b.kv.getItem(K_TOKEN)).toBeNull();
-    expect(A.b.read('notes:notes')).toEqual(['keep me']);
+    // put away for this account, so the next person in this browser starts empty
+    expect(A.b.read('notes:notes')).toBeUndefined();
+    expect(A.b.kv.getItem(K_OWNER)).toBeNull();
+    expect(JSON.parse(A.b.kv.getItem(K_PROFILE + 'u-me')!)).toMatchObject({ label: 'me@example.com', keys: { 'deian:v1:notes:notes': JSON.stringify({ v: 1, d: ['keep me'] }) } });
     expect(s.drive.files.size).toBe(1);
     s.drive.calls.length = 0;
     A.b.write('notes:notes', ['after']);
@@ -234,7 +237,9 @@ describe('SyncEngine', () => {
     await A.e.deleteRemote();
     expect(s.drive.files.size).toBe(0);
     expect(A.e.getStatus().state).toBe('off');
-    expect(A.b.read('notes:notes')).toEqual(['keep me']);
+    expect(A.b.read('notes:notes')).toEqual(['keep me']); // stays here, no longer tied to the account
+    expect(A.b.kv.getItem(K_OWNER)).toBeNull();
+    expect(A.b.kv.getItem(K_PROFILE + 'u-me')).toBeNull();
     expect(s.revoked).toHaveLength(1);
   });
 

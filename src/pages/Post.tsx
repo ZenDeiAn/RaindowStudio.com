@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { Check, Eye, Languages, Link2, Share2 } from 'lucide-react';
 import { useI18n } from '@/app/providers';
+import { CaseHead } from '@/components/CaseHead';
 import { Lightbox } from '@/components/Lightbox';
 import { findPost, loadBody, neighbours, versionFor } from '@/content/posts';
 import { imgProps } from '@/content/media';
@@ -145,53 +146,67 @@ export default function Post() {
   };
 
   const title = (other: typeof newer) => (other ? versionFor(other, lang).v.title : '');
+  // portfolio case study: wide hero, full-width body, no table of contents
+  const isCase = post.layout === 'case';
+
+  const metaRow = (
+    <>
+      <time dateTime={post.date}>{fmtDate(post.date)}</time>
+      {post.updated && (
+        <>
+          <span className="sep">·</span>
+          <span>
+            {t.blog.updated} {fmtDate(post.updated)}
+          </span>
+        </>
+      )}
+      <span className="sep">·</span>
+      <span>{t.common.minRead(v.readingMinutes)}</span>
+      {views && (
+        <>
+          <span className="sep">·</span>
+          <span className="views">
+            <Eye /> {t.common.views(views)}
+          </span>
+        </>
+      )}
+      {post.langs.length > 1 && (
+        <span className="lang-switch" role="group" aria-label={t.nav.language}>
+          {LANGS.filter((l) => post.langs.includes(l)).map((l) => (
+            <button key={l} type="button" aria-pressed={viewLang === l} onClick={() => setViewLang(l)} lang={l} title={LANG_NAMES[l]}>
+              {l.toUpperCase()}
+            </button>
+          ))}
+        </span>
+      )}
+      {post.draft && <span className="badge draft" style={{ position: 'static' }}>{t.common.draft}</span>}
+    </>
+  );
+  const langNotice = fallback && (
+    <p className="lang-notice">
+      <Languages /> {t.blog.onlyIn(post.langs.map((l) => LANG_NAMES[l]).join(', '))}
+    </p>
+  );
 
   return (
-    <div className="wrap page">
+    <div className={`wrap page${isCase ? ' case' : ''}`}>
       <ReadProgress />
-      <header className="post-head reveal">
-        <div className="kicker">
-          <Link to={`/blog?cat=${post.category}`}>// {t.blog.categories[post.category]}</Link>
-        </div>
-        <h1>{v.title}</h1>
-        <p className="summary">{v.summary}</p>
-        <div className="post-meta">
-          <time dateTime={post.date}>{fmtDate(post.date)}</time>
-          {post.updated && (
-            <>
-              <span className="sep">·</span>
-              <span>
-                {t.blog.updated} {fmtDate(post.updated)}
-              </span>
-            </>
-          )}
-          <span className="sep">·</span>
-          <span>{t.common.minRead(v.readingMinutes)}</span>
-          {views && (
-            <>
-              <span className="sep">·</span>
-              <span className="views">
-                <Eye /> {t.common.views(views)}
-              </span>
-            </>
-          )}
-          {post.langs.length > 1 && (
-            <span className="lang-switch" role="group" aria-label={t.nav.language}>
-              {LANGS.filter((l) => post.langs.includes(l)).map((l) => (
-                <button key={l} type="button" aria-pressed={viewLang === l} onClick={() => setViewLang(l)} lang={l} title={LANG_NAMES[l]}>
-                  {l.toUpperCase()}
-                </button>
-              ))}
-            </span>
-          )}
-          {post.draft && <span className="badge draft" style={{ position: 'static' }}>{t.common.draft}</span>}
-        </div>
-        {fallback && (
-          <p className="lang-notice">
-            <Languages /> {t.blog.onlyIn(post.langs.map((l) => LANG_NAMES[l]).join(', '))}
-          </p>
-        )}
-      </header>
+      {isCase ? (
+        <>
+          <CaseHead kicker={`${t.blog.categories[post.category]} · ${post.date.slice(0, 7).replace('-', '.')}`} v={v} meta={metaRow} shotWith={t.blog.shotWith} />
+          {langNotice}
+        </>
+      ) : (
+        <header className="post-head reveal">
+          <div className="kicker">
+            <Link to={`/blog?cat=${post.category}`}>// {t.blog.categories[post.category]}</Link>
+          </div>
+          <h1>{v.title}</h1>
+          <p className="summary">{v.summary}</p>
+          <div className="post-meta">{metaRow}</div>
+          {langNotice}
+        </header>
+      )}
 
       {post.cover && (
         <figure className="post-cover reveal">
@@ -199,9 +214,9 @@ export default function Post() {
         </figure>
       )}
 
-      <div className={`post-layout${body?.toc.length ? '' : ' no-toc'}`}>
+      <div className={`post-layout${body?.toc.length && !isCase ? '' : ' no-toc'}`}>
         <div>
-          {body && body.toc.length > 2 && (
+          {body && body.toc.length > 2 && !isCase && (
             <details className="toc-inline">
               <summary>{t.blog.toc}</summary>
               <ol>
@@ -215,7 +230,7 @@ export default function Post() {
           )}
           <article
             ref={article}
-            className="prose"
+            className={isCase ? 'prose case-body' : 'prose'}
             lang={viewLang}
             aria-busy={!ready}
             style={{ opacity: ready ? 1 : 0.4, transition: reduce ? undefined : 'opacity .25s' }}
@@ -253,7 +268,7 @@ export default function Post() {
             </nav>
           )}
         </div>
-        {body && body.toc.length > 0 && (
+        {body && body.toc.length > 0 && !isCase && (
           <aside className="toc-aside">
             <Toc items={body.toc} title={t.blog.toc} active={active} />
           </aside>

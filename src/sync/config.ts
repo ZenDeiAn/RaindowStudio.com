@@ -14,3 +14,7 @@ export const K_META = 'deian:sync:meta';
 export const K_TOKEN = 'deian:sync:token';
 export const K_STATE = 'deian:sync:state';
 export const K_OVERWRITTEN = 'deian:sync:overwritten';
+/** id of the Google account the live tool data in this browser belongs to (absent = not signed in) */
+export const K_OWNER = 'deian:sync:owner';
+/** + account id: another account's tool data, put away while it is signed out ("local cache" per account) */
+export const K_PROFILE = 'deian:sync:profile:';

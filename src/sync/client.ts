@@ -2,7 +2,7 @@
 // the Google script are fetched with import() / <script> only once sync is turned on.
 
 import { useEffect, useSyncExternalStore } from 'react';
-import { CLIENT_ID, K_ON, SYNC_AVAILABLE } from './config';
+import { CLIENT_ID, K_ON, K_PROFILE, SYNC_AVAILABLE } from './config';
 import type { SyncActions, SyncStatus } from './types';
 
 type Engine = import('./engine').SyncEngine;
@@ -64,6 +64,40 @@ const actions: SyncActions & { preload(): void } = {
   /** hover / focus on "Connect": fetch the engine and Google's script so the popup opens straight from the click */
   preload: run((e) => e.preload().catch(() => undefined)),
 };
+
+/** Accounts whose tool data is kept in this browser while they are signed out. */
+export interface CachedAccount {
+  id: string;
+  label?: string;
+  savedAt?: number;
+}
+export function cachedAccounts(): CachedAccount[] {
+  const out: CachedAccount[] = [];
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k?.startsWith(K_PROFILE)) continue;
+      let p: { label?: string; savedAt?: number } = {};
+      try {
+        p = JSON.parse(localStorage.getItem(k) ?? '{}') as typeof p;
+      } catch {
+        /* unreadable: still listed, so it can be removed */
+      }
+      out.push({ id: k.slice(K_PROFILE.length), label: p.label, savedAt: p.savedAt });
+    }
+  } catch {
+    /* ignore */
+  }
+  return out.sort((a, b) => (b.savedAt ?? 0) - (a.savedAt ?? 0));
+}
+/** Remove one account's data from this browser (its Drive copy stays). */
+export function forgetCached(id: string) {
+  try {
+    localStorage.removeItem(K_PROFILE + id);
+  } catch {
+    /* ignore */
+  }
+}
 
 /** null when no OAuth client ID is configured (feature hidden). */
 export function useDriveSync(): { status: SyncStatus; actions: typeof actions } | null {

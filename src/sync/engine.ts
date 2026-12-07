@@ -4,8 +4,8 @@
 // (last write wins) → write remote winners into this browser → upload if Drive is missing something.
 // Cycles run debounced after edits, throttled on focus, and never two at once (Web Locks across tabs).
 
-import { K_META, K_ON, K_OVERWRITTEN, K_STATE, K_TOKEN, SCOPE } from './config';
-import { createDrive, DriveError, type DriveApi, type RemoteFile } from './drive';
+import { K_META, K_ON, K_OVERWRITTEN, K_OWNER, K_PROFILE, K_STATE, K_TOKEN, SCOPE } from './config';
+import { createDrive, DriveError, type Account, type DriveApi, type RemoteFile } from './drive';
 import * as storage from '@/widgets/shared/storage';
 import { createGisTokens, TokenError, type Token, type TokenProvider } from './gis';
 import { buildFile, hash, isSyncedKey, localSnapshot, merge, parseFile, stampAll, stampOne, type Meta, type Snapshot } from './merge';
@@ -22,6 +22,8 @@ export interface ToolStore {
   listKeys(): string[];
   read(k: string): string | null;
   applyExternal(k: string, raw: string): void;
+  /** delete a key and reset mounted tools to their defaults */
+  remove(k: string): void;
   onKeyChange(fn: (k: string) => void): () => void;
 }
 
@@ -49,6 +51,17 @@ const RETRY_MS = [15_000, 60_000, 300_000];
 /** treat a token as expired a minute early */
 const TOKEN_SLACK = 60_000;
 const MAX_OVERWRITTEN_CHARS = 1_000_000;
+
+/** One signed-out account's tool data, kept in this browser until it signs in again. */
+export interface Profile {
+  label?: string;
+  keys: Record<string, string>;
+  meta: Meta;
+  overwritten?: Record<string, { v: string; at: number }>;
+  savedAt: number;
+}
+
+class AccountError extends Error {}
 
 function readJSON<T>(kv: KV, k: string, fallback: T): T {
   try {
@@ -150,6 +163,10 @@ export class SyncEngine implements SyncActions {
   connect() {
     void this.authorize(this.status.account ? '' : 'select_account');
   }
+  /** login_hint only takes an e-mail */
+  private hint() {
+    return this.status.account?.includes('@') ? this.status.account : undefined;
+  }
   reconnect() {
     void this.authorize('');
   }
@@ -173,36 +190,57 @@ export class SyncEngine implements SyncActions {
     const before = this.isOn() ? 'reconnect' : 'off';
     this.set({ state: 'connecting' });
     try {
-      const t = await this.d.tokens.request({ prompt, hint: this.status.account });
+      const t = await this.d.tokens.request({ prompt, hint: this.hint() });
       if (id !== this.request) return false;
+      // Who signed in? Asked with the new token before it is stored, so no sync cycle can run until the
+      // tool data in this browser belongs to this account (the popup may have picked another account).
+      let who: Account | undefined;
+      try {
+        who = await createDrive(() => t.access_token, this.d.fetchImpl).account();
+      } catch (e) {
+        if (e instanceof TypeError) throw e;
+      }
+      if (id !== this.request) return false;
+      const owner = this.d.kv.getItem(K_OWNER);
+      if (!who && owner) throw new AccountError('cannot tell which account signed in');
+      let lastSyncAt = this.status.lastSyncAt;
+      let account = this.status.account;
+      if (who) {
+        if (owner !== who.id) {
+          if (!this.switchTo(who, owner)) throw new AccountError('could not put the other account away');
+          lastSyncAt = undefined;
+        }
+        account = who.email ?? who.name ?? account;
+      }
       this.saveToken(t);
       this.d.kv.setItem(K_ON, '1');
+      writeJSON(this.d.kv, K_STATE, { lastSyncAt, account });
+      this.set({ account, lastSyncAt });
       this.sched.start();
       this.attach();
-      void this.drive
-        .account()
-        .then((account) => {
-          if (!account) return;
-          writeJSON(this.d.kv, K_STATE, { lastSyncAt: this.status.lastSyncAt, account });
-          this.set({ account });
-        })
-        .catch(() => undefined);
       if (thenSync) await this.sched.now();
       return true;
     } catch (e) {
       if (id !== this.request) return false;
-      const code = e instanceof TokenError ? e.code : 'unknown';
+      const code = e instanceof TokenError ? e.code : e instanceof TypeError ? 'network' : 'unknown';
       if (code === 'closed') this.set({ state: before });
-      else this.set({ state: 'error', error: code === 'popup' ? 'popup' : code === 'denied' ? 'denied' : 'unknown' });
+      else this.set({ state: 'error', error: code === 'popup' ? 'popup' : code === 'denied' ? 'denied' : code === 'network' ? 'network' : 'unknown' });
       return false;
     }
   }
 
-  async disconnect() {
+  /**
+   * Sign out. The account's tool data is put away in this browser (and comes back when the same account
+   * connects again), so the next person starts empty. `keepHere` leaves the data in place, unowned.
+   */
+  async disconnect(keepHere = false) {
     this.stopLocal();
     const t = this.token ?? readJSON<Token | null>(this.d.kv, K_TOKEN, null);
     this.saveToken(null);
     this.d.kv.removeItem(K_ON);
+    const owner = this.d.kv.getItem(K_OWNER);
+    if (owner && !keepHere && this.stash(owner)) this.clearLive({});
+    else if (keepHere) this.d.kv.removeItem(K_OWNER);
     writeJSON(this.d.kv, K_STATE, { lastSyncAt: undefined });
     this.set({ state: 'off', lastSyncAt: undefined, account: undefined });
     if (t) await this.d.tokens.revoke(t.access_token).catch(() => undefined);
@@ -222,11 +260,73 @@ export class SyncEngine implements SyncActions {
       const meta = this.readMeta();
       for (const m of Object.values(meta)) delete m.s;
       writeJSON(this.d.kv, K_META, meta);
-      await this.disconnect();
+      // the Drive copy is gone: the data stays usable here, no longer tied to the account
+      await this.disconnect(true);
     } catch (e) {
       this.sched.start();
       this.fail(e);
     }
+  }
+
+  // ───────────── one local cache per Google account
+  /** Copy the live tool data (with its sync meta) away as `owner`'s profile. False when storage is full. */
+  private stash(owner: string): boolean {
+    const { kv, store } = this.d;
+    const keys: Record<string, string> = {};
+    for (const k of store.listKeys()) {
+      const v = store.read(k);
+      if (v != null) keys[k] = v;
+    }
+    const profile: Profile = {
+      label: this.status.account,
+      keys,
+      meta: this.readMeta(),
+      overwritten: readJSON(kv, K_OVERWRITTEN, {}),
+      savedAt: this.timers.now(),
+    };
+    try {
+      kv.setItem(K_PROFILE + owner, JSON.stringify(profile));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  /** Remove the live tool data except the keys about to be replaced (so other tabs never see them vanish). */
+  private clearLive(keep: Record<string, string>) {
+    const { kv, store } = this.d;
+    for (const k of store.listKeys()) if (!(k in keep)) store.remove(k);
+    kv.removeItem(K_META);
+    kv.removeItem(K_OVERWRITTEN);
+    kv.removeItem(K_OWNER);
+    writeJSON(kv, K_STATE, {});
+  }
+
+  /** Make the live tool data `who`'s: put the previous account's away, bring back what `who` left here. */
+  private switchTo(who: Account, owner: string | null): boolean {
+    const { kv, store } = this.d;
+    const saved = readJSON<Profile | null>(kv, K_PROFILE + who.id, null);
+    if (owner) {
+      if (!this.stash(owner)) return false;
+      this.clearLive(saved?.keys ?? {});
+    }
+    // owner == null: data made while signed out simply becomes this account's (it is merged into its Drive)
+    if (saved) {
+      const replaced: Record<string, string> = {};
+      for (const [k, v] of Object.entries(saved.keys)) {
+        const cur = owner ? null : store.read(k);
+        if (cur != null && cur !== v && isSyncedKey(k)) replaced[k] = cur;
+        store.applyExternal(k, v);
+      }
+      writeJSON(kv, K_META, { ...(owner ? {} : this.readMeta()), ...saved.meta });
+      writeJSON(kv, K_OVERWRITTEN, { ...(owner ? {} : readJSON(kv, K_OVERWRITTEN, {})), ...saved.overwritten });
+      this.keepOverwritten(replaced, this.timers.now());
+      kv.removeItem(K_PROFILE + who.id);
+    }
+    kv.setItem(K_OWNER, who.id);
+    this.file = null;
+    this.remoteCache = null;
+    return true;
   }
 
   /** stop listening (another tab disconnected, or before revoking) */
@@ -423,7 +523,7 @@ export function getEngine(clientId: string): SyncEngine {
   if (engine) return engine;
   engine = new SyncEngine({
     kv: localStorage,
-    store: { listKeys: storage.listKeys, read: storage.readKey, applyExternal: storage.applyExternal, onKeyChange: storage.onKeyChange },
+    store: { listKeys: storage.listKeys, read: storage.readKey, applyExternal: storage.applyExternal, remove: storage.removeExternal, onKeyChange: storage.onKeyChange },
     tokens: createGisTokens(clientId, SCOPE),
     events: window,
     visibility: document,
