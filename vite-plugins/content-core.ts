@@ -69,6 +69,7 @@ const frontmatterSchema = z
     layout: z.enum(['case']).optional(),
     facts: z.array(z.object({ label: z.string().min(1), value: z.string().min(1) }).strict()).optional(),
     gear: z.array(z.object({ icon: z.enum(GEAR_ICONS), name: z.string().min(1), note: z.string().optional() }).strict()).optional(),
+    gearLabel: z.string().min(1).optional(),
     legacyIds: z.array(z.union([z.string(), z.number()]).transform(String)).optional(),
   })
   .strict();
@@ -142,9 +143,11 @@ const CONTAINERS: Record<string, string> = {
   fine: 'md-fine', // small print
 };
 /** :::gallery{.mood} etc: named layouts for the case-study galleries */
-const GALLERY_STYLES = new Set(['mood', 'products', 'posters', 'flow']);
+const GALLERY_STYLES = new Set(['mood', 'products', 'posters', 'flow', 'shots']);
+/** ::video[Caption]{src=ad poster=shot-1} → public/video/<slug>/ad.mp4, poster from the post's photo collection */
+export const VIDEO_DIR = path.join(ROOT, 'public/video');
 
-/** :::gallery / :::note / :::warn / :::steps / :::cta / :::fine containers; unknown directives fall back to plain text. */
+/** :::gallery / :::note / :::warn / :::steps / :::cta / :::fine containers and the ::video leaf; unknown directives fall back to plain text. */
 function remarkContainers() {
   return (tree: MdastRoot) => {
     visit(tree, (node, index, parent) => {
@@ -160,6 +163,13 @@ function remarkContainers() {
         if (first?.type === 'paragraph' && (first.data as { directiveLabel?: boolean } | undefined)?.directiveLabel) {
           first.data = { ...first.data, hName: 'p', hProperties: { className: ['md-callout-title'] } };
         }
+        return;
+      }
+      if (node.type === 'leafDirective' && node.name === 'video') {
+        // the label stays as the caption; rehypePostVideos builds the player
+        const data = (node.data ??= {});
+        data.hName = 'figure';
+        data.hProperties = { className: ['md-video'], dataSrc: node.attributes?.src ?? '', dataPoster: node.attributes?.poster ?? '' };
         return;
       }
       if ((node.type === 'textDirective' || node.type === 'leafDirective') && parent && index !== undefined) {
@@ -266,6 +276,52 @@ function rehypePostImages() {
   };
 }
 
+/** ::video → <figure class="md-video"><video controls poster=…><figcaption>. The file and the poster are checked at build time. */
+function rehypePostVideos() {
+  return (tree: HastRoot, file: VFile) => {
+    const data = file.data as unknown as RenderData;
+    visit(tree, 'element', (node) => {
+      if (node.tagName !== 'figure' || !(node.properties.className as string[] | undefined)?.includes('md-video')) return;
+      const name = String(node.properties.dataSrc ?? '');
+      const posterRef = String(node.properties.dataPoster ?? '');
+      if (!/^[a-z0-9][a-z0-9-]*$/.test(name)) {
+        throw new ContentError(`${data.source}: ::video needs src="name" (lowercase letters, digits, "-"), e.g. ::video[Caption]{src=ad poster=shot-1}`);
+      }
+      if (!existsSync(path.join(VIDEO_DIR, data.slug, `${name}.mp4`))) {
+        throw new ContentError(`${data.source}: video "${name}" not found.\n  → Put the file at public/video/${data.slug}/${name}.mp4`);
+      }
+      const poster = findPhoto(data.manifest, posterRef);
+      if (!poster) {
+        throw new ContentError(
+          `${data.source}: ::video poster "${posterRef}" was not found in content/media/posts/${data.slug}.json.\n` +
+            `  → Add a still frame to the collection in media.config.ts and run "npm run photos".`,
+        );
+      }
+      const caption = node.children.filter((c) => !(c.type === 'text' && !c.value.trim()));
+      const shape = poster.width > poster.height * 1.1 ? 'land' : poster.height > poster.width * 1.1 ? 'port' : 'sq';
+      node.properties = { className: ['md-video', shape] };
+      node.children = [
+        {
+          type: 'element',
+          tagName: 'video',
+          properties: {
+            controls: true,
+            playsInline: true,
+            preload: 'metadata',
+            poster: pickSrc(poster, 960),
+            width: poster.width,
+            height: poster.height,
+            style: `--ar:${(poster.width / poster.height).toFixed(4)};aspect-ratio:${poster.width}/${poster.height};background-color:${poster.color}`,
+          },
+          children: [{ type: 'element', tagName: 'source', properties: { src: `/video/${data.slug}/${name}.mp4`, type: 'video/mp4' }, children: [] }],
+        },
+        ...(caption.length ? [{ type: 'element', tagName: 'figcaption', properties: {}, children: caption } as Element] : []),
+      ];
+      return SKIP;
+    });
+  };
+}
+
 /** Case-study posts: mark blocks for the site's reveal-on-scroll (Layout.tsx animates every `.reveal`). */
 function rehypeCaseMotion() {
   return (tree: HastRoot, file: VFile) => {
@@ -277,7 +333,7 @@ function rehypeCaseMotion() {
     for (const node of tree.children) {
       if (!isElement(node)) continue;
       const cls = classes(node);
-      if (node.tagName === 'h2' || node.tagName === 'p' || cls.includes('md-cta')) mark(node);
+      if (node.tagName === 'h2' || node.tagName === 'p' || cls.includes('md-cta') || cls.includes('md-video')) mark(node);
       else if (cls.includes('md-gallery')) node.children.forEach((c) => isElement(c) && mark(c));
       else if (cls.includes('md-steps')) {
         visit(node, 'element', (n) => {
@@ -330,6 +386,7 @@ function createProcessor() {
       fallbackLanguage: 'text',
       addLanguageClass: true,
     })
+    .use(rehypePostVideos)
     .use(rehypePostImages)
     .use(rehypeCaseMotion)
     .use(rehypeExternalLinks)
@@ -397,7 +454,7 @@ export async function loadPosts({ includeDrafts }: { includeDrafts: boolean }): 
     };
     for (const v of versions) {
       const rendered = await renderPost(v);
-      meta.versions[v.lang] = { lang: v.lang, title: v.data.title, summary: v.data.summary, readingMinutes: readingMinutes(rendered.text), facts: v.data.facts, gear: v.data.gear };
+      meta.versions[v.lang] = { lang: v.lang, title: v.data.title, summary: v.data.summary, readingMinutes: readingMinutes(rendered.text), facts: v.data.facts, gear: v.data.gear, gearLabel: v.data.gearLabel };
     }
     metas.push(meta);
   }

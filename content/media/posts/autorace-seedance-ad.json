@@ -1,0 +1,178 @@
+{
+  "collection": "posts/autorace-seedance-ad",
+  "updatedAt": "2026-12-07T11:18:59.662Z",
+  "photos": [
+    {
+      "id": "20261207-730a6e",
+      "hash": "730a6eac0267",
+      "key": "cover",
+      "source": "cover.jpg",
+      "album": "daily",
+      "width": 2560,
+      "height": 1280,
+      "takenAt": "2026-12-07T11:18:57.377Z",
+      "addedAt": "2026-12-07T11:18:59.652Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/autorace-seedance-ad/20261207-730a6e-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/posts/autorace-seedance-ad/20261207-730a6e-960.webp"
+        },
+        {
+          "w": 1600,
+          "src": "/media/posts/autorace-seedance-ad/20261207-730a6e-1600.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADwAQCdASoQAAgAA4BaJQBOgB9wNeZjnUAA4l1dTiOCX9OzdS9NR54wGMezOMrQJwo954JHQh7s07RdJ1hHO2/a0qyXlvuAgBjjjbZUnOCZTNd+ZQMkcngzV4AAAA==",
+      "color": "#483838",
+      "og": "/media/posts/autorace-seedance-ad/20261207-730a6e-og.jpg"
+    },
+    {
+      "id": "20261207-b2468c",
+      "hash": "b2468c29aa9d",
+      "key": "shot-6",
+      "source": "shot-6.jpg",
+      "album": "daily",
+      "width": 720,
+      "height": 1280,
+      "takenAt": "2026-12-07T11:12:59.538Z",
+      "addedAt": "2026-12-07T11:14:15.800Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/autorace-seedance-ad/20261207-b2468c-480.webp"
+        },
+        {
+          "w": 720,
+          "src": "/media/posts/autorace-seedance-ad/20261207-b2468c-720.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAAAQBACdASoQABwAPu1kqk4ppaQiMAgBMB2JbACdMoAKRt5/eYtjjRn2AAD+4SDfxH2yx9/a7Ws3WyxE13KYOKmM3yvbtO3UVzHfc9Uv2gR5n/1lf/8yv/99x+6eied77fmuUf5n0v/Egr6k57sOVZoJNuXWiqztLyw8esorQPxfPZa4OJ60dv0/jlOAy9yYIAA=",
+      "color": "#e8a828",
+      "og": "/media/posts/autorace-seedance-ad/20261207-b2468c-og.jpg"
+    },
+    {
+      "id": "20261207-4607b4",
+      "hash": "4607b46da5a3",
+      "key": "shot-5",
+      "source": "shot-5.jpg",
+      "album": "daily",
+      "width": 720,
+      "height": 1280,
+      "takenAt": "2026-12-07T11:12:59.489Z",
+      "addedAt": "2026-12-07T11:14:15.358Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/autorace-seedance-ad/20261207-4607b4-480.webp"
+        },
+        {
+          "w": 720,
+          "src": "/media/posts/autorace-seedance-ad/20261207-4607b4-720.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRtoAAABXRUJQVlA4IM4AAACwBACdASoQABwAPu1iqU2ppaOiMAgBMB2JbACdMoAlrRgG+oVf1ZNb55SkyVIAAP7mTtC7UeF2iP/Kdnj7ZRzrG7pEeFx6ySV2PwqCuHKK0kVZWO93fzYgSG5XtanW387BKNAr6qkANX/ZsN/384fipZUmdIeMOK/DEt6qUXHri87MCRo+u+z/8QF9mXd3CtzuQGjRADgEGnlprln459usSjDOwYnXoz96DvFRHIPDK4zAOPkNHxjl74TuobC0agHWLhhC+Q8LJCUITgAAAA==",
+      "color": "#f8f8f8",
+      "og": "/media/posts/autorace-seedance-ad/20261207-4607b4-og.jpg"
+    },
+    {
+      "id": "20261207-27550d",
+      "hash": "27550d021a37",
+      "key": "shot-4",
+      "source": "shot-4.jpg",
+      "album": "daily",
+      "width": 720,
+      "height": 1280,
+      "takenAt": "2026-12-07T11:12:59.449Z",
+      "addedAt": "2026-12-07T11:14:14.933Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/autorace-seedance-ad/20261207-27550d-480.webp"
+        },
+        {
+          "w": 720,
+          "src": "/media/posts/autorace-seedance-ad/20261207-27550d-720.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAAAQBACdASoQABwAPu1iqU2ppaOiMAgBMB2JZACdAB9Zbz8l1S8p4Ri0AAD9S9JaHTCcbMeqCrWPWKMzwK935CuvgTbrPncN823K2Jr2eXNWsJLSyMQn2urRcS/g/nSqq/7NCPylzopZFT4mQwErxDkHlJZ+uqqhOrG5Y3lrldQ1YB5USpWAAAAA",
+      "color": "#483838",
+      "og": "/media/posts/autorace-seedance-ad/20261207-27550d-og.jpg"
+    },
+    {
+      "id": "20261207-91ecb4",
+      "hash": "91ecb4886957",
+      "key": "shot-3",
+      "source": "shot-3.jpg",
+      "album": "daily",
+      "width": 720,
+      "height": 1280,
+      "takenAt": "2026-12-07T11:12:59.406Z",
+      "addedAt": "2026-12-07T11:14:14.535Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/autorace-seedance-ad/20261207-91ecb4-480.webp"
+        },
+        {
+          "w": 720,
+          "src": "/media/posts/autorace-seedance-ad/20261207-91ecb4-720.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAAAwBACdASoQABwAPu1kq04ppaQiMAgBMB2JYgCsAB5/xwpI8l4HCIBQOAAA8ZwiZQu5m9E/pH4OPtyD6V01n8s1SVGUDA0Kba/U0+T1iA//SkP++88fnfXWNx1onwEtIFkHPIymwU6Ch81tbPNyza9QsrKr8GV5zJ7GlZ1UwHQeiL35DAFivjRfwAA=",
+      "color": "#181818",
+      "og": "/media/posts/autorace-seedance-ad/20261207-91ecb4-og.jpg"
+    },
+    {
+      "id": "20261207-402bb5",
+      "hash": "402bb53e6933",
+      "key": "shot-2",
+      "source": "shot-2.jpg",
+      "album": "daily",
+      "width": 720,
+      "height": 1280,
+      "takenAt": "2026-12-07T11:12:59.351Z",
+      "addedAt": "2026-12-07T11:14:14.192Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/autorace-seedance-ad/20261207-402bb5-480.webp"
+        },
+        {
+          "w": 720,
+          "src": "/media/posts/autorace-seedance-ad/20261207-402bb5-720.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAABQBACdASoQABwAPu1iqk4ppaQiMAgBMB2JaACdMoADYXFAn8sQAjchxvMAAP7tnfXnzTgY3feGXFeruEUZro7+q9ZFWvbECZYEmfL8oMaLT4MyS5yuiCfITBzJG/iKrGRBMD8M+UVvVXM5hfuJYhQu2y8OQV3sEc5EOg4UFr7zKmIuFRDo+PFEoB5j+19p8QVTUQPTAxXpZKvcA7YH2fj9jcInfbgwCgAAAA==",
+      "color": "#482828",
+      "og": "/media/posts/autorace-seedance-ad/20261207-402bb5-og.jpg"
+    },
+    {
+      "id": "20261207-add697",
+      "hash": "add697e8cbb8",
+      "key": "shot-1",
+      "source": "shot-1.jpg",
+      "album": "daily",
+      "width": 720,
+      "height": 1280,
+      "takenAt": "2026-12-07T11:12:59.309Z",
+      "addedAt": "2026-12-07T11:14:13.807Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/autorace-seedance-ad/20261207-add697-480.webp"
+        },
+        {
+          "w": 720,
+          "src": "/media/posts/autorace-seedance-ad/20261207-add697-720.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAABQBACdASoQABwAPu1iqU2ppaOiMAgBMB2JQBYdg4T7pejF++UrSzxCNF20AP1Mc0uHZKj+ZQG9nxRgMIpqQRlfPi2DZczqcj3Aogh5UjiM0B5qgK0yGBePE/Wbd9avFoTybUdeCYLncMfu1K3sHhE+43Lp9XWya7FL/6XzF+v42TqFDBlE/YZZLcKi5Lb5jflQkXfwzcCUAQIL0AA=",
+      "color": "#080808",
+      "og": "/media/posts/autorace-seedance-ad/20261207-add697-og.jpg"
+    }
+  ]
+}

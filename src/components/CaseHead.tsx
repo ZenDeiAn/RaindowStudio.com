@@ -2,7 +2,8 @@
 import { Fragment, type CSSProperties, type ReactNode } from 'react';
 import type { GearIcon, PostVersion } from '@/lib/types';
 
-// Original line drawings (not product photos): a mirrorless body, a zoom lens, a round reflector, a small LED light.
+// Original line drawings (not product photos): a mirrorless body, a zoom lens, a round reflector, a small LED light,
+// an AI-generated clip (frame + sparkle) and an editing timeline (two clips + playhead).
 // pathLength={1} on every stroke lets the CSS draw them in (case.css).
 const ICONS: Record<GearIcon, ReactNode> = {
   camera: (
@@ -35,6 +36,22 @@ const ICONS: Record<GearIcon, ReactNode> = {
       <path pathLength={1} d="M16 19h18M16 23h18M16 27h18M25 34v8M17 46h16M45 16l5-3M46 23h6M45 30l5 3" />
     </>
   ),
+  ai: (
+    <>
+      <path pathLength={1} d="M30 15H10a3 3 0 0 0-3 3v26a3 3 0 0 0 3 3h32a3 3 0 0 0 3-3V30" />
+      <path pathLength={1} d="M21 24.5v13l11-6.5-11-6.5Z" />
+      <path pathLength={1} d="M42 6c.9 5.2 2.8 7.1 8 8-5.2.9-7.1 2.8-8 8-.9-5.2-2.8-7.1-8-8 5.2-.9 7.1-2.8 8-8Z" />
+      <path pathLength={1} d="M13 53h30" />
+    </>
+  ),
+  edit: (
+    <>
+      <rect pathLength={1} x="5" y="22" width="19" height="16" rx="3" />
+      <rect pathLength={1} x="33" y="22" width="18" height="16" rx="3" />
+      <path pathLength={1} d="M28.5 12v36M24.5 10h8l-4 5-4-5Z" />
+      <path pathLength={1} d="M10 30h9M38 30h8M5 46h16M36 46h15" />
+    </>
+  ),
 };
 
 function GearIconSvg({ icon }: { icon: GearIcon }) {
@@ -52,8 +69,8 @@ export function CaseHead({ kicker, v, meta, shotWith }: { kicker: string; v: Pos
       <h1>{v.title}</h1>
       <p className="case-lead">{v.summary}</p>
       {!!v.gear?.length && (
-        <div className="case-gear" role="group" aria-label={shotWith}>
-          <span className="case-gear-h">{shotWith}</span>
+        <div className="case-gear" role="group" aria-label={v.gearLabel ?? shotWith}>
+          <span className="case-gear-h">{v.gearLabel ?? shotWith}</span>
           <ul>
             {v.gear.map((g, i) => (
               <Fragment key={g.name}>

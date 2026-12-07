@@ -66,7 +66,7 @@ export interface MediaManifest {
 export const POST_CATEGORIES = ['dev', 'photo', 'story', 'ai', 'life'] as const;
 export type PostCategory = (typeof POST_CATEGORIES)[number];
 
-export const GEAR_ICONS = ['camera', 'lens', 'reflector', 'light'] as const;
+export const GEAR_ICONS = ['camera', 'lens', 'reflector', 'light', 'ai', 'edit'] as const;
 export type GearIcon = (typeof GEAR_ICONS)[number];
 /** "case" = portfolio case study: wide hero with facts + gear, full-width body, no table of contents */
 export type PostLayout = 'case';
@@ -80,6 +80,8 @@ export interface PostVersion {
   facts?: { label: string; value: string }[];
   /** case layout: equipment shown as icons joined by "+" */
   gear?: { icon: GearIcon; name: string; note?: string }[];
+  /** heading of the gear strip when it is not camera equipment (default: "Shot with") */
+  gearLabel?: string;
 }
 
 export interface PostMeta {

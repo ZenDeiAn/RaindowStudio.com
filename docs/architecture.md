@@ -189,6 +189,7 @@ legacyIds: ["1"]                       # 旧的 /#/blog/1 链接跳到这里
 | `![说明](./cafe-03.jpg)` | 自动换成响应式图片（`srcset`、懒加载、模糊占位图），点击放大 |
 | `[![Trap It](./trapit-banner.png)](https://play.google.com/…)` | 可点击的图片链接（替代现在 Trap It 文章里的 `image + url` 写法） |
 | `:::gallery` … `:::` | 多张图片排成网格并可以连续浏览，适合咖啡店那种照片文章 |
+| `::video[说明]{src=ad poster=shot-1}` | 播放视频：文件放在 `public/video/<slug>/ad.mp4`，`poster` 是该文章图片集合里的一张截图（决定封面和宽高比）。竖版视频不会超过屏幕高度 |
 | `:::note` / `:::warn` | 霓虹风格的提示框 |
 | 原始 HTML | **不支持**（不开启 `rehype-raw`），从根本上避免 XSS |
 

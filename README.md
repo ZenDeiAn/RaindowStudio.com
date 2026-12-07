@@ -40,7 +40,11 @@ draft: true          # 可选，生产环境隐藏
 :::note[안내]
 提示框（还有 :::warn）
 :::
+
+::video[图注]{src=ad poster=shot-1}
 ```
+
+   视频文件放在 `public/video/<slug>/ad.mp4`，`poster` 写该文章图片集合里一张截图的 key。
 
 3. 文章里用到的图片放进 `media.config.ts` 中对应的 `posts/<slug>` 集合目录，再运行 `npm run photos`。
 

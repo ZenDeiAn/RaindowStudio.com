@@ -27,6 +27,12 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
+# Post videos (public/video/<slug>/<name>.mp4): names are not hashed, so cache for a day only
+[[headers]]
+  for = "/video/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
 [[headers]]
   for = "/*"
   [headers.values]

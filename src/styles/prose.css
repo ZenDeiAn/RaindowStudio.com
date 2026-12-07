@@ -35,6 +35,10 @@
 .prose .md-figure a img { cursor: pointer; transition: transform .3s, box-shadow .3s; }
 .prose .md-figure a:hover img { transform: translateY(-3px); box-shadow: 0 20px 50px -20px color-mix(in srgb, var(--cyan) 70%, transparent); }
 .prose figcaption { margin-top: 10px; text-align: center; font: 500 12.5px var(--font-mono); color: var(--faint); }
+/* ::video — the player never grows taller than the screen; --ar (width / height) is set inline at build time */
+.prose .md-video { margin: 1.8em 0 0; }
+.prose .md-video video { display: block; width: min(100%, calc(min(80vh, 720px) * var(--ar, 1.7778))); height: auto; margin-inline: auto; border-radius: 14px; background-color: #000; }
+
 .prose .md-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 1.4em; }
 .prose .md-gallery .md-figure { margin: 0; }
 .prose .md-gallery img { aspect-ratio: 1; object-fit: cover; border-radius: 10px; }

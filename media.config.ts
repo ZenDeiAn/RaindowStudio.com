@@ -38,6 +38,7 @@ const config: MediaConfig = {
     // Cafe* / Post* / Product* / SNS* are the CafeVersion job-portfolio pictures: they belong to the post, not the gallery
     { name: 'gallery', source: PHOTO_DIR, exclude: ['Cafe*', 'Post*', 'Product*', 'SNS*'], albums: true },
     { name: 'posts/cafeversion-product-shoot', source: 'media-src/posts/cafeversion-product-shoot', og: true },
+    { name: 'posts/autorace-seedance-ad', source: 'media-src/posts/autorace-seedance-ad', og: true },
     { name: 'posts/trap-it', source: 'media-src/posts/trap-it', og: true, pixelArt: true },
     { name: 'posts/built-with-claude-code', source: 'media-src/posts/built-with-claude-code', og: true },
   ],
