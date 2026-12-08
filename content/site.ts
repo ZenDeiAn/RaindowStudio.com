@@ -96,11 +96,11 @@ export const site = {
       zh: '锻造故事的频道',
     } satisfies Localized,
     /** Studio 页「影像创作」卡片 */
-    series: 'The Ashen Crown',
+    series: ['阙中人', 'The Ashen Crown'],
     description: {
-      ko: '판타지 시리즈 〈The Ashen Crown〉을 연재하는 YouTube 채널. 세계관과 이야기를 직접 쓰고, Seedance로 장면을 만들어 편집합니다.',
-      en: 'My YouTube channel for the fantasy series The Ashen Crown. I write the world and the story, generate scenes with Seedance and edit them myself.',
-      zh: '连载奇幻系列《The Ashen Crown》的 YouTube 频道。世界观和故事由我自己写，用 Seedance 生成画面，再亲手剪辑。',
+      ko: '무협 시리즈 〈阙中人〉과 판타지 시리즈 〈The Ashen Crown〉을 연재하는 YouTube 채널. 세계관과 이야기를 직접 쓰고, Seedance로 장면을 만들어 편집합니다.',
+      en: 'My YouTube channel for two serials: the wuxia drama 阙中人 (Que Zhong Ren) and the fantasy series The Ashen Crown. I write the world and the story, generate scenes with Seedance and edit them myself.',
+      zh: '连载武侠短剧《阙中人》和奇幻系列《The Ashen Crown》的 YouTube 频道。世界观和故事由我自己写，用 Seedance 生成画面，再亲手剪辑。',
     } satisfies Localized,
     tools: ['Storytelling', 'Seedance', 'Editing'],
   },
@@ -120,7 +120,7 @@ export const site = {
     {
       emoji: 'clapper-board',
       label: { ko: '업로드 중', en: 'Uploading', zh: '正在更新' },
-      value: { ko: 'The Ashen Crown · Storyforge', en: 'The Ashen Crown · Storyforge', zh: 'The Ashen Crown · Storyforge' },
+      value: { ko: '阙中人 EP1 · Storyforge', en: '阙中人 EP1 · Storyforge', zh: '《阙中人》第 1 集 · Storyforge' },
     },
     {
       emoji: 'video-game',
@@ -181,9 +181,9 @@ export const site = {
       title: { ko: '이야기 · 영상', en: 'Story & video', zh: '故事与视频' },
       hero: { ko: '이야기를 짓고', en: 'forge stories', zh: '写故事' },
       blurb: {
-        ko: 'YouTube 채널 Storyforge에서 판타지 시리즈 The Ashen Crown을 만들고 있어요.',
-        en: 'On my YouTube channel Storyforge I’m forging a fantasy series, The Ashen Crown.',
-        zh: '在 YouTube 频道 Storyforge 上制作奇幻系列《The Ashen Crown》。',
+        ko: 'YouTube 채널 Storyforge에서 무협 시리즈 阙中人과 판타지 시리즈 The Ashen Crown을 만들고 있어요.',
+        en: 'On my YouTube channel Storyforge I’m forging two serials: the wuxia drama 阙中人 and the fantasy series The Ashen Crown.',
+        zh: '在 YouTube 频道 Storyforge 上制作武侠短剧《阙中人》和奇幻系列《The Ashen Crown》。',
       },
       skills: {
         ko: ['판타지 세계관 · 스토리 기획', 'Seedance 장면 생성과 영상 편집', '4개 국어 로컬라이제이션 (중 · 영 · 일 · 한)'],

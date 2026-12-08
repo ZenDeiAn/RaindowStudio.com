@@ -29,7 +29,7 @@ export function ChannelCard() {
         </div>
         <p>{yt.description[lang]}</p>
         <div className="pl-tags" style={{ marginBottom: 20 }}>
-          {[yt.series, ...yt.tools].map((x) => (
+          {[...yt.series, ...yt.tools].map((x) => (
             <span key={x} className="tag">
               {x}
             </span>
