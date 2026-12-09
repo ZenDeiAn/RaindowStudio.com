@@ -1,14 +1,292 @@
 <!DOCTYPE html>
-    <html>
-    <head>
-      <meta charset='utf-8'>
-      <meta name='viewport' content='width=device-width'>
-      <title>'Trap It' support.</title>
-      <style> body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; padding:1em; } </style>
-    </head>
-    <body>
-    <p>For account deletion requests, please send an email to contact.raindowstudio@gmail.com 
-include your in-game UID (shown at the bottom-right of the game screen). 
-<p></p>We proceed your request within 7 business days.(In some cases it may take longer.)</p>
-    </body>
-    </html>
+<!--
+  Trap It account deletion page. Google Play links to it from the Data safety section:
+  https://raindowstudio.com/support/trapit/delete-account  (Netlify serves this file there; the old mixed-case URL redirects to it)
+  English is shown first; #ko, #zh and #ja show the other languages. Plain HTML and CSS, no scripts.
+  When the text changes, change all four languages and the "last updated" dates.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trap It: delete your account and data | Raindow Games</title>
+  <meta name="description" content="How to ask Raindow Games to delete your Trap It account and data, which data is deleted and which is kept.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://raindowstudio.com/support/trapit/delete-account">
+  <link rel="icon" href="/resources/favicon/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/resources/favicon/favicon-32x32.png">
+  <style>
+    :root {
+      --bg: #ffffff; --fg: #121214; --muted: #5d6066; --line: #e4e5e8; --card: #f7f7f8;
+      --accent: #0b6bcb; --accent-fg: #ffffff; --link: #0b5cad;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f0f11; --fg: #f1f1f3; --muted: #a3a6ad; --line: #2b2c31; --card: #17181b;
+        --accent: #6aaeff; --accent-fg: #0b0c0e; --link: #8cc0ff;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; background: var(--bg); color: var(--fg);
+      font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Apple SD Gothic Neo",
+        "Malgun Gothic", "PingFang SC", "Microsoft YaHei", "Hiragino Sans", "Yu Gothic", sans-serif;
+    }
+    main { max-width: 680px; margin: 0 auto; padding: 28px 20px 72px; }
+    a { color: var(--link); text-underline-offset: 3px; }
+
+    /* language switch: English by default, the others through #ko / #zh / #ja */
+    .langs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 36px; }
+    .langs a {
+      padding: 5px 13px; border: 1px solid var(--line); border-radius: 999px;
+      font-size: 14px; line-height: 1.5; color: var(--muted); text-decoration: none;
+    }
+    .langs a:hover { color: var(--fg); border-color: var(--muted); }
+    .langs a[href="#en"],
+    main:has(#ko:target) .langs a[href="#ko"],
+    main:has(#zh:target) .langs a[href="#zh"],
+    main:has(#ja:target) .langs a[href="#ja"] { color: var(--bg); background: var(--fg); border-color: var(--fg); }
+    main:has(article:target:not(#en)) .langs a[href="#en"] { color: var(--muted); background: none; border-color: var(--line); }
+    article { display: none; scroll-margin-top: 100vh; }
+    #en, article:target { display: block; }
+    main:has(article:target:not(#en)) #en { display: none; }
+
+    .eyebrow { margin: 0 0 10px; font-size: 14px; font-weight: 600; letter-spacing: .02em; color: var(--muted); }
+    h1 { margin: 0 0 16px; font-size: clamp(27px, 6vw, 36px); line-height: 1.2; letter-spacing: -.02em; }
+    .lead { margin: 0; font-size: 17px; color: var(--muted); }
+    h2 { margin: 44px 0 14px; padding-top: 28px; border-top: 1px solid var(--line); font-size: 21px; line-height: 1.3; letter-spacing: -.01em; }
+    p { margin: 0 0 14px; }
+    ul { margin: 0 0 14px; padding-left: 22px; }
+    li { margin: 0 0 7px; }
+    li::marker { color: var(--muted); }
+
+    .steps { list-style: none; margin: 0 0 20px; padding: 0; counter-reset: step; }
+    .steps li {
+      position: relative; margin: 0 0 10px; padding: 14px 16px 14px 56px;
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px; counter-increment: step;
+    }
+    .steps li::before {
+      content: counter(step); position: absolute; left: 16px; top: 14px; width: 27px; height: 27px; border-radius: 50%;
+      background: var(--fg); color: var(--bg); font-size: 14px; font-weight: 700; line-height: 27px; text-align: center;
+    }
+    .mail { font-weight: 600; overflow-wrap: anywhere; }
+    .btn {
+      display: inline-block; margin: 0 0 18px; padding: 11px 22px; border-radius: 999px;
+      background: var(--accent); color: var(--accent-fg); font-weight: 600; text-decoration: none;
+    }
+    .btn:hover { filter: brightness(1.08); }
+    .note { color: var(--muted); }
+    .warn { padding: 12px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+    footer { margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+    footer p { margin: 0 0 4px; }
+    @media print { .langs, .btn { display: none; } }
+  </style>
+</head>
+<body>
+<main>
+  <nav class="langs" aria-label="Language">
+    <a href="#en" lang="en">English</a>
+    <a href="#ko" lang="ko">한국어</a>
+    <a href="#zh" lang="zh-Hans">中文</a>
+    <a href="#ja" lang="ja">日本語</a>
+  </nav>
+
+  <!-- ───────────── English ───────────── -->
+  <article id="en" lang="en">
+    <p class="eyebrow">Trap It · Raindow Games</p>
+    <h1>Trap It: delete your account and data</h1>
+    <p class="lead">Trap It is a mobile game published on Google Play by Raindow Games. You can ask us to delete your Trap It account and the data linked to it at any time. You do not need to have the game installed to make the request.</p>
+
+    <h2>How to request deletion</h2>
+    <ol class="steps">
+      <li>Send an email to <a class="mail" href="mailto:contact.raindowstudio@gmail.com?subject=Delete%20my%20Trap%20It%20account&amp;body=UID%3A%20%0ANickname%3A%20%0AGoogle%20Play%20Games%20name%3A%20%0ALast%20played%3A%20">contact.raindowstudio@gmail.com</a> with the subject <b>“Delete my Trap It account”</b>.</li>
+      <li>Include your in-game UID. It is shown at the bottom-right of the home screen.</li>
+      <li>If the game is no longer installed, include your in-game nickname and roughly when you last played. If you linked Google Play Games, also include your Google Play Games name. This lets us find the account without the UID.</li>
+    </ol>
+    <a class="btn" href="mailto:contact.raindowstudio@gmail.com?subject=Delete%20my%20Trap%20It%20account&amp;body=UID%3A%20%0ANickname%3A%20%0AGoogle%20Play%20Games%20name%3A%20%0ALast%20played%3A%20">Write the email</a>
+    <p class="note">We process requests within 14 days of receiving them. In some cases it may take longer, for example when we need more details to find the account.</p>
+
+    <h2>What is deleted</h2>
+    <p>When we process your request, the following data is permanently deleted:</p>
+    <ul>
+      <li>Your player account and its ID</li>
+      <li>The linked Google Play Games ID</li>
+      <li>Your nickname</li>
+      <li>Cloud save data: progress, coins, owned balls, fences and backgrounds, upgrades, and daily reward state</li>
+      <li>Virtual currency balances and inventory</li>
+      <li>Your leaderboard entries</li>
+      <li>Your push notification token</li>
+    </ul>
+    <p class="warn">Deletion cannot be undone. Afterwards, your progress, purchased items and currency cannot be restored.</p>
+
+    <h2>What is kept, and for how long</h2>
+    <p>After the account is deleted, we keep the following:</p>
+    <ul>
+      <li><b>Purchase transaction records: 5 years.</b> Records of in-app purchases are kept for 5 years to meet legal obligations such as tax and accounting rules, and are then deleted.</li>
+      <li><b>Your deletion request email: 1 year.</b> We keep the email you sent us for 1 year as a record that the request was handled, and then delete it.</li>
+    </ul>
+    <p>Google Play keeps its own records of your orders. We cannot delete those records. They are handled under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google’s privacy policy</a>.</p>
+
+    <h2>Advertising data held by third parties</h2>
+    <p>Ads in Trap It are served through Unity LevelPlay and Unity Ads. These services process your device’s advertising ID under their own privacy policies. You can reset or delete the advertising ID in your Android settings.</p>
+    <ul>
+      <li><a href="/privacy-policy/trapit">Trap It privacy policy</a></li>
+      <li><a href="https://unity.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Unity privacy policy</a></li>
+    </ul>
+
+    <footer>
+      <p>Questions: <a href="mailto:contact.raindowstudio@gmail.com">contact.raindowstudio@gmail.com</a></p>
+      <p>Last updated: 9 December 2026 · Raindow Games</p>
+    </footer>
+  </article>
+
+  <!-- ───────────── 한국어 ───────────── -->
+  <article id="ko" lang="ko">
+    <p class="eyebrow">Trap It · Raindow Games</p>
+    <h1>Trap It: 계정 및 데이터 삭제</h1>
+    <p class="lead">Trap It은 Raindow Games가 Google Play에 출시한 모바일 게임입니다. Trap It 계정과 계정에 연결된 데이터는 언제든지 삭제를 요청하실 수 있습니다. 게임이 설치되어 있지 않아도 요청할 수 있습니다.</p>
+
+    <h2>삭제 요청 방법</h2>
+    <ol class="steps">
+      <li><a class="mail" href="mailto:contact.raindowstudio@gmail.com?subject=Delete%20my%20Trap%20It%20account&amp;body=UID%3A%20%0ANickname%3A%20%0AGoogle%20Play%20Games%20name%3A%20%0ALast%20played%3A%20">contact.raindowstudio@gmail.com</a>으로 이메일을 보내 주세요. 제목은 <b>“Delete my Trap It account”</b>로 적어 주세요.</li>
+      <li>게임 내 UID를 적어 주세요. 홈 화면 오른쪽 아래에 표시되어 있습니다.</li>
+      <li>게임을 이미 삭제하셨다면 게임 닉네임과 마지막으로 플레이한 대략적인 시기를 적어 주세요. Google Play 게임즈를 연동하셨다면 Google Play 게임즈 이름도 함께 적어 주세요. UID가 없어도 계정을 찾을 수 있습니다.</li>
+    </ol>
+    <a class="btn" href="mailto:contact.raindowstudio@gmail.com?subject=Delete%20my%20Trap%20It%20account&amp;body=UID%3A%20%0ANickname%3A%20%0AGoogle%20Play%20Games%20name%3A%20%0ALast%20played%3A%20">이메일 작성하기</a>
+    <p class="note">요청은 접수한 날부터 14일 이내에 처리합니다. 계정을 찾는 데 추가 정보가 필요한 경우 등에는 더 걸릴 수 있습니다.</p>
+
+    <h2>삭제되는 데이터</h2>
+    <p>요청이 처리되면 아래 데이터가 영구적으로 삭제됩니다.</p>
+    <ul>
+      <li>플레이어 계정과 계정 ID</li>
+      <li>연동된 Google Play 게임즈 ID</li>
+      <li>닉네임</li>
+      <li>클라우드 저장 데이터: 진행 상황, 코인, 보유한 공 · 울타리 · 배경, 업그레이드, 일일 보상 상태</li>
+      <li>게임 내 재화 잔액과 인벤토리</li>
+      <li>리더보드 기록</li>
+      <li>푸시 알림 토큰</li>
+    </ul>
+    <p class="warn">삭제는 되돌릴 수 없습니다. 삭제 후에는 진행 상황, 구매한 아이템, 재화를 복구할 수 없습니다.</p>
+
+    <h2>보관되는 데이터와 보관 기간</h2>
+    <p>계정이 삭제된 후에도 아래 데이터는 보관됩니다.</p>
+    <ul>
+      <li><b>구매 거래 기록: 5년.</b> 인앱 구매 거래 기록은 세무 · 회계 등 법적 의무를 지키기 위해 5년간 보관한 뒤 삭제합니다.</li>
+      <li><b>삭제 요청 이메일: 1년.</b> 보내 주신 이메일은 요청을 처리했다는 기록으로 1년간 보관한 뒤 삭제합니다.</li>
+    </ul>
+    <p>Google Play는 주문 기록을 자체적으로 보관합니다. 이 기록은 저희가 삭제할 수 없으며, <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google 개인정보처리방침</a>에 따라 처리됩니다.</p>
+
+    <h2>제3자가 보유한 광고 데이터</h2>
+    <p>Trap It의 광고는 Unity LevelPlay와 Unity Ads를 통해 제공됩니다. 이 서비스들은 각자의 개인정보처리방침에 따라 기기의 광고 ID를 처리합니다. 광고 ID는 Android 설정에서 재설정하거나 삭제할 수 있습니다.</p>
+    <ul>
+      <li><a href="/privacy-policy/trapit">Trap It 개인정보처리방침</a> (영어)</li>
+      <li><a href="https://unity.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Unity 개인정보처리방침</a></li>
+    </ul>
+
+    <footer>
+      <p>문의: <a href="mailto:contact.raindowstudio@gmail.com">contact.raindowstudio@gmail.com</a></p>
+      <p>최종 업데이트: 2026년 12월 9일 · Raindow Games</p>
+    </footer>
+  </article>
+
+  <!-- ───────────── 中文 ───────────── -->
+  <article id="zh" lang="zh-Hans">
+    <p class="eyebrow">Trap It · Raindow Games</p>
+    <h1>Trap It：删除账号和数据</h1>
+    <p class="lead">Trap It 是 Raindow Games 在 Google Play 上发布的手机游戏。你可以随时申请删除 Trap It 账号以及与账号关联的数据。没有安装游戏也可以申请。</p>
+
+    <h2>如何申请删除</h2>
+    <ol class="steps">
+      <li>发送邮件到 <a class="mail" href="mailto:contact.raindowstudio@gmail.com?subject=Delete%20my%20Trap%20It%20account&amp;body=UID%3A%20%0ANickname%3A%20%0AGoogle%20Play%20Games%20name%3A%20%0ALast%20played%3A%20">contact.raindowstudio@gmail.com</a>，邮件标题写 <b>“Delete my Trap It account”</b>。</li>
+      <li>写上你的游戏内 UID，它显示在主界面的右下角。</li>
+      <li>如果已经卸载了游戏，请写上游戏昵称和大概最后一次游玩的时间。如果关联过 Google Play 游戏，请同时写上 Google Play 游戏的名称，这样没有 UID 我们也能找到账号。</li>
+    </ol>
+    <a class="btn" href="mailto:contact.raindowstudio@gmail.com?subject=Delete%20my%20Trap%20It%20account&amp;body=UID%3A%20%0ANickname%3A%20%0AGoogle%20Play%20Games%20name%3A%20%0ALast%20played%3A%20">写邮件</a>
+    <p class="note">我们会在收到申请后 14 天内处理。个别情况下可能需要更长时间，例如需要补充信息才能找到账号。</p>
+
+    <h2>会删除哪些数据</h2>
+    <p>处理申请时，以下数据会被永久删除：</p>
+    <ul>
+      <li>玩家账号及账号 ID</li>
+      <li>已关联的 Google Play 游戏 ID</li>
+      <li>昵称</li>
+      <li>云存档数据：游戏进度、金币、已拥有的球、围栏和背景、升级、每日奖励状态</li>
+      <li>虚拟货币余额和背包物品</li>
+      <li>排行榜记录</li>
+      <li>推送通知令牌</li>
+    </ul>
+    <p class="warn">删除后无法恢复：游戏进度、已购买的物品和货币都不能找回。</p>
+
+    <h2>保留哪些数据，保留多久</h2>
+    <p>账号删除后，以下数据仍会保留：</p>
+    <ul>
+      <li><b>购买交易记录：5 年。</b>应用内购买的交易记录会保留 5 年，用于履行税务、会计等法定义务，到期后删除。</li>
+      <li><b>删除申请邮件：1 年。</b>你发来的申请邮件会保留 1 年，作为申请已处理的记录，到期后删除。</li>
+    </ul>
+    <p>Google Play 会自行保留你的订单记录。这些记录我们无法删除，由 Google 按照<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">其隐私政策</a>处理。</p>
+
+    <h2>第三方持有的广告数据</h2>
+    <p>Trap It 的广告通过 Unity LevelPlay 和 Unity Ads 投放。这些服务按照各自的隐私政策处理设备的广告 ID。你可以在 Android 设置中重置或删除广告 ID。</p>
+    <ul>
+      <li><a href="/privacy-policy/trapit">Trap It 隐私政策</a>（英文）</li>
+      <li><a href="https://unity.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Unity 隐私政策</a></li>
+    </ul>
+
+    <footer>
+      <p>联系：<a href="mailto:contact.raindowstudio@gmail.com">contact.raindowstudio@gmail.com</a></p>
+      <p>最后更新：2026 年 12 月 9 日 · Raindow Games</p>
+    </footer>
+  </article>
+
+  <!-- ───────────── 日本語 ───────────── -->
+  <article id="ja" lang="ja">
+    <p class="eyebrow">Trap It · Raindow Games</p>
+    <h1>Trap It：アカウントとデータの削除</h1>
+    <p class="lead">Trap It は Raindow Games が Google Play で配信しているモバイルゲームです。Trap It のアカウントと、アカウントに関連付けられたデータの削除は、いつでもリクエストできます。ゲームをインストールしていなくてもリクエストできます。</p>
+
+    <h2>削除のリクエスト方法</h2>
+    <ol class="steps">
+      <li><a class="mail" href="mailto:contact.raindowstudio@gmail.com?subject=Delete%20my%20Trap%20It%20account&amp;body=UID%3A%20%0ANickname%3A%20%0AGoogle%20Play%20Games%20name%3A%20%0ALast%20played%3A%20">contact.raindowstudio@gmail.com</a> にメールを送信してください。件名は <b>「Delete my Trap It account」</b> としてください。</li>
+      <li>ゲーム内 UID を記載してください。UID はホーム画面の右下に表示されています。</li>
+      <li>ゲームをすでにアンインストールしている場合は、ゲーム内のニックネームと、最後にプレイしたおおよその時期を記載してください。Google Play ゲームと連携していた場合は、Google Play ゲームの名前もあわせて記載してください。UID がなくてもアカウントを特定できます。</li>
+    </ol>
+    <a class="btn" href="mailto:contact.raindowstudio@gmail.com?subject=Delete%20my%20Trap%20It%20account&amp;body=UID%3A%20%0ANickname%3A%20%0AGoogle%20Play%20Games%20name%3A%20%0ALast%20played%3A%20">メールを作成する</a>
+    <p class="note">リクエストは受領から 14 日以内に処理します。アカウントの特定に追加の情報が必要な場合などは、さらに時間がかかることがあります。</p>
+
+    <h2>削除されるデータ</h2>
+    <p>リクエストを処理すると、次のデータが完全に削除されます。</p>
+    <ul>
+      <li>プレイヤーアカウントとその ID</li>
+      <li>連携している Google Play ゲームの ID</li>
+      <li>ニックネーム</li>
+      <li>クラウドセーブデータ：進行状況、コイン、所持しているボール・フェンス・背景、アップグレード、デイリー報酬の状態</li>
+      <li>ゲーム内通貨の残高とインベントリ</li>
+      <li>ランキングの記録</li>
+      <li>プッシュ通知トークン</li>
+    </ul>
+    <p class="warn">削除は取り消せません。削除後は、進行状況、購入したアイテム、通貨を復元できません。</p>
+
+    <h2>保持されるデータと保持期間</h2>
+    <p>アカウントの削除後も、次のデータは保持されます。</p>
+    <ul>
+      <li><b>購入取引の記録：5 年間。</b>アプリ内購入の取引記録は、税務・会計などの法的義務を果たすために 5 年間保持し、その後削除します。</li>
+      <li><b>削除リクエストのメール：1 年間。</b>お送りいただいたメールは、リクエストに対応した記録として 1 年間保持し、その後削除します。</li>
+    </ul>
+    <p>Google Play は注文の記録を独自に保持しています。この記録は当方では削除できず、<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google のプライバシーポリシー</a>に基づいて取り扱われます。</p>
+
+    <h2>第三者が保有する広告データ</h2>
+    <p>Trap It の広告は Unity LevelPlay と Unity Ads を通じて配信されます。これらのサービスは、それぞれのプライバシーポリシーに基づいて端末の広告 ID を処理します。広告 ID は Android の設定でリセットまたは削除できます。</p>
+    <ul>
+      <li><a href="/privacy-policy/trapit">Trap It プライバシーポリシー</a>（英語）</li>
+      <li><a href="https://unity.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Unity プライバシーポリシー</a></li>
+    </ul>
+
+    <footer>
+      <p>お問い合わせ：<a href="mailto:contact.raindowstudio@gmail.com">contact.raindowstudio@gmail.com</a></p>
+      <p>最終更新：2026 年 12 月 9 日 · Raindow Games</p>
+    </footer>
+  </article>
+</main>
+</body>
+</html>
