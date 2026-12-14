@@ -1,258 +1,336 @@
 {
   "collection": "gallery",
-  "updatedAt": "2026-12-04T04:21:56.545Z",
+  "updatedAt": "2026-12-14T11:23:28.336Z",
   "photos": [
     {
-      "id": "20261204-0d9460",
-      "hash": "0d9460cc3a0f",
-      "key": "image-20261204131629-103-12",
-      "source": "Image_20261204131629_103_12.jpg",
-      "album": "daily",
-      "width": 1706,
-      "height": 1280,
-      "takenAt": "2026-09-05",
-      "addedAt": "2026-12-04T04:21:56.543Z",
-      "srcset": [
-        {
-          "w": 480,
-          "src": "/media/gallery/20261204-0d9460-480.webp"
-        },
-        {
-          "w": 960,
-          "src": "/media/gallery/20261204-0d9460-960.webp"
-        },
-        {
-          "w": 1600,
-          "src": "/media/gallery/20261204-0d9460-1600.webp"
-        }
-      ],
-      "lqip": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAABwAgCdASoQAAwAA4BaJaACdAYvDq2ULK0YW2sAAOJ99ofMlgU9+yBFTVZknaSKQ10K2Z9YbetG1ljF/5Bn7k/nmpOAu5vT5FuyXNRlBYJNm7VrX2+PzFm9XVBX/oeWmD6TiT5RDeSg7JLIVj/wzxjAYGQtM4D7P1NPkAAA",
-      "color": "#f8f8f8",
-      "place": "Suwon Hwaseong, Korea"
-    },
-    {
-      "id": "20261204-4e09ce",
-      "hash": "4e09ce3a46b6",
-      "key": "image-20261204131628-102-12",
-      "source": "Image_20261204131628_102_12.jpg",
+      "id": "20261214-95f632",
+      "hash": "95f63239298a",
+      "key": "image-20261214202107-148-12",
+      "source": "Image_20261214202107_148_12.jpg",
       "album": "daily",
       "width": 1280,
       "height": 1280,
-      "takenAt": "2026-09-05",
-      "addedAt": "2026-12-04T04:21:55.832Z",
+      "takenAt": "2026-12-11",
+      "addedAt": "2026-12-14T11:23:28.335Z",
       "srcset": [
         {
           "w": 480,
-          "src": "/media/gallery/20261204-4e09ce-480.webp"
+          "src": "/media/gallery/20261214-95f632-480.webp"
         },
         {
           "w": 960,
-          "src": "/media/gallery/20261204-4e09ce-960.webp"
+          "src": "/media/gallery/20261214-95f632-960.webp"
         },
         {
           "w": 1280,
-          "src": "/media/gallery/20261204-4e09ce-1280.webp"
+          "src": "/media/gallery/20261214-95f632-1280.webp"
         }
       ],
-      "lqip": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAADwAQCdASoQABAAA4BaJbACdADB5BIML0AA/sHLah/1zMVtC3UXPp1alvk4t78O1tupIU4ldsQYtLGXR//p/q25DTz1t6ZxdyDoiJPWavqP22TfFyMXpQ5Yc48GYuERMjTaR3oVLaw3GEFvKQAAAA==",
-      "color": "#182818",
-      "place": "Suwon Hwaseong, Korea"
+      "lqip": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADwAQCdASoQABAAA4BaJZgCdAEPAAMaW4AA/vYnduXOHc2CH/lMeh+kajOBbfCBkDPaRJwKZ0f9khh0vG+xPvWAAAA=",
+      "color": "#f8e8e8",
+      "place": "Cheongju, Korea",
+      "caption": {
+        "ko": "흐리고 비 오는 날",
+        "en": "A grey, rainy day",
+        "zh": "阴雨天"
+      }
     },
     {
-      "id": "20261204-ba1872",
-      "hash": "ba1872e91ba4",
-      "key": "image-20261204131627-101-12",
-      "source": "Image_20261204131627_101_12.jpg",
+      "id": "20261214-77931e",
+      "hash": "77931e7f26dc",
+      "key": "image-20261214202107-147-12",
+      "source": "Image_20261214202107_147_12.jpg",
       "album": "daily",
       "width": 1280,
       "height": 1280,
-      "takenAt": "2026-09-05",
-      "addedAt": "2026-12-04T04:21:55.081Z",
+      "takenAt": "2026-12-11",
+      "addedAt": "2026-12-14T11:23:27.643Z",
       "srcset": [
         {
           "w": 480,
-          "src": "/media/gallery/20261204-ba1872-480.webp"
+          "src": "/media/gallery/20261214-77931e-480.webp"
         },
         {
           "w": 960,
-          "src": "/media/gallery/20261204-ba1872-960.webp"
+          "src": "/media/gallery/20261214-77931e-960.webp"
         },
         {
           "w": 1280,
-          "src": "/media/gallery/20261204-ba1872-1280.webp"
+          "src": "/media/gallery/20261214-77931e-1280.webp"
         }
       ],
-      "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAQAgCdASoQABAAA4BaJbACdH8AgsjAlN0AAPy0KCjRbt1i6AHqSfmcWfOAlhbb5dg3seG3viutLQlnumCamunnfuM9F47b5QZ5zTmCYBBnJRug/us5bISGVebPmYEAAAA=",
-      "color": "#383838",
-      "place": "Suwon Hwaseong, Korea"
+      "lqip": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAACwAgCdASoQABAAA4BaJbACdDiAN4gBkN87cJq8xgAA/uHwa+JuGSZMNUxikbxjGekrFsBuIWVoOLbVsOe36TBwuir0N2wxRYPN1w2PW64O181IE3/P/R97pJuXCkBlbvCitixmO5ZftRyxus0SCOLVdWIcEEH0GKyqKsSyQbSYN2vLUkAAAA==",
+      "color": "#989848",
+      "place": "Cheongju, Korea",
+      "caption": {
+        "ko": "흐리고 비 오는 날",
+        "en": "A grey, rainy day",
+        "zh": "阴雨天"
+      }
     },
     {
-      "id": "20261204-3e79e2",
-      "hash": "3e79e2e2cf28",
-      "key": "image-20261204131627-100-12",
-      "source": "Image_20261204131627_100_12.jpg",
+      "id": "20261214-335bb4",
+      "hash": "335bb438708a",
+      "key": "image-20261214202106-146-12",
+      "source": "Image_20261214202106_146_12.jpg",
       "album": "daily",
       "width": 1280,
       "height": 1280,
-      "takenAt": "2026-09-05",
-      "addedAt": "2026-12-04T04:21:54.242Z",
+      "takenAt": "2026-12-11",
+      "addedAt": "2026-12-14T11:23:26.718Z",
       "srcset": [
         {
           "w": 480,
-          "src": "/media/gallery/20261204-3e79e2-480.webp"
+          "src": "/media/gallery/20261214-335bb4-480.webp"
         },
         {
           "w": 960,
-          "src": "/media/gallery/20261204-3e79e2-960.webp"
+          "src": "/media/gallery/20261214-335bb4-960.webp"
         },
         {
           "w": 1280,
-          "src": "/media/gallery/20261204-3e79e2-1280.webp"
+          "src": "/media/gallery/20261214-335bb4-1280.webp"
         }
       ],
-      "lqip": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAABwAgCdASoQABAAA4BaJZQCdAYqrN3tuv7tsvZAAP7qplWleOfhP247EUeRPSr3F489hD6yFFDGwXzs942U6RsFTfPtzqc7rQ8tzpUclvqpqAuvfEXr1VRtgDHOIX1mUIwfFflZKCp4npkV1PQAAA==",
-      "color": "#f8f8f8",
-      "place": "Suwon Hwaseong, Korea"
-    },
-    {
-      "id": "20261204-0b9857",
-      "hash": "0b985711e7df",
-      "key": "image-20261204131626-99-12",
-      "source": "Image_20261204131626_99_12.jpg",
-      "album": "daily",
-      "width": 1280,
-      "height": 1280,
-      "takenAt": "2026-09-05",
-      "addedAt": "2026-12-04T04:21:53.358Z",
-      "srcset": [
-        {
-          "w": 480,
-          "src": "/media/gallery/20261204-0b9857-480.webp"
-        },
-        {
-          "w": 960,
-          "src": "/media/gallery/20261204-0b9857-960.webp"
-        },
-        {
-          "w": 1280,
-          "src": "/media/gallery/20261204-0b9857-1280.webp"
-        }
-      ],
-      "lqip": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAABQAgCdASoQABAAA4BaJQBdgCPytPWMwfkmfjgA/uYG5uZj3OacBnF8Szp+PD0rr8e9cBnicML7lfu5hyiRF59wtOj70m4FsS01ZwMkw624tuar4dUdQxPBW9PyIgAA",
-      "color": "#181828",
-      "place": "Suwon Hwaseong, Korea"
-    },
-    {
-      "id": "20261204-f4280c",
-      "hash": "f4280c3e9d85",
-      "key": "image-20261204131625-98-12",
-      "source": "Image_20261204131625_98_12.jpg",
-      "album": "daily",
-      "width": 1280,
-      "height": 1280,
-      "takenAt": "2026-09-05",
-      "addedAt": "2026-12-04T04:21:52.410Z",
-      "srcset": [
-        {
-          "w": 480,
-          "src": "/media/gallery/20261204-f4280c-480.webp"
-        },
-        {
-          "w": 960,
-          "src": "/media/gallery/20261204-f4280c-960.webp"
-        },
-        {
-          "w": 1280,
-          "src": "/media/gallery/20261204-f4280c-1280.webp"
-        }
-      ],
-      "lqip": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADQAQCdASoQABAAA4BaJZwAD43wLbAe4gD++UrmSoRoyqb9EQHkywIYD6/kn2kKjJ5G1sMd3XtwBXMlh3xlpsiBFDr8Vf8/ywUu7vvLupp/sBdoTTGz/E0dZiKjr1IX48gFwAAA",
+      "lqip": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAADwAQCdASoQABAAA4BaJbACdAELxWsJYmAA/r6M8/41N6P9iIzyilFXos7C4jO8MYQ3snf24xEHx8FAdFDqUFUt86xc+GM7ggdOX3fmNK3DH6z7FdBTjukl+nrTOJHr6c0Zxxj0t2neMJSZ3RY2yBPSDBIOAA==",
       "color": "#080808",
-      "place": "Suwon Hwaseong, Korea"
+      "place": "Cheongju, Korea",
+      "caption": {
+        "ko": "흐리고 비 오는 날",
+        "en": "A grey, rainy day",
+        "zh": "阴雨天"
+      }
     },
     {
-      "id": "20261204-197e4e",
-      "hash": "197e4e4db20e",
-      "key": "image-20261204131624-97-12",
-      "source": "Image_20261204131624_97_12.jpg",
+      "id": "20261214-dca3ab",
+      "hash": "dca3abc132d5",
+      "key": "image-20261214202105-145-12",
+      "source": "Image_20261214202105_145_12.jpg",
       "album": "daily",
       "width": 1280,
       "height": 1280,
-      "takenAt": "2026-09-05",
-      "addedAt": "2026-12-04T04:21:51.585Z",
+      "takenAt": "2026-12-11",
+      "addedAt": "2026-12-14T11:23:25.564Z",
       "srcset": [
         {
           "w": 480,
-          "src": "/media/gallery/20261204-197e4e-480.webp"
+          "src": "/media/gallery/20261214-dca3ab-480.webp"
         },
         {
           "w": 960,
-          "src": "/media/gallery/20261204-197e4e-960.webp"
+          "src": "/media/gallery/20261214-dca3ab-960.webp"
         },
         {
           "w": 1280,
-          "src": "/media/gallery/20261204-197e4e-1280.webp"
+          "src": "/media/gallery/20261214-dca3ab-1280.webp"
         }
       ],
-      "lqip": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAABwAgCdASoQABAAA4BaJagCdH8GJ/gbfuM/TfYAANnhaV8Bjljox9RCWhKyvbIINwnpdeTieqvC/FmopMzF+9QN43Bp6DS3/91qvELw2NhuEKTIfcO3QuSbsM/0sjB+8qsYAk4AIcyPyxNDByuT8H++2gAAAA==",
-      "color": "#f8f8f8",
-      "place": "Suwon Hwaseong, Korea"
+      "lqip": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAACQAgCdASoQABAAA4BaJbACdAYuHoD+4tXozLOwAAD+Lyt7ma4VGAc9wSlUAqjQncHB0LTasIlbwyh+uWbKUA1sLv4F/F5L9i7fQ1PtlNJTSXWcZ/LpWk2iIAA=",
+      "color": "#180808",
+      "place": "Cheongju, Korea",
+      "caption": {
+        "ko": "흐리고 비 오는 날",
+        "en": "A grey, rainy day",
+        "zh": "阴雨天"
+      }
     },
     {
-      "id": "20261204-b3db66",
-      "hash": "b3db666307fc",
-      "key": "image-20261204131623-96-12",
-      "source": "Image_20261204131623_96_12.jpg",
+      "id": "20261214-94ded8",
+      "hash": "94ded89160e7",
+      "key": "image-20261214202104-144-12",
+      "source": "Image_20261214202104_144_12.jpg",
       "album": "daily",
       "width": 1280,
       "height": 1280,
-      "takenAt": "2026-09-05",
-      "addedAt": "2026-12-04T04:21:50.859Z",
+      "takenAt": "2026-12-11",
+      "addedAt": "2026-12-14T11:23:24.205Z",
       "srcset": [
         {
           "w": 480,
-          "src": "/media/gallery/20261204-b3db66-480.webp"
+          "src": "/media/gallery/20261214-94ded8-480.webp"
         },
         {
           "w": 960,
-          "src": "/media/gallery/20261204-b3db66-960.webp"
+          "src": "/media/gallery/20261214-94ded8-960.webp"
         },
         {
           "w": 1280,
-          "src": "/media/gallery/20261204-b3db66-1280.webp"
+          "src": "/media/gallery/20261214-94ded8-1280.webp"
         }
       ],
-      "lqip": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAwAgCdASoQABAAA4BaJbACdAYtVWVbD2eJwAD+0axjPCfUaPxxoJNNFlXAea0+GLBeeGczNkb2wGzeF55pW4pK+zy0rJrjDZtIK++6cpaBC5G4RvsKvl60A9b1PX9as7+vAdzJaatjWxxrpl/Ix85aQbPvXUwAYqwAAA==",
-      "color": "#181818",
-      "place": "Suwon Hwaseong, Korea"
+      "lqip": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAACQAgCdASoQABAAA4BaJbACdEf/i14e3pEJm/nAAAD+7h0wfpBNVdnds9MI3FkRXAXGDEXnSLPMEDR5XKqIDiWmEu484mEzLDm7jG2cgE0BDqS3kGIJ2Yjy+Z1peyHjloquBJMtl7aQRhwA",
+      "color": "#e8e8f8",
+      "place": "Cheongju, Korea",
+      "caption": {
+        "ko": "흐리고 비 오는 날",
+        "en": "A grey, rainy day",
+        "zh": "阴雨天"
+      }
     },
     {
-      "id": "20261204-b071be",
-      "hash": "b071be0fc13b",
-      "key": "image-20261204131622-95-12",
-      "source": "Image_20261204131622_95_12.jpg",
+      "id": "20261214-f76e30",
+      "hash": "f76e30b1f4e0",
+      "key": "image-20261214202104-143-12",
+      "source": "Image_20261214202104_143_12.jpg",
       "album": "daily",
       "width": 1280,
       "height": 1280,
-      "takenAt": "2026-09-05",
-      "addedAt": "2026-12-04T04:21:49.985Z",
+      "takenAt": "2026-12-11",
+      "addedAt": "2026-12-14T11:23:23.235Z",
       "srcset": [
         {
           "w": 480,
-          "src": "/media/gallery/20261204-b071be-480.webp"
+          "src": "/media/gallery/20261214-f76e30-480.webp"
         },
         {
           "w": 960,
-          "src": "/media/gallery/20261204-b071be-960.webp"
+          "src": "/media/gallery/20261214-f76e30-960.webp"
         },
         {
           "w": 1280,
-          "src": "/media/gallery/20261204-b071be-1280.webp"
+          "src": "/media/gallery/20261214-f76e30-1280.webp"
         }
       ],
-      "lqip": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAABQAgCdASoQABAAA4BaJbACdAYw7yoY0Wst8AAA+x1U5L412OLr3z6jRBuTGebE93eLW9605aNrg30FZRsgTSdea6DJBIVXnO6UBQcFHDn2KrkW7bzCgbtinc/+M2zRw+8qDaHXfZabvXqtKAAAAA==",
+      "lqip": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAAAwAgCdASoQABAAA4BaJbACdAD0surQXhfZIAD+9w9GU25DcEYdsDM1jhHk8Cl1iRfTTWfn8ONabT1A3NbnbjnRyuH2SJQRUJdm6ftmhj/R2aOJGq9Hi3vFTKEp/8H0k4iSbfYVpSq0SLDIzSG8NsaD6JgAAA==",
+      "color": "#e8e8f8",
+      "place": "Cheongju, Korea",
+      "caption": {
+        "ko": "흐리고 비 오는 날",
+        "en": "A grey, rainy day",
+        "zh": "阴雨天"
+      }
+    },
+    {
+      "id": "20261214-066708",
+      "hash": "0667086c0998",
+      "key": "image-20261214202103-142-12",
+      "source": "Image_20261214202103_142_12.jpg",
+      "album": "daily",
+      "width": 1280,
+      "height": 1280,
+      "takenAt": "2026-12-11",
+      "addedAt": "2026-12-14T11:23:22.477Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/gallery/20261214-066708-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/gallery/20261214-066708-960.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/gallery/20261214-066708-1280.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAABQAgCdASoQABAAA4BaJbACdEf/gbJ9XcCVs6AA/t+IFM9HxBSXOME4CYOIO7cEnUjZXO9ObrFtE7OvKDDHuKb/aIZUuN+558UZxAV35JTAR/ioLsXJputxpzHj9yVM/Y1cMyj25NVeawpULKRahphhUqwAAA==",
+      "color": "#d8d8e8",
+      "place": "Cheongju, Korea",
+      "caption": {
+        "ko": "흐리고 비 오는 날",
+        "en": "A grey, rainy day",
+        "zh": "阴雨天"
+      }
+    },
+    {
+      "id": "20261214-51a788",
+      "hash": "51a788ea6eb3",
+      "key": "image-20261214202102-141-12",
+      "source": "Image_20261214202102_141_12.jpg",
+      "album": "daily",
+      "width": 1280,
+      "height": 1280,
+      "takenAt": "2026-12-11",
+      "addedAt": "2026-12-14T11:23:21.396Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/gallery/20261214-51a788-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/gallery/20261214-51a788-960.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/gallery/20261214-51a788-1280.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAACwAgCdASoQABAAA4BaJYgCdIE3J/i1h9UQ0JtHwsAA75ZtDL7rsc79RdZEMHQg4y3Ja6Qzmmr2kTrm6lDqNbqDgEfTIEe+ht4J5DaoM/d7Kk4tgKVqLA1JIJjp5fHq3ra5ofjpzzwAAA==",
       "color": "#080808",
-      "place": "Suwon Hwaseong, Korea"
+      "place": "Cheongju, Korea",
+      "caption": {
+        "ko": "흐리고 비 오는 날",
+        "en": "A grey, rainy day",
+        "zh": "阴雨天"
+      }
+    },
+    {
+      "id": "20261214-8c35cd",
+      "hash": "8c35cd94a568",
+      "key": "image-20261214202101-140-12",
+      "source": "Image_20261214202101_140_12.jpg",
+      "album": "daily",
+      "width": 1280,
+      "height": 1280,
+      "takenAt": "2026-12-11",
+      "addedAt": "2026-12-14T11:23:20.191Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/gallery/20261214-8c35cd-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/gallery/20261214-8c35cd-960.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/gallery/20261214-8c35cd-1280.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAAAQAgCdASoQABAAA4BaJQBOgCHfb5GZqUYAAP7petdUp5+uKoeqzCggAH2a78gQIpCDUrByVdjHWzkAAAA=",
+      "color": "#282848",
+      "place": "Cheongju, Korea",
+      "caption": {
+        "ko": "흐리고 비 오는 날",
+        "en": "A grey, rainy day",
+        "zh": "阴雨天"
+      }
+    },
+    {
+      "id": "20261214-d51129",
+      "hash": "d51129415ee3",
+      "key": "image-20261214202101-139-12",
+      "source": "Image_20261214202101_139_12.jpg",
+      "album": "daily",
+      "width": 1280,
+      "height": 1280,
+      "takenAt": "2026-12-11",
+      "addedAt": "2026-12-14T11:23:19.174Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/gallery/20261214-d51129-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/gallery/20261214-d51129-960.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/gallery/20261214-d51129-1280.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAwAgCdASoQABAAA4BaJZgCdAEPhC2Sx8M4AAD+8+nERsuIb73nz7eY/CNFCeKKiklAiX8qPv1WGCvoiS80z/SZ+oo9z4tlHCa3QwAA",
+      "color": "#a8b8e8",
+      "place": "Cheongju, Korea",
+      "caption": {
+        "ko": "흐리고 비 오는 날",
+        "en": "A grey, rainy day",
+        "zh": "阴雨天"
+      }
     },
     {
       "id": "20261203-023d44",
@@ -795,6 +873,258 @@
       "lqip": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAwAgCdASoQABAAA4BaJYgCdEf/gegqxeUlYAD+6uz4+/VRSAZTx5gqrMoLnWN+2SmNisOiW2x7uIdGXWoW/lzIBMMO011Fvk7IyOGlyZbHCkmyGCLZC7VucYkAAA==",
       "color": "#d8d8d8",
       "place": "Donghae, Korea"
+    },
+    {
+      "id": "20261204-0d9460",
+      "hash": "0d9460cc3a0f",
+      "key": "image-20261204131629-103-12",
+      "source": "Image_20261204131629_103_12.jpg",
+      "album": "daily",
+      "width": 1706,
+      "height": 1280,
+      "takenAt": "2026-09-05",
+      "addedAt": "2026-12-04T04:21:56.543Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/gallery/20261204-0d9460-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/gallery/20261204-0d9460-960.webp"
+        },
+        {
+          "w": 1600,
+          "src": "/media/gallery/20261204-0d9460-1600.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAABwAgCdASoQAAwAA4BaJaACdAYvDq2ULK0YW2sAAOJ99ofMlgU9+yBFTVZknaSKQ10K2Z9YbetG1ljF/5Bn7k/nmpOAu5vT5FuyXNRlBYJNm7VrX2+PzFm9XVBX/oeWmD6TiT5RDeSg7JLIVj/wzxjAYGQtM4D7P1NPkAAA",
+      "color": "#f8f8f8",
+      "place": "Suwon Hwaseong, Korea"
+    },
+    {
+      "id": "20261204-4e09ce",
+      "hash": "4e09ce3a46b6",
+      "key": "image-20261204131628-102-12",
+      "source": "Image_20261204131628_102_12.jpg",
+      "album": "daily",
+      "width": 1280,
+      "height": 1280,
+      "takenAt": "2026-09-05",
+      "addedAt": "2026-12-04T04:21:55.832Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/gallery/20261204-4e09ce-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/gallery/20261204-4e09ce-960.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/gallery/20261204-4e09ce-1280.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAADwAQCdASoQABAAA4BaJbACdADB5BIML0AA/sHLah/1zMVtC3UXPp1alvk4t78O1tupIU4ldsQYtLGXR//p/q25DTz1t6ZxdyDoiJPWavqP22TfFyMXpQ5Yc48GYuERMjTaR3oVLaw3GEFvKQAAAA==",
+      "color": "#182818",
+      "place": "Suwon Hwaseong, Korea"
+    },
+    {
+      "id": "20261204-ba1872",
+      "hash": "ba1872e91ba4",
+      "key": "image-20261204131627-101-12",
+      "source": "Image_20261204131627_101_12.jpg",
+      "album": "daily",
+      "width": 1280,
+      "height": 1280,
+      "takenAt": "2026-09-05",
+      "addedAt": "2026-12-04T04:21:55.081Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/gallery/20261204-ba1872-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/gallery/20261204-ba1872-960.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/gallery/20261204-ba1872-1280.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAQAgCdASoQABAAA4BaJbACdH8AgsjAlN0AAPy0KCjRbt1i6AHqSfmcWfOAlhbb5dg3seG3viutLQlnumCamunnfuM9F47b5QZ5zTmCYBBnJRug/us5bISGVebPmYEAAAA=",
+      "color": "#383838",
+      "place": "Suwon Hwaseong, Korea"
+    },
+    {
+      "id": "20261204-3e79e2",
+      "hash": "3e79e2e2cf28",
+      "key": "image-20261204131627-100-12",
+      "source": "Image_20261204131627_100_12.jpg",
+      "album": "daily",
+      "width": 1280,
+      "height": 1280,
+      "takenAt": "2026-09-05",
+      "addedAt": "2026-12-04T04:21:54.242Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/gallery/20261204-3e79e2-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/gallery/20261204-3e79e2-960.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/gallery/20261204-3e79e2-1280.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAABwAgCdASoQABAAA4BaJZQCdAYqrN3tuv7tsvZAAP7qplWleOfhP247EUeRPSr3F489hD6yFFDGwXzs942U6RsFTfPtzqc7rQ8tzpUclvqpqAuvfEXr1VRtgDHOIX1mUIwfFflZKCp4npkV1PQAAA==",
+      "color": "#f8f8f8",
+      "place": "Suwon Hwaseong, Korea"
+    },
+    {
+      "id": "20261204-0b9857",
+      "hash": "0b985711e7df",
+      "key": "image-20261204131626-99-12",
+      "source": "Image_20261204131626_99_12.jpg",
+      "album": "daily",
+      "width": 1280,
+      "height": 1280,
+      "takenAt": "2026-09-05",
+      "addedAt": "2026-12-04T04:21:53.358Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/gallery/20261204-0b9857-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/gallery/20261204-0b9857-960.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/gallery/20261204-0b9857-1280.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAABQAgCdASoQABAAA4BaJQBdgCPytPWMwfkmfjgA/uYG5uZj3OacBnF8Szp+PD0rr8e9cBnicML7lfu5hyiRF59wtOj70m4FsS01ZwMkw624tuar4dUdQxPBW9PyIgAA",
+      "color": "#181828",
+      "place": "Suwon Hwaseong, Korea"
+    },
+    {
+      "id": "20261204-f4280c",
+      "hash": "f4280c3e9d85",
+      "key": "image-20261204131625-98-12",
+      "source": "Image_20261204131625_98_12.jpg",
+      "album": "daily",
+      "width": 1280,
+      "height": 1280,
+      "takenAt": "2026-09-05",
+      "addedAt": "2026-12-04T04:21:52.410Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/gallery/20261204-f4280c-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/gallery/20261204-f4280c-960.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/gallery/20261204-f4280c-1280.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADQAQCdASoQABAAA4BaJZwAD43wLbAe4gD++UrmSoRoyqb9EQHkywIYD6/kn2kKjJ5G1sMd3XtwBXMlh3xlpsiBFDr8Vf8/ywUu7vvLupp/sBdoTTGz/E0dZiKjr1IX48gFwAAA",
+      "color": "#080808",
+      "place": "Suwon Hwaseong, Korea"
+    },
+    {
+      "id": "20261204-197e4e",
+      "hash": "197e4e4db20e",
+      "key": "image-20261204131624-97-12",
+      "source": "Image_20261204131624_97_12.jpg",
+      "album": "daily",
+      "width": 1280,
+      "height": 1280,
+      "takenAt": "2026-09-05",
+      "addedAt": "2026-12-04T04:21:51.585Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/gallery/20261204-197e4e-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/gallery/20261204-197e4e-960.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/gallery/20261204-197e4e-1280.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAABwAgCdASoQABAAA4BaJagCdH8GJ/gbfuM/TfYAANnhaV8Bjljox9RCWhKyvbIINwnpdeTieqvC/FmopMzF+9QN43Bp6DS3/91qvELw2NhuEKTIfcO3QuSbsM/0sjB+8qsYAk4AIcyPyxNDByuT8H++2gAAAA==",
+      "color": "#f8f8f8",
+      "place": "Suwon Hwaseong, Korea"
+    },
+    {
+      "id": "20261204-b3db66",
+      "hash": "b3db666307fc",
+      "key": "image-20261204131623-96-12",
+      "source": "Image_20261204131623_96_12.jpg",
+      "album": "daily",
+      "width": 1280,
+      "height": 1280,
+      "takenAt": "2026-09-05",
+      "addedAt": "2026-12-04T04:21:50.859Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/gallery/20261204-b3db66-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/gallery/20261204-b3db66-960.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/gallery/20261204-b3db66-1280.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAwAgCdASoQABAAA4BaJbACdAYtVWVbD2eJwAD+0axjPCfUaPxxoJNNFlXAea0+GLBeeGczNkb2wGzeF55pW4pK+zy0rJrjDZtIK++6cpaBC5G4RvsKvl60A9b1PX9as7+vAdzJaatjWxxrpl/Ix85aQbPvXUwAYqwAAA==",
+      "color": "#181818",
+      "place": "Suwon Hwaseong, Korea"
+    },
+    {
+      "id": "20261204-b071be",
+      "hash": "b071be0fc13b",
+      "key": "image-20261204131622-95-12",
+      "source": "Image_20261204131622_95_12.jpg",
+      "album": "daily",
+      "width": 1280,
+      "height": 1280,
+      "takenAt": "2026-09-05",
+      "addedAt": "2026-12-04T04:21:49.985Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/gallery/20261204-b071be-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/gallery/20261204-b071be-960.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/gallery/20261204-b071be-1280.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAABQAgCdASoQABAAA4BaJbACdAYw7yoY0Wst8AAA+x1U5L412OLr3z6jRBuTGebE93eLW9605aNrg30FZRsgTSdea6DJBIVXnO6UBQcFHDn2KrkW7bzCgbtinc/+M2zRw+8qDaHXfZabvXqtKAAAAA==",
+      "color": "#080808",
+      "place": "Suwon Hwaseong, Korea"
     },
     {
       "id": "20261203-646da5",
