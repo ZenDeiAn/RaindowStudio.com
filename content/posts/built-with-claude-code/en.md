@@ -9,6 +9,16 @@ The old site was a React app generated in Google AI Studio. It loaded Tailwind f
 
 <!-- TODO(대안): how it felt to almost lose the domain, and what made you decide on a blog -->
 
+## Then I learned, now I delegate
+
+This isn't the first time I've rebuilt this site.
+
+- **Autumn 2024, Astro**: I started from the AstroWind theme and learned as I went, asking AI one step at a time. I edited the code by hand myself: the hero section's buttons, the multi-language pages, the blog list. Back then the AI was my teacher, and I was the one writing the code.
+- **December 2025, Google AI Studio**: the React app mentioned above.
+- **December 2026, Claude Code**: the site you're looking at now.
+
+This time I didn't write a single line of code myself. AI has come so far in the meantime that it builds things much, much better than I could with my half-learned skills. My job has changed to deciding what to build, then looking at the results and choosing.
+
 ## How the conversation went
 
 1. **Brainstorm** → a requirements document. Claude built several visual design previews, and I picked the "Neon" style with a "Bento" grid.
@@ -53,6 +63,6 @@ Claude checked its work by taking headless-browser screenshots, and it caught so
 
 ## Closing
 
-It's not just code. These days AI is a collaborator across most of my work. MCP connects Claude to tools like the Unity editor, Seedance helps me generate scenes for "The Ashen Crown" videos on Storyforge, and AI helps with game art assets too.
+It's not just code. These days AI is a collaborator across most of my work. MCP connects Claude to tools like the Unity editor, Seedance helps me generate scenes for my wuxia series 阙中人 (Que Zhong Ren) on Storyforge, and AI helps with game art assets too.
 
 <!-- TODO(대안): a sentence or two of your own closing thoughts (how working with AI felt, what's next) -->

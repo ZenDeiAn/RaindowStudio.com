@@ -1,0 +1,762 @@
+{
+  "collection": "posts/trap-it-1-2-0-ai-revamp",
+  "updatedAt": "2026-12-15T16:04:35.716Z",
+  "photos": [
+    {
+      "id": "20261215-5c23ac",
+      "hash": "5c23ac5c3e98",
+      "key": "home-cutout-zh",
+      "source": "home-cutout-zh.png",
+      "album": "daily",
+      "width": 1135,
+      "height": 900,
+      "takenAt": "2026-12-15T16:02:59.093Z",
+      "addedAt": "2026-12-15T16:04:35.645Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-5c23ac-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-5c23ac-960.webp"
+        },
+        {
+          "w": 1135,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-5c23ac-1135.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRugAAABXRUJQVlA4WAoAAAAQAAAADwAADAAAQUxQSFAAAAABYFtr24sVZDVjKJVUjo1sYb2cyhy/V/7+ESJCYds2yJjhjQ4EOuCqBwiEFg/u8E28kTggXgjCgdAGg3E0M05gCYeF//bE/y5BIMCRute8BFZQOCByAAAAEAIAnQEqEAANAAOAWiWwAnQBCtDm9irwAAD+rNrZBS5EPtJ7s77HfXB4soAzNTZNNy4do/bhyXQAS0eCgYGOslZC1ydqqQW9i0SAvx7q/FD/YlcboaNJ+iTDrQT76sPwfNdz5GpgsNJT1BjkvAQDAAAA",
+      "color": "#f8a868",
+      "og": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-5c23ac-og.jpg"
+    },
+    {
+      "id": "20261215-176f7d",
+      "hash": "176f7ddd14b5",
+      "key": "home-cutout-en",
+      "source": "home-cutout-en.png",
+      "album": "daily",
+      "width": 1135,
+      "height": 900,
+      "takenAt": "2026-12-15T16:02:58.877Z",
+      "addedAt": "2026-12-15T16:04:24.570Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-176f7d-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-176f7d-960.webp"
+        },
+        {
+          "w": 1135,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-176f7d-1135.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRuoAAABXRUJQVlA4WAoAAAAQAAAADwAADAAAQUxQSFAAAAABYFtr24sVZDVjKJVUjo1sYb2cyhy/V/7+ESJCYds2yJjhjQ4EOuCqBwiEFg/u8E28kTggXgjCgdAGg3E0M05gCYeF//bE/y5BIMCRute8BFZQOCB0AAAAUAIAnQEqEAANAAOAWiWwAnQGME7e619TsUAAAP6s2tkFIFMyt/srwfzNnSPKAJcM/uO6Ov9C1DNWDP8pE6YpBWdF7TnXpZvVXD2jLoJs9LWnUUtJMM04D/1HDKLB9ZdtKpU0X5RKfYuVb6gxyXgIHoeAAAA=",
+      "color": "#f8a868",
+      "og": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-176f7d-og.jpg"
+    },
+    {
+      "id": "20261215-3c3f35",
+      "hash": "3c3f359c89c5",
+      "key": "home-cutout-ko",
+      "source": "home-cutout-ko.png",
+      "album": "daily",
+      "width": 1135,
+      "height": 900,
+      "takenAt": "2026-12-15T16:02:58.669Z",
+      "addedAt": "2026-12-15T16:04:30.122Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-3c3f35-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-3c3f35-960.webp"
+        },
+        {
+          "w": 1135,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-3c3f35-1135.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRugAAABXRUJQVlA4WAoAAAAQAAAADwAADAAAQUxQSFAAAAABYFtr24sVZDVjKJVUjo1sYb2cyhy/V/7+ESJCYds2yJjhjQ4EOuCqBwiEFg/u8E28kTggXgjCgdAGg3E0M05gCYeF//bE/y5BIMCRute8BFZQOCByAAAAEAIAnQEqEAANAAOAWiWwAnQBCtbqbS8ywAD+rNrZBS5EPtJ7s77HfXB4sw7qkxLaQNkuZhiTIOwvLVENJl1RjL2nSrAMXp/ItmA4S4tLHq9vWEri9A6e0VbhlFg+su2lUqaL8olPsXKt9QY5LwEAwAAA",
+      "color": "#f8a868",
+      "og": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-3c3f35-og.jpg"
+    },
+    {
+      "id": "20261215-411176",
+      "hash": "411176a71fda",
+      "key": "icon-before-after",
+      "source": "icon-before-after.png",
+      "album": "daily",
+      "width": 1168,
+      "height": 608,
+      "takenAt": "2026-12-15T15:25:01.875Z",
+      "addedAt": "2026-12-15T15:25:29.574Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-411176-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-411176-960.webp"
+        },
+        {
+          "w": 1168,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-411176-1168.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAwAgCdASoQAAgAA4BaJbACdDBHSIcHHR2XAAD+7jo1Xxoz/VU1z06U5hHouxi+r4brYVeoJTfhLh+YSwl+MU/YFrzWoz/VQxJfrz1cIdu8/FSdY2nOBG+QAG59xgbe1eCUSe6IAAA=",
+      "color": "#f8f8f8",
+      "og": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-411176-og.jpg"
+    },
+    {
+      "id": "20261215-ebef79",
+      "hash": "ebef797d93c3",
+      "key": "boards-all",
+      "source": "boards-all.jpg",
+      "album": "daily",
+      "width": 2640,
+      "height": 1345,
+      "takenAt": "2026-12-15T15:25:01.804Z",
+      "addedAt": "2026-12-15T15:25:28.613Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-ebef79-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-ebef79-960.webp"
+        },
+        {
+          "w": 1600,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-ebef79-1600.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADQAQCdASoQAAgAA4BaJYwCdBHAApR74AD+j610dFvbgr4Ds88xyB5e6qztrusou3vt948g88OjufLXmnOPWHCg7hVvlOasOgOgwPOkAAA=",
+      "color": "#f8f8e8",
+      "og": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-ebef79-og.jpg"
+    },
+    {
+      "id": "20261215-461f20",
+      "hash": "461f20e5336d",
+      "key": "shot-zh-6",
+      "source": "shot-zh-6.png",
+      "album": "daily",
+      "width": 1080,
+      "height": 1920,
+      "takenAt": "2026-12-15T15:25:00.950Z",
+      "addedAt": "2026-12-15T15:25:56.043Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-461f20-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-461f20-960.webp"
+        },
+        {
+          "w": 1080,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-461f20-1080.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRuIAAABXRUJQVlA4INYAAADQBACdASoQABwAPu1iqU2ppaOiMAgBMB2JbACdDBXSIxFL8YlH4vcq46K96VONAAD+59wrLC3ncVtWJRdZw2fez3wCVhYaHCiZWVKjzChfre6TE2U1lPLmdYs6ZqdaErKRFwmqZCILjZgqUrO9Sy+azU70LYUtPiQBmieH1QPqJa5ek5DVLGOLjZmTyDIgrSvW2z2MV7lll8QwUB/zs/PDrUpNdDPHPSqro8nrjoRmTQr+Cv5C7efzNCvyxf5fAtx45ee5NqrREWvD3K+ZaaLQd+NoewAA",
+      "color": "#f8e8c8",
+      "og": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-461f20-og.jpg"
+    },
+    {
+      "id": "20261215-35e2a3",
+      "hash": "35e2a3134994",
+      "key": "shot-zh-5",
+      "source": "shot-zh-5.png",
+      "album": "daily",
+      "width": 1080,
+      "height": 1920,
+      "takenAt": "2026-12-15T15:25:00.919Z",
+      "addedAt": "2026-12-15T15:25:54.702Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-35e2a3-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-35e2a3-960.webp"
+        },
+        {
+          "w": 1080,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-35e2a3-1080.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAADQBACdASoQABwAPu1orU2ppqSiMAgBMB2JbACdMoAvQBdnn8dDhB64UycSv0zuAAD+6n0UgKFp7PTkfQAYY9wBOmB/mxL3eN6LK+VpRQdVveSZE4sv2FQc0ck/lP/gPsZNjzW/grcCBoJo+sdNHf96VVFfb+xhmdwFxQEOpkrSSNeMuQeKfQV6zHnI9j0NVttEftUOtEhS1/c52So1onhXNKOT8AAA",
+      "color": "#f8e8c8",
+      "og": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-35e2a3-og.jpg"
+    },
+    {
+      "id": "20261215-56881c",
+      "hash": "56881cff221a",
+      "key": "shot-zh-4",
+      "source": "shot-zh-4.png",
+      "album": "daily",
+      "width": 1080,
+      "height": 1920,
+      "takenAt": "2026-12-15T15:25:00.873Z",
+      "addedAt": "2026-12-15T15:25:53.444Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-56881c-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-56881c-960.webp"
+        },
+        {
+          "w": 1080,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-56881c-1080.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAAAQBACdASoQABwAPu1iqU2ppaOiMAgBMB2JYgCdAB8wH99FQtes+YmI6AD+6odSIus4p6qITkXINdkzafPH57HZ0s40zgg3LBhI+uLM3/SgDlGd+WAVCvllezoR2MoC3cAoMLWPXI6ldrd2ce+mCQPvR68R5N1o0abFg1faLuoOpf0KArhPPVmaxr5gZoIs3m2RQ3u9sMZ+E4Z2IOyVMAKgAAA=",
+      "color": "#f8e8e8",
+      "og": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-56881c-og.jpg"
+    },
+    {
+      "id": "20261215-938dcd",
+      "hash": "938dcd4f8d83",
+      "key": "shot-zh-3",
+      "source": "shot-zh-3.png",
+      "album": "daily",
+      "width": 1080,
+      "height": 1920,
+      "takenAt": "2026-12-15T15:25:00.831Z",
+      "addedAt": "2026-12-15T15:25:52.068Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-938dcd-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-938dcd-960.webp"
+        },
+        {
+          "w": 1080,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-938dcd-1080.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAADwBACdASoQABwAPu1iqU2ppaOiMAgBMB2JZgCdMoR3EGVjlpHbryhx0tBjf/JsjgAA/up+UPmw4bVElywvs61yFcYRxx2KijI3GCrrmvp6jxNgCssJbh7UU4TV1Au2cAjNgXa9fDHglDPkepVP38fIiaa8PoxI2G2RJLWPkfdyEKOeJjynvo8bjXz26bTpvgEQPS8wQ/+H927M+lTvKEYsMO21CU//Bh1G3pRQPSPYo8ZqIYI2uQAA",
+      "color": "#f8e8c8",
+      "og": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-938dcd-og.jpg"
+    },
+    {
+      "id": "20261215-ef1e7f",
+      "hash": "ef1e7fc98822",
+      "key": "shot-zh-2",
+      "source": "shot-zh-2.png",
+      "album": "daily",
+      "width": 1080,
+      "height": 1920,
+      "takenAt": "2026-12-15T15:25:00.790Z",
+      "addedAt": "2026-12-15T15:25:50.710Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-ef1e7f-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-ef1e7f-960.webp"
+        },
+        {
+          "w": 1080,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-ef1e7f-1080.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAADwAwCdASoQABwAPu1kq04ppaQiMAgBMB2JbACdMoAJ5okWxCvSvlvcAP762IPB8kHntFbygBKnt8KQ7cnqsjpykvvaHR7TOVqXw79CDQDCK87rfWvN52A3jPwBO6FUHmctTT+4c8spOfET7YrHdz4CKJGbs40mkWJQpfMfmnXtPpBhuyqzvyELSejp5x+SNaQMD1sfn11T0AdYNyAAAA==",
+      "color": "#f8e8c8",
+      "og": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-ef1e7f-og.jpg"
+    },
+    {
+      "id": "20261215-b393c5",
+      "hash": "b393c56c6ad1",
+      "key": "shot-zh-1",
+      "source": "shot-zh-1.png",
+      "album": "daily",
+      "width": 1080,
+      "height": 1920,
+      "takenAt": "2026-12-15T15:25:00.767Z",
+      "addedAt": "2026-12-15T15:25:49.420Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-b393c5-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-b393c5-960.webp"
+        },
+        {
+          "w": 1080,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-b393c5-1080.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAABwBACdASoQABwAPu1iqU2ppaQiMAgBMB2JbACdMoMYGWLAXsqCc6LwlaKSIAD+5+xLurqIdrFotJJXC6SpNhcC5SvF3pY7y/nBywLC+E/ouv0JryYNfG0uXxiPjhTO0TDQqSVLv2lujKBwi5DtaslehevRAAAA",
+      "color": "#f8a868",
+      "og": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-b393c5-og.jpg"
+    },
+    {
+      "id": "20261215-d41b67",
+      "hash": "d41b6736d275",
+      "key": "shot-en-6",
+      "source": "shot-en-6.png",
+      "album": "daily",
+      "width": 1080,
+      "height": 1920,
+      "takenAt": "2026-12-15T15:25:00.723Z",
+      "addedAt": "2026-12-15T15:25:39.678Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-d41b67-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-d41b67-960.webp"
+        },
+        {
+          "w": 1080,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-d41b67-1080.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRtoAAABXRUJQVlA4IM4AAAAwBACdASoQABwAPu1iqU2ppaOiMAgBMB2JbACdDBXSI6DRudmU77pbCIAA/uCm2udVvcKsLaNyQYqS7L9GlnxWSjh/CrIYg5EagCdC50KsTCISWmf6sGJtq0hwl6nUhWQj8pjKRoVl81mtkHORumNWaTaFf2qLUta+8YTrxeVH8ekNXancb5j6lujx7dG8RFP0QwGzAeutu1D7N58QBbjBS2Ermu1nj+aANN7zWBdm/E0E55YQk932LXZsp0ii6T+qaXJb2p+G7LvxtD2AAA==",
+      "color": "#f8e8c8",
+      "og": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-d41b67-og.jpg"
+    },
+    {
+      "id": "20261215-2722ba",
+      "hash": "2722ba1f8cca",
+      "key": "shot-en-5",
+      "source": "shot-en-5.png",
+      "album": "daily",
+      "width": 1080,
+      "height": 1920,
+      "takenAt": "2026-12-15T15:25:00.679Z",
+      "addedAt": "2026-12-15T15:25:38.305Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-2722ba-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-2722ba-960.webp"
+        },
+        {
+          "w": 1080,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-2722ba-1080.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAADQBACdASoQABwAPu1iqU2ppaOiMAgBMB2JbACdMoAvQBfS/L3s5R4PNqQxezlHYAD+4KEhxflOoMD3ulK5/9KGaeQ+HL8SyrqL9KVuBx8EINd8F5JkTiy/YVIwo8MccmtJp8qdRS6FWlSqBEdQ3Tuskf7DpspWXDq6tXqmPs4iUvtpA2DLrRSldXT68KaWm/vqBFPakB3gIVLfKRGLpAtKtN57wZkRUAA=",
+      "color": "#182838",
+      "og": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-2722ba-og.jpg"
+    },
+    {
+      "id": "20261215-26fb80",
+      "hash": "26fb80450332",
+      "key": "shot-en-4",
+      "source": "shot-en-4.png",
+      "album": "daily",
+      "width": 1080,
+      "height": 1920,
+      "takenAt": "2026-12-15T15:25:00.633Z",
+      "addedAt": "2026-12-15T15:25:36.992Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-26fb80-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-26fb80-960.webp"
+        },
+        {
+          "w": 1080,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-26fb80-1080.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAABQBACdASoQABwAPu1iqU2ppaOiMAgBMB2JYgCdAywBgDbhQw6gqafHvoqAAP7qe8xwMEPyxPD/dzttSasaOdlyJyRNU8w+2kM6M1NT6tkUm+UTt1mO1NE5AuVbpP0BmIalE8qOrGIA7lMk6F7cKM5L+Y0wuWTM+/PYtUqL8FB8v0CF2kDewmzutd+DH9Py1dG4Fxsj6r6xBGU1zwB/SVAA",
+      "color": "#f8e8e8",
+      "og": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-26fb80-og.jpg"
+    },
+    {
+      "id": "20261215-eed8b5",
+      "hash": "eed8b5a937dc",
+      "key": "shot-en-3",
+      "source": "shot-en-3.png",
+      "album": "daily",
+      "width": 1080,
+      "height": 1920,
+      "takenAt": "2026-12-15T15:25:00.588Z",
+      "addedAt": "2026-12-15T15:25:35.591Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-eed8b5-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-eed8b5-960.webp"
+        },
+        {
+          "w": 1080,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-eed8b5-1080.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRsYAAABXRUJQVlA4ILoAAACwBACdASoQABwAPu1iqU2ppaOiMAgBMB2JaACdMoR8eCXH7IZcxHScX6ECeO0AAP7goGNskP/tKtx8nw6kE8S6C9i3uJ6quI3x9iMjNAyBIcIAsWxhrFv8ZgNx7P0BayZdr3abmv+WYDk1uIcqOfapVcEA/Gl5c/Ijl/YmKDkfwbODZtGEGX8eqgGUeTB6MUmtabeBBkj7L4+1V8jSMJSkjoQ/KMWW5BS61RCYvqjyvSMZXoG+Ak7YgAA=",
+      "color": "#f8e8c8",
+      "og": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-eed8b5-og.jpg"
+    },
+    {
+      "id": "20261215-b26ff5",
+      "hash": "b26ff53ac426",
+      "key": "shot-en-2",
+      "source": "shot-en-2.png",
+      "album": "daily",
+      "width": 1080,
+      "height": 1920,
+      "takenAt": "2026-12-15T15:25:00.542Z",
+      "addedAt": "2026-12-15T15:25:34.282Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-b26ff5-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-b26ff5-960.webp"
+        },
+        {
+          "w": 1080,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-b26ff5-1080.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAACQBACdASoQABwAPu1kqU2ppaQiMAgBMB2JbACdMoR3ACWdxdjvKM8+1Dbi0fAA/tdK71lN/sGMAFuNXed+lmexa82UgrMhamot+zyNbR9KYPRz99hqLVhVKyiW+T5Qu+XSp0kfN1yv9v5UqBRv52Yty93cSif6DVjXTYiZTZIhNnpg+Q84Xrik/DSudxenX1hTsxHkhO8usw5ihtUs14Rce41s9KOp7gbgAA==",
+      "color": "#f8e8c8",
+      "og": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-b26ff5-og.jpg"
+    },
+    {
+      "id": "20261215-eb4e7d",
+      "hash": "eb4e7d9f3415",
+      "key": "shot-en-1",
+      "source": "shot-en-1.png",
+      "album": "daily",
+      "width": 1080,
+      "height": 1920,
+      "takenAt": "2026-12-15T15:25:00.498Z",
+      "addedAt": "2026-12-15T15:25:33.022Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-eb4e7d-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-eb4e7d-960.webp"
+        },
+        {
+          "w": 1080,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-eb4e7d-1080.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADwAwCdASoQABwAPu1iqU2ppaOiMAgBMB2JagCdMoEURAVmlufTfBYAAP7hvAwWsMjsz1d5+OKTO9OaFoSv/26GLfEfBtiK06NdgCPnjcecfaGOKvQa27B9Ua7ErMNCKswM/wpmv7YxSQjTeSCvqQKYp64imz4UuyiB+zkAAAA=",
+      "color": "#f8a868",
+      "og": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-eb4e7d-og.jpg"
+    },
+    {
+      "id": "20261215-40a24c",
+      "hash": "40a24c8d6b3e",
+      "key": "shot-ko-6",
+      "source": "shot-ko-6.png",
+      "album": "daily",
+      "width": 1080,
+      "height": 1920,
+      "takenAt": "2026-12-15T15:25:00.453Z",
+      "addedAt": "2026-12-15T15:25:48.060Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-40a24c-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-40a24c-960.webp"
+        },
+        {
+          "w": 1080,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-40a24c-1080.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRt4AAABXRUJQVlA4INIAAACwBACdASoQABwAPu1iqU2ppaOiMAgBMB2JbACdH8D2XSIyDRkw21Vx0Vp//dkAAP7n3Q2hY8bZOap8BLfNuZkK6PyMOzSc1J/yi8uapZeELwHUxDOAcx20B40gsGk1i4TU/cY80TLWx6caJCcMIHIh+b10as0mwIpfybSWGl7LYntXEFGy+hvD2zQuY/VoPKxz5ft5eS3DmAVw3TKXwIH2m+ftKEDiH28wjnw1l+ADTrWBdm/E0E55YQk909n2bF0IAIDs7Ke5Xhn4Wy78bQ9gAAA=",
+      "color": "#f8e8c8",
+      "og": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-40a24c-og.jpg"
+    },
+    {
+      "id": "20261215-363227",
+      "hash": "3632270d28b3",
+      "key": "shot-ko-5",
+      "source": "shot-ko-5.png",
+      "album": "daily",
+      "width": 1080,
+      "height": 1920,
+      "takenAt": "2026-12-15T15:25:00.423Z",
+      "addedAt": "2026-12-15T15:25:46.381Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-363227-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-363227-960.webp"
+        },
+        {
+          "w": 1080,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-363227-1080.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAADQBACdASoQABwAPu1iqU2ppaQiMAgBMB2JbACdMoAvQBWX+yJYA+DzakMXs5R2AAD+5+wE6dO5UeQB5xSLgqiqrphj3YIR+cxBCopXDy0GfL1oXzHFhKbRbfvaFQc0ck/lP/gPsY8ZuK+mjtcpC6snq/y3/Ic42NdqRdvZsbuD0GT4Hye+l/BvBaKShGSIOivesRYMdN1I2VR4Mecd8TcbE+rebo1j05FAAA==",
+      "color": "#f8e8c8",
+      "og": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-363227-og.jpg"
+    },
+    {
+      "id": "20261215-6c75cb",
+      "hash": "6c75cb7e9247",
+      "key": "shot-ko-4",
+      "source": "shot-ko-4.png",
+      "album": "daily",
+      "width": 1080,
+      "height": 1920,
+      "takenAt": "2026-12-15T15:25:00.379Z",
+      "addedAt": "2026-12-15T15:25:45.057Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-6c75cb-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-6c75cb-960.webp"
+        },
+        {
+          "w": 1080,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-6c75cb-1080.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAABQBACdASoQABwAPu1iqU2ppaOiMAgBMB2JYgCw/f/gJf9lLGw36rqP3WDwAP7qldORXm+qqn2C8gNbWWqHj9+JDbBaC6gUsk0eHkfxrR5h4FU+rZFNEpD4CKci62UHXWMoC47HxRygl/Ibo2ZiF/x5kKi1wG0OcYvoM6N7lvHmNIoMQo1ThJs8npDohrncyaHFoT+7OyekePyvfBNk7ZoL0XPc2AAA",
+      "color": "#f8e8e8",
+      "og": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-6c75cb-og.jpg"
+    },
+    {
+      "id": "20261215-b478ee",
+      "hash": "b478ee70209c",
+      "key": "shot-ko-3",
+      "source": "shot-ko-3.png",
+      "album": "daily",
+      "width": 1080,
+      "height": 1920,
+      "takenAt": "2026-12-15T15:25:00.333Z",
+      "addedAt": "2026-12-15T15:25:43.685Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-b478ee-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-b478ee-960.webp"
+        },
+        {
+          "w": 1080,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-b478ee-1080.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAAAwBACdASoQABwAPu1iqU2ppaQiMAgBMB2JaACdMoABnDpLciVTxu7XJaAA/uqIO17e3Y3kn716WgO9povsD5xzwzIsi50QX6pbb7GKmX0XaHXIRup9QYFdCGhsox8mSphvwAeQwk8mKZcKHuNkUv8UI8tm/E9fpiawwX6kx+6rtCgK6F0ZcBmLB44Df3yhZDnHOqGcI+DUSCOg9Dgey+hX+nX/ghEje9daJ/tEsMcJDwAA",
+      "color": "#f8e8c8",
+      "og": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-b478ee-og.jpg"
+    },
+    {
+      "id": "20261215-babfe9",
+      "hash": "babfe9dcbc28",
+      "key": "shot-ko-2",
+      "source": "shot-ko-2.png",
+      "album": "daily",
+      "width": 1080,
+      "height": 1920,
+      "takenAt": "2026-12-15T15:25:00.287Z",
+      "addedAt": "2026-12-15T15:25:42.310Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-babfe9-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-babfe9-960.webp"
+        },
+        {
+          "w": 1080,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-babfe9-1080.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAAAQBACdASoQABwALrV2u12jqampiYC0S2AE6ZQDOAEblEN7UQzBkv/pjgD+83bOXZgoa8sf7ullcjQgOcEOtnhxXDFkdfIFASTREKElljDGhbuTd9RHnnFuCTI05ZFw8HtEpvmDTba75QPrpTgMIy3IIeeKCCwxo4elaI+K6nFjsYb8ijwq8zr5E27PogZSWuV7YzaPswAAAA==",
+      "color": "#f8e8c8",
+      "og": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-babfe9-og.jpg"
+    },
+    {
+      "id": "20261215-ff57fb",
+      "hash": "ff57fbb6cca0",
+      "key": "shot-ko-1",
+      "source": "shot-ko-1.png",
+      "album": "daily",
+      "width": 1080,
+      "height": 1920,
+      "takenAt": "2026-12-15T15:25:00.255Z",
+      "addedAt": "2026-12-15T15:25:40.963Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-ff57fb-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-ff57fb-960.webp"
+        },
+        {
+          "w": 1080,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-ff57fb-1080.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAADQAwCdASoQABwAPu1iqU2ppaOiMAgBMB2JagCdMoABpaHW/D+HQAAA/up+9yeJ4z6i34WJAkZ2FwLlKn3C+x/fEItfIc4zrYsKuQKuLB9Ua7ErMQ6/K1O/PibC/7zST9GHXYVeyJB9GngAAAA=",
+      "color": "#f8a868",
+      "og": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-ff57fb-og.jpg"
+    },
+    {
+      "id": "20261215-a46980",
+      "hash": "a469802a7d1a",
+      "key": "icon-candidates",
+      "source": "icon-candidates.png",
+      "album": "daily",
+      "width": 3380,
+      "height": 680,
+      "takenAt": "2026-12-15T15:25:00.216Z",
+      "addedAt": "2026-12-15T15:25:30.136Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-a46980-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-a46980-960.webp"
+        },
+        {
+          "w": 1600,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-a46980-1600.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADwAQCdASoQAAMAA4BaJQBOj+ADA20b4mwA/OxVA3ZW7fptxNVZQGYijY32aBkEmI5vOGDISY3Omm+xUkPAAA==",
+      "color": "#f8f8f8",
+      "og": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-a46980-og.jpg"
+    },
+    {
+      "id": "20261215-d36f6f",
+      "hash": "d36f6f862bfd",
+      "key": "round0-compare",
+      "source": "round0-compare.png",
+      "album": "daily",
+      "width": 1462,
+      "height": 1838,
+      "takenAt": "2026-12-15T15:25:00.178Z",
+      "addedAt": "2026-12-15T15:25:31.728Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-d36f6f-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-d36f6f-960.webp"
+        },
+        {
+          "w": 1462,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-d36f6f-1462.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAAAwBACdASoQABQAPu1iqU2ppaOiMAgBMB2JbACdMoMjbEZa3QGpArHKDgAA/sjgCZ4zCE0VXTwgtbb8/FOD5cCNlGds/APALKGizrEwHSTnBpSQJ4gNf14kX6cN/vyCFsljMfFoM8Gsa3InEsNrUzgryLE0nFWtdF12WAAA",
+      "color": "#f8d8b8",
+      "og": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-d36f6f-og.jpg"
+    },
+    {
+      "id": "20261215-ecb2d2",
+      "hash": "ecb2d2834f0a",
+      "key": "board-papercraft",
+      "source": "board-papercraft.png",
+      "album": "daily",
+      "width": 1536,
+      "height": 1024,
+      "takenAt": "2026-12-15T15:25:00.138Z",
+      "addedAt": "2026-12-15T15:25:27.627Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-ecb2d2-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-ecb2d2-960.webp"
+        },
+        {
+          "w": 1536,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-ecb2d2-1536.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADwAQCdASoQAAsAA4BaJbACdADZaSWgnwAA/uhPzQQI2346VRK1rxdFEIHUbwRvSuncsK+sC2M8bc9PTuxjP7xJnx1qYEGBXsS4L63eQ21P0mH3OqgAAA==",
+      "color": "#f8d8b8",
+      "og": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-ecb2d2-og.jpg"
+    },
+    {
+      "id": "20261215-bfb418",
+      "hash": "bfb41840536c",
+      "key": "cover",
+      "source": "cover.png",
+      "album": "daily",
+      "width": 1024,
+      "height": 500,
+      "takenAt": "2026-12-15T15:25:00.093Z",
+      "addedAt": "2026-12-15T15:25:29.088Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-bfb418-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-bfb418-960.webp"
+        },
+        {
+          "w": 1024,
+          "src": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-bfb418-1024.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADwAQCdASoQAAgAA4BaJZQCsAEUnJhSRAAA/u2yTXnbNWFt3lU0ZePSYK353/zuUF1dWYBLYvS6ofQgPMUsiSGPwiAAAA==",
+      "color": "#d8e8e8",
+      "og": "/media/posts/trap-it-1-2-0-ai-revamp/20261215-bfb418-og.jpg"
+    }
+  ]
+}

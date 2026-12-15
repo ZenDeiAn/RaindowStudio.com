@@ -11,6 +11,7 @@ import { ko } from '@/i18n/ko';
 import { zh } from '@/i18n/zh';
 import { fetchViews, analyticsEnabled } from '@/lib/analytics';
 import { fmtDate } from '@/lib/format';
+import { attachMarquee } from '@/lib/marquee';
 import { usePageMeta, useReducedMotion } from '@/lib/hooks';
 import type { Lang, PostBody, TocItem } from '@/lib/types';
 import NotFound from './NotFound';
@@ -113,6 +114,27 @@ export default function Post() {
     heads.forEach((h) => io.observe(h));
     return () => io.disconnect();
   }, [body]);
+
+  // horizontally scrolling galleries (phone screenshots, posters) drift in an endless loop
+  useEffect(() => {
+    const root = article.current;
+    if (!root || !body) return;
+    // React may swap the article's HTML after this runs, so (re)attach whenever its children change
+    const live = new Map<HTMLElement, () => void>();
+    const scan = () => {
+      for (const [g, stop] of live) if (!g.isConnected) (stop(), live.delete(g));
+      root.querySelectorAll<HTMLElement>('.md-gallery.shots, .md-gallery.posters').forEach((g) => {
+        if (!live.has(g)) live.set(g, attachMarquee(g, reduce));
+      });
+    };
+    scan();
+    const mo = new MutationObserver(scan);
+    mo.observe(root, { childList: true });
+    return () => {
+      mo.disconnect();
+      live.forEach((stop) => stop());
+    };
+  }, [body, reduce]);
 
   const { newer, older } = useMemo(() => (post ? neighbours(post.slug) : {}), [post]);
 

@@ -41,6 +41,7 @@ const config: MediaConfig = {
     { name: 'posts/autorace-seedance-ad', source: 'media-src/posts/autorace-seedance-ad', og: true },
     { name: 'posts/trap-it', source: 'media-src/posts/trap-it', og: true, pixelArt: true },
     { name: 'posts/built-with-claude-code', source: 'media-src/posts/built-with-claude-code', og: true },
+    { name: 'posts/trap-it-1-2-0-ai-revamp', source: 'media-src/posts/trap-it-1-2-0-ai-revamp', og: true },
   ],
 };
 

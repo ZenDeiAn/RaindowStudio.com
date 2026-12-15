@@ -142,7 +142,11 @@ const CONTAINERS: Record<string, string> = {
   steps: 'md-steps', // wraps an ordered list: numbered process cards
   cta: 'md-cta', // closing call to action: :::cta[Big line] text + links
   fine: 'md-fine', // small print
+  split: 'md-split', // text beside one picture: :::split (picture right) or :::split{.flip} (picture left)
+  flow: 'md-flow', // animated workflow diagram, see rehypeFlow
 };
+/** :::split{.flip} */
+const SPLIT_STYLES = new Set(['flip']);
 /** :::gallery{.mood} etc: named layouts for the case-study galleries */
 const GALLERY_STYLES = new Set(['mood', 'products', 'posters', 'flow', 'shots']);
 /** ::video[Caption]{src=ad poster=shot-1} → public/video/<slug>/ad.mp4, poster from the post's photo collection */
@@ -156,9 +160,12 @@ function remarkContainers() {
         const cls = CONTAINERS[node.name];
         if (!cls) return;
         const data = (node.data ??= {});
-        const extra = node.name === 'gallery' ? (node.attributes?.class ?? '').split(/\s+/).filter((c) => GALLERY_STYLES.has(c)) : [];
+        const allowed = node.name === 'gallery' ? GALLERY_STYLES : node.name === 'split' ? SPLIT_STYLES : null;
+        const extra = allowed ? (node.attributes?.class ?? '').split(/\s+/).filter((c) => allowed.has(c)) : [];
         data.hName = 'div';
         data.hProperties = { className: [...cls.split(' '), ...extra] };
+        // :::flow[Title]{ai="AI tools" tool="Other tools"}: legend labels
+        if (node.name === 'flow') Object.assign(data.hProperties, { dataAi: node.attributes?.ai ?? 'AI', dataTool: node.attributes?.tool ?? '' });
         // :::note[Title] → first paragraph flagged as directiveLabel
         const first = node.children[0] as Paragraph | undefined;
         if (first?.type === 'paragraph' && (first.data as { directiveLabel?: boolean } | undefined)?.directiveLabel) {
@@ -217,6 +224,8 @@ function rehypePostImages() {
       }
       images.push(photo);
       const alt = String(img.properties.alt ?? '');
+      // a "cutout" picture (key contains "cutout") has transparent parts: no placeholder colour behind it
+      const cutout = /(^|-)cutout(-|$)/.test(src);
       img.properties = {
         src: pickSrc(photo),
         srcSet: srcsetAttr(photo),
@@ -226,9 +235,9 @@ function rehypePostImages() {
         alt,
         loading: 'lazy',
         decoding: 'async',
-        className: ['md-img'],
+        className: cutout ? ['md-img', 'cutout'] : ['md-img'],
         dataPhotoId: photo.id,
-        style: `background-color:${photo.color};background-image:url(${photo.lqip})`,
+        style: `--ar:${(photo.width / photo.height).toFixed(4)}` + (cutout ? '' : `;background-color:${photo.color};background-image:url(${photo.lqip})`),
         ...(img.properties.title ? { title: img.properties.title } : {}),
       };
     };
@@ -323,6 +332,110 @@ function rehypePostVideos() {
   };
 }
 
+/**
+ * :::flow[Title]{ai="AI tools" tool="Other tools"} → animated workflow diagram (styles in case.css).
+ *   - 🙋 **Me** what I do          ← bullet list: roles; the first is drawn above the stages, the rest below
+ *   1. **Plan** what happens `ai:Claude Code` `Unity`   ← numbered list: stages; `ai:` marks an AI tool
+ */
+function rehypeFlow() {
+  const el = (tagName: string, className: string[] | null, children: ElementContent[], extra: Record<string, unknown> = {}): Element => ({
+    type: 'element',
+    tagName,
+    properties: { ...(className ? { className } : {}), ...extra },
+    children,
+  });
+  const txt = (value: string): ElementContent => ({ type: 'text', value });
+  const tool = (label: string, ai: boolean) => el('span', ai ? ['flow-tool', 'ai'] : ['flow-tool'], [txt(label)]);
+  // an emoji the site already ships as Fluent art (content/generated/emoji.json) becomes that picture;
+  // animated ones show their still frame with prefers-reduced-motion
+  const emojiFile = path.join(ROOT, 'content/generated/emoji.json');
+  const emoji = existsSync(emojiFile) ? (JSON.parse(readFileSync(emojiFile, 'utf8')) as Record<string, { anim: boolean; char: string }>) : {};
+  const byChar = new Map(Object.entries(emoji).map(([id, m]) => [m.char.replace(/️/g, ''), { id, ...m }]));
+  const fluent = (nodes: ElementContent[]): ElementContent[] => {
+    const only = nodes.length === 1 && nodes[0].type === 'text' ? nodes[0].value.trim().replace(/️/g, '') : '';
+    const m = only ? byChar.get(only) : undefined;
+    if (!m) return nodes;
+    const img = el('img', ['flow-emo'], [], { src: `/emoji/${m.id}.webp`, alt: '', width: 80, height: 80, decoding: 'async' });
+    return [m.anim ? el('picture', null, [el('source', null, [], { media: '(prefers-reduced-motion: reduce)', srcSet: `/emoji/${m.id}.still.webp` }), img]) : img];
+  };
+
+  /** li → icon (anything before the first <strong>), name, text, tools */
+  const parts = (li: Element) => {
+    const flat = li.children.flatMap((c) => (isElement(c, 'p') ? c.children : [c]));
+    const lead: ElementContent[] = [], text: ElementContent[] = [], tools: Element[] = [];
+    let name: ElementContent[] | null = null;
+    for (const c of flat) {
+      if (isElement(c, 'code')) {
+        const raw = hastToString(c).trim();
+        tools.push(tool(raw.replace(/^ai:\s*/, ''), raw.startsWith('ai:')));
+      } else if (!name && isElement(c, 'strong')) name = c.children;
+      else (name ? text : lead).push(c);
+    }
+    const trim = (list: ElementContent[]) => {
+      const first = list[0], last = list[list.length - 1];
+      if (first?.type === 'text') first.value = first.value.trimStart();
+      if (last?.type === 'text') last.value = last.value.trimEnd();
+      return list.filter((c) => !(c.type === 'text' && !c.value));
+    };
+    return { lead: trim(lead), name: name ?? [], text: trim(text), tools };
+  };
+
+  return (tree: HastRoot, file: VFile) => {
+    const data = file.data as unknown as RenderData;
+    visit(tree, 'element', (node) => {
+      const cls = (node.properties.className as string[] | undefined) ?? [];
+      if (node.tagName !== 'div' || !cls.includes('md-flow')) return;
+      const kids = node.children.filter((c): c is Element => isElement(c));
+      const title = kids.find((c) => ((c.properties.className as string[] | undefined) ?? []).includes('md-callout-title'));
+      const roles = kids.find((c) => c.tagName === 'ul');
+      const stages = kids.find((c) => c.tagName === 'ol');
+      if (!stages) throw new ContentError(`${data.source}: :::flow needs a numbered list of stages (1. **Name** text \`ai:Tool\`)`);
+      const ai = String(node.properties.dataAi ?? 'AI'), other = String(node.properties.dataTool ?? '');
+
+      const role = (li: Element, where: string) => {
+        const p = parts(li);
+        return el('div', ['flow-role', where], [
+          ...(p.lead.length ? [el('span', ['flow-ico'], fluent(p.lead))] : []),
+          el('span', ['flow-who'], p.name),
+          el('span', ['flow-text'], p.text),
+          ...(p.tools.length ? [el('span', ['flow-tools'], p.tools)] : []),
+        ]);
+      };
+      const roleItems = (roles?.children ?? []).filter((c): c is Element => isElement(c, 'li'));
+      const stageItems = stages.children.filter((c): c is Element => isElement(c, 'li'));
+
+      node.properties = { className: ['md-flow'], style: `--n:${stageItems.length}` };
+      node.children = [
+        el('div', ['flow-head'], [
+          ...(title ? [el('p', ['flow-title'], title.children)] : []),
+          el('p', ['flow-legend'], [tool(ai, true), ...(other ? [tool(other, false)] : [])], { ariaHidden: 'true' }),
+        ]),
+        ...(roleItems[0] ? [role(roleItems[0], 'top')] : []),
+        el(
+          'ol',
+          ['flow-stages'],
+          stageItems.map((li, i) => {
+            const p = parts(li);
+            return el(
+              'li',
+              ['flow-stage'],
+              [
+                el('span', ['flow-node'], [txt(String(i + 1).padStart(2, '0'))], { ariaHidden: 'true' }),
+                el('b', ['flow-name'], [...(p.lead.length ? [el('span', ['flow-ico'], fluent(p.lead))] : []), ...p.name]),
+                ...(p.text.length ? [el('p', ['flow-text'], p.text)] : []),
+                ...(p.tools.length ? [el('span', ['flow-tools'], p.tools)] : []),
+              ],
+              { style: `--i:${i}` },
+            );
+          }),
+        ),
+        ...roleItems.slice(1).map((li) => role(li, 'bottom')),
+      ];
+      return SKIP;
+    });
+  };
+}
+
 /** Case-study posts: mark blocks for the site's reveal-on-scroll (Layout.tsx animates every `.reveal`). */
 function rehypeCaseMotion() {
   return (tree: HastRoot, file: VFile) => {
@@ -334,7 +447,7 @@ function rehypeCaseMotion() {
     for (const node of tree.children) {
       if (!isElement(node)) continue;
       const cls = classes(node);
-      if (node.tagName === 'h2' || node.tagName === 'p' || cls.includes('md-cta') || cls.includes('md-video')) mark(node);
+      if (node.tagName === 'h2' || node.tagName === 'p' || ['md-cta', 'md-video', 'md-flow', 'md-split', 'md-figure'].some((c) => cls.includes(c))) mark(node);
       else if (cls.includes('md-gallery')) node.children.forEach((c) => isElement(c) && mark(c));
       else if (cls.includes('md-steps')) {
         visit(node, 'element', (n) => {
@@ -389,6 +502,7 @@ function createProcessor() {
     })
     .use(rehypePostVideos)
     .use(rehypePostImages)
+    .use(rehypeFlow)
     .use(rehypeCaseMotion)
     .use(rehypeExternalLinks)
     .use(rehypeCollect)

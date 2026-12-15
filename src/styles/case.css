@@ -41,8 +41,31 @@
 .prose.case-body > * { grid-column: 1 / -1; }
 .prose.case-body > h2 { grid-column: 1; display: block; margin: clamp(72px, 9vw, 104px) 0 0; font-size: clamp(28px, 3.4vw, 44px); line-height: 1.15; letter-spacing: -.035em; font-weight: 800; counter-increment: case-sec; }
 .prose.case-body > h2::before { content: counter(case-sec, decimal-leading-zero); display: block; margin-bottom: 12px; font: 700 13px var(--font-sans); letter-spacing: .12em; color: var(--case-accent); text-shadow: none; }
-.prose.case-body > h2 + p { grid-column: 2; align-self: end; margin-top: 0; color: color-mix(in srgb, var(--text) 72%, var(--muted)); }
-.prose.case-body > p { max-width: 62ch; }
+.prose.case-body > h2 + p { grid-column: 2; align-self: start; margin-top: clamp(72px, 9vw, 104px); padding-top: 27px; color: color-mix(in srgb, var(--text) 72%, var(--muted)); }
+.prose.case-body > p, .prose.case-body > ul, .prose.case-body > ol { max-width: 62ch; }
+/* breathing room: below a section's heading row, and between text and pictures */
+.prose.case-body > h2 + p + *, .prose.case-body > h2 + :not(p) { margin-top: 32px; }
+.prose.case-body > :is(.md-figure, .md-gallery, .md-split, .md-flow, .md-steps, .md-callout) + :is(p, ul, ol) { margin-top: 36px; }
+.prose.case-body > :is(p, ul, ol) + :is(.md-figure, .md-split, .md-flow, .md-callout) { margin-top: 36px; }
+.prose.case-body > ul > li + li, .prose.case-body > ol > li + li { margin-top: .5em; }
+/* .prose p { margin: 0 } would otherwise glue consecutive paragraphs and lists together */
+.prose.case-body > * + :is(p, ul, ol) { margin-top: 1.15em; }
+
+/* a single picture: framed on a soft panel, never taller than the screen */
+.prose.case-body > .md-figure { margin-inline: 0; padding: clamp(16px, 3vw, 32px); border-radius: 20px; background: var(--case-soft); }
+.prose.case-body > .md-figure img { display: block; width: min(100%, calc(min(78vh, 760px) * var(--ar, 1.5))); height: auto; margin-inline: auto; border-radius: 10px; box-shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 20px 44px -26px rgba(0, 0, 0, .35); }
+.prose.case-body > .md-figure figcaption { margin-top: 14px; font: 500 13px/1.5 var(--font-sans); color: var(--muted); }
+
+/* :::split — text on one side, one picture on the other */
+.prose.case-body .md-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 48px; align-items: center; }
+.prose.case-body .md-split > * { grid-column: 1; margin: 0; }
+.prose.case-body .md-split > * + :not(.md-figure) { margin-top: 1em; }
+.prose.case-body .md-split > .md-figure { grid-column: 2; grid-row: 1 / span 12; padding: clamp(14px, 2.4vw, 26px); border-radius: 20px; background: var(--case-soft); }
+.prose.case-body .md-split.flip > .md-figure { grid-column: 1; }
+.prose.case-body .md-split.flip > :not(.md-figure) { grid-column: 2; }
+.prose.case-body .md-split img { display: block; width: min(100%, calc(min(78vh, 720px) * var(--ar, 1.5))); height: auto; margin-inline: auto; border-radius: 10px; box-shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 20px 44px -26px rgba(0, 0, 0, .35); }
+.prose.case-body .md-figure img.cutout { box-shadow: none; border-radius: 0; }
+.prose.case-body .md-split figcaption { margin-top: 12px; font: 500 13px/1.5 var(--font-sans); color: var(--muted); }
 
 .prose.case-body .md-gallery { margin-top: 36px; gap: 14px; }
 .prose.case-body .md-gallery .md-figure { overflow: hidden; background: var(--case-soft); }
@@ -116,7 +139,10 @@
   .case-gear .ico svg { width: 32px; height: 32px; }
   .prose.case-body { grid-template-columns: minmax(0, 1fr); }
   .prose.case-body > h2, .prose.case-body > h2 + p { grid-column: 1; }
-  .prose.case-body > h2 + p { margin-top: 12px; }
+  .prose.case-body > h2 + p { margin-top: 14px; padding-top: 0; }
+  .prose.case-body .md-split { grid-template-columns: minmax(0, 1fr); row-gap: 1em; }
+  .prose.case-body .md-split > *, .prose.case-body .md-split.flip > *, .prose.case-body .md-split > .md-figure, .prose.case-body .md-split.flip > .md-figure, .prose.case-body .md-split.flip > :not(.md-figure) { grid-column: 1; grid-row: auto; }
+  .prose.case-body .md-split > .md-figure { margin-top: 1em; }
   .prose.case-body .mood .md-figure { grid-column: span 6; }
   .prose.case-body .mood .md-figure.land { grid-column: span 12; }
   .prose.case-body .md-gallery.products { grid-template-columns: 1fr 1fr; }
@@ -171,3 +197,82 @@
 .prose.case-body .md-steps ol { position: relative; border-top-color: transparent; }
 .prose.case-body .md-steps ol::before { content: ''; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: var(--text); }
 .prose.case-body .flow .md-figure.reveal.in::after { animation: case-up .6s ease .5s backwards; }
+
+/* ---------- :::flow — workflow diagram: a role above, numbered stages on a live line, roles below */
+.prose .md-flow { --acc: var(--case-accent, var(--cyan)); --soft: var(--case-soft, var(--bg2)); --T: calc(var(--n, 6) * 1.1s); position: relative; margin-top: 40px; padding: clamp(20px, 3.6vw, 40px); border-radius: 24px; background: var(--soft); overflow: hidden; }
+.prose .md-flow p { margin: 0; max-width: none; }
+.md-flow .flow-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin-bottom: 24px; }
+.md-flow .flow-title { font: 800 clamp(19px, 2.1vw, 25px)/1.25 var(--font-sans); letter-spacing: -.02em; color: var(--text); }
+.md-flow .flow-legend { display: flex; flex-wrap: wrap; gap: 6px; }
+.md-flow .flow-tool { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px 3px 8px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: 600 12px/1.45 var(--font-sans); white-space: nowrap; transition: transform .2s, border-color .2s; }
+.md-flow .flow-tool::before { content: ''; flex: none; width: 6px; height: 6px; border-radius: 2px; background: var(--faint); }
+.md-flow .flow-tool.ai { border-color: color-mix(in srgb, var(--acc) 45%, transparent); background: color-mix(in srgb, var(--acc) 11%, var(--bg)); color: color-mix(in srgb, var(--acc) 72%, var(--text)); }
+.md-flow .flow-tool.ai::before { content: '✦'; width: auto; height: auto; background: none; font-size: 10px; }
+.md-flow .flow-tool:hover { transform: translateY(-2px); border-color: var(--acc); }
+.md-flow .flow-tools { display: flex; flex-wrap: wrap; gap: 5px; margin: 0; }
+
+.md-flow .flow-role { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 14px 18px; border-radius: 16px; border: 1px solid var(--line); background: var(--bg); box-shadow: 0 14px 34px -26px rgba(0, 0, 0, .45); }
+.md-flow .flow-role.top { border-color: color-mix(in srgb, var(--acc) 55%, var(--line)); }
+.md-flow .flow-role + .flow-role { margin-top: 10px; }
+.md-flow .flow-ico { display: inline-block; margin-right: 6px; font-size: 1.25em; line-height: 1; }
+.md-flow .flow-role .flow-ico { margin: 0; font-size: 24px; }
+.md-flow .flow-ico picture { display: contents; }
+.md-flow .flow-emo { display: inline-block; width: 1.4em; height: 1.4em; vertical-align: -.35em; margin: 0; border-radius: 0; box-shadow: none; cursor: default; }
+.md-flow .flow-role .flow-emo { width: 34px; height: 34px; vertical-align: middle; }
+.md-flow .flow-stage:hover .flow-emo { transform: rotate(-8deg) scale(1.12); }
+.md-flow .flow-emo { transition: transform .3s cubic-bezier(.3, 1.5, .5, 1); }
+.md-flow .flow-who { font-weight: 800; font-size: 16px; color: var(--text); }
+.md-flow .flow-role .flow-text { flex: 1 1 240px; font-size: 14px; line-height: 1.55; color: var(--muted); }
+
+.md-flow .flow-stages { position: relative; display: grid; grid-template-columns: repeat(var(--n, 6), minmax(0, 1fr)); gap: 16px; margin: 0; padding: 36px 0; list-style: none; }
+/* the line through the numbered nodes, with marching dashes and a travelling spark */
+.md-flow .flow-stages::before { content: ''; position: absolute; left: 17px; right: 17px; top: 52px; height: 2px; background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--acc) 60%, transparent) 0 8px, transparent 8px 14px); }
+.md-flow .flow-stages::after { content: ''; position: absolute; top: 47px; left: 11px; width: 12px; height: 12px; border-radius: 50%; background: var(--acc); box-shadow: 0 0 0 5px color-mix(in srgb, var(--acc) 22%, transparent), 0 0 18px var(--acc); opacity: 0; }
+.md-flow .flow-stage { position: relative; margin: 0; padding: 0; list-style: none; }
+.md-flow .flow-stage::marker { content: none; }
+/* dashed links up to the first role and down to the others */
+.md-flow .flow-stage::before, .md-flow .flow-stage::after { content: ''; position: absolute; left: 16px; width: 2px; height: 36px; background: repeating-linear-gradient(180deg, color-mix(in srgb, var(--acc) 55%, transparent) 0 4px, transparent 4px 8px); }
+.md-flow .flow-stage::before { top: -36px; }
+.md-flow .flow-stage::after { top: 100%; background: repeating-linear-gradient(180deg, color-mix(in srgb, var(--muted) 45%, transparent) 0 4px, transparent 4px 8px); }
+.md-flow:not(:has(.flow-role.top)) .flow-stage::before, .md-flow:not(:has(.flow-role.bottom)) .flow-stage::after { display: none; }
+.md-flow .flow-node { position: relative; z-index: 1; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--acc); background: var(--bg); color: var(--acc); font: 800 12px var(--font-sans); font-variant-numeric: tabular-nums; }
+.md-flow .flow-name { display: block; margin: 12px 0 6px; font-size: 16px; line-height: 1.3; font-weight: 800; letter-spacing: -.01em; color: var(--text); }
+.md-flow .flow-stage .flow-text { margin-bottom: 10px; font-size: 13.5px; line-height: 1.6; color: var(--muted); }
+
+@keyframes flow-march { to { background-position: 14px 0; } }
+@keyframes flow-drip { to { background-position: 0 8px; } }
+@keyframes flow-rise { to { background-position: 0 -8px; } }
+@keyframes flow-run { 0% { left: 11px; opacity: 0; } 4% { opacity: 1; } 92% { opacity: 1; } 100% { left: calc(100% - 23px); opacity: 0; } }
+@keyframes flow-pulse { 0% { background: var(--acc); color: var(--bg); transform: scale(1.18); box-shadow: 0 0 0 7px color-mix(in srgb, var(--acc) 20%, transparent); } 14%, 100% { background: var(--bg); color: var(--acc); transform: none; box-shadow: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .md-flow.in .flow-stages::before { animation: flow-march 1.2s linear infinite; }
+  .md-flow.in .flow-stages::after { animation: flow-run var(--T) linear infinite; }
+  .md-flow.in .flow-node { animation: flow-pulse var(--T) ease-out infinite; animation-delay: calc(var(--i) / (var(--n) - 1) * (var(--T) * .96)); }
+  .md-flow.in .flow-stage::before { animation: flow-drip .9s linear infinite; }
+  .md-flow.in .flow-stage::after { animation: flow-rise .9s linear infinite; }
+  .js .md-flow.in .flow-role, .js .md-flow.in .flow-stage { animation: case-up .7s cubic-bezier(.2, .8, .2, 1) backwards; }
+  .js .md-flow.in .flow-stage { animation-delay: calc(.15s + var(--i) * .1s); }
+  .js .md-flow.in .flow-role.bottom { animation-delay: calc(.25s + var(--n) * .1s); }
+  .md-flow .flow-stage:hover .flow-node { background: var(--acc); color: var(--bg); }
+}
+
+@media (max-width: 1000px) {
+  .md-flow .flow-stages { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 28px; }
+  .md-flow .flow-stages::before, .md-flow .flow-stages::after, .md-flow .flow-stage::before, .md-flow .flow-stage::after { display: none; }
+}
+@media (max-width: 640px) {
+  /* a vertical timeline: the line runs down the left, the spark drops along it */
+  .md-flow .flow-stages { grid-template-columns: minmax(0, 1fr); row-gap: 22px; padding: 26px 0 26px 50px; }
+  .md-flow .flow-stages::before { display: block; left: 16px; right: auto; top: 26px; bottom: 26px; width: 2px; height: auto; background: repeating-linear-gradient(180deg, color-mix(in srgb, var(--acc) 60%, transparent) 0 8px, transparent 8px 14px); }
+  .md-flow .flow-node { position: absolute; left: -50px; top: -4px; }
+  .md-flow .flow-name { margin-top: 0; }
+  .md-flow.in .flow-stages::before { animation-name: flow-drip; }
+  .md-flow .flow-role .flow-text { flex-basis: 100%; }
+}
+
+/* endless auto-scrolling rows (src/lib/marquee.ts adds .is-marquee when a row overflows): one column per picture, no scrollbar */
+.prose .md-gallery.is-marquee { grid-auto-flow: column; grid-template-columns: none !important; grid-auto-columns: var(--mq-col, 44%); scroll-snap-type: none !important; scrollbar-width: none; cursor: grab; -webkit-user-select: none; user-select: none; }
+.prose .md-gallery.is-marquee::-webkit-scrollbar { display: none; }
+.prose .md-gallery.is-marquee.is-dragging { cursor: grabbing; }
+.prose .md-gallery.is-marquee img { -webkit-user-drag: none; }
+.prose.case-body .md-gallery.posters.is-marquee { --mq-col: 62%; }
