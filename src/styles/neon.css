@@ -385,7 +385,7 @@ h2 .acc { background: linear-gradient(90deg, var(--cyan), var(--lime)); -webkit-
 
 /* ---------- projects ---------- */
 .studio-tag { display: inline-flex; align-items: center; gap: 10px; padding: 6px 12px 6px 6px; border-radius: 12px; border: 1px solid var(--line); background: color-mix(in srgb, var(--card) 80%, transparent); font: 500 12px var(--font-mono); color: var(--muted); }
-.studio-tag img { width: 28px; height: 28px; object-fit: contain; border-radius: 6px; background: #fff; padding: 2px; }
+.studio-tag img { width: 28px; height: 28px; object-fit: contain; border-radius: 7px; }
 .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
 .proj .cover { aspect-ratio: 1024/500; }
 .proj-body { padding: 24px; }

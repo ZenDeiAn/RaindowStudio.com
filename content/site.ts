@@ -299,7 +299,7 @@ export const site = {
 
   studio: {
     name: 'Raindow Studio',
-    logo: '/resources/Logo_WithoutGames.png',
+    logo: '/resources/raindow-mark.png',
     games: [
       {
         id: 'trap-it',
