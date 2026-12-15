@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<!--
+  Trap It skill pull odds, published under Korea's Game Industry Promotion Act (searchable text, not an image):
+  https://raindowstudio.com/support/trapit/probability . Numbers from the RollingPet gacha code (SkillGacha.cs / ContentProfile.cs).
+  When the odds change: announce it in game first, change all four languages, and update the version and dates.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trap It: skill pull odds | Raindow Games</title>
+  <meta name="description" content="Odds of every Trap It skill pull result: grades, skills, wish, guarantees and skill scraps.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://raindowstudio.com/support/trapit/probability">
+  <link rel="icon" href="/resources/favicon/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/resources/favicon/favicon-32x32.png">
+  <style>
+    :root {
+      --bg: #ffffff; --fg: #121214; --muted: #5d6066; --line: #e4e5e8; --card: #f7f7f8;
+      --accent: #0b6bcb; --accent-fg: #ffffff; --link: #0b5cad;
+      --common: #6b7280; --rare: #2563eb; --epic: #9333ea;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f0f11; --fg: #f1f1f3; --muted: #a3a6ad; --line: #2b2c31; --card: #17181b;
+        --accent: #6aaeff; --accent-fg: #0b0c0e; --link: #8cc0ff;
+        --common: #a1a6b0; --rare: #79a8ff; --epic: #c48cff;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; background: var(--bg); color: var(--fg);
+      font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Apple SD Gothic Neo",
+        "Malgun Gothic", "PingFang SC", "Microsoft YaHei", "Hiragino Sans", "Yu Gothic", sans-serif;
+    }
+    main { max-width: 680px; margin: 0 auto; padding: 28px 20px 72px; }
+    a { color: var(--link); text-underline-offset: 3px; }
+
+    /* draft only: remove with the banner */
+    .draft { margin: 0 0 24px; padding: 10px 14px; border: 1px dashed #d4a72c; border-radius: 12px; background: #fff8e1; color: #6b4e00; font-size: 14px; }
+    mark { background: #fff1a8; color: inherit; padding: 0 2px; border-radius: 3px; }
+    @media (prefers-color-scheme: dark) {
+      .draft { background: #2a2310; color: #f2d27a; }
+      mark { background: #5a4a10; }
+    }
+
+    /* language switch: English by default, the others through #ko / #zh / #ja */
+    .langs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 36px; }
+    .langs a {
+      padding: 5px 13px; border: 1px solid var(--line); border-radius: 999px;
+      font-size: 14px; line-height: 1.5; color: var(--muted); text-decoration: none;
+    }
+    .langs a:hover { color: var(--fg); border-color: var(--muted); }
+    .langs a[href="#en"],
+    main:has(#ko:target) .langs a[href="#ko"],
+    main:has(#zh:target) .langs a[href="#zh"],
+    main:has(#ja:target) .langs a[href="#ja"] { color: var(--bg); background: var(--fg); border-color: var(--fg); }
+    main:has(article:target:not(#en)) .langs a[href="#en"] { color: var(--muted); background: none; border-color: var(--line); }
+    article { display: none; scroll-margin-top: 100vh; }
+    #en, article:target { display: block; }
+    main:has(article:target:not(#en)) #en { display: none; }
+
+    .eyebrow { margin: 0 0 10px; font-size: 14px; font-weight: 600; letter-spacing: .02em; color: var(--muted); }
+    h1 { margin: 0 0 16px; font-size: clamp(27px, 6vw, 36px); line-height: 1.2; letter-spacing: -.02em; }
+    .lead { margin: 0; font-size: 17px; color: var(--muted); }
+    h2 { margin: 44px 0 14px; padding-top: 28px; border-top: 1px solid var(--line); font-size: 21px; line-height: 1.3; letter-spacing: -.01em; }
+    h3 { margin: 0 0 6px; font-size: 17px; line-height: 1.4; }
+    p { margin: 0 0 14px; }
+    ul { margin: 0 0 14px; padding-left: 22px; }
+    li { margin: 0 0 7px; }
+    li::marker { color: var(--muted); }
+    .note { color: var(--muted); font-size: 14px; }
+
+    table { width: 100%; margin: 0 0 12px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    th, td { padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    thead th { font-size: 14px; font-weight: 600; color: var(--muted); }
+    .num { text-align: right; white-space: nowrap; }
+    tfoot td { font-weight: 600; border-bottom: 0; }
+    .g { font-weight: 700; white-space: nowrap; }
+    .g-c { color: var(--common); } .g-r { color: var(--rare); } .g-e { color: var(--epic); }
+
+    .rule { margin: 0 0 10px; padding: 14px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+    .rule p:last-child, .rule ul:last-child { margin-bottom: 0; }
+    footer { margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+    footer p { margin: 0 0 4px; }
+    @media print { .langs { display: none; } }
+  </style>
+</head>
+<body>
+<main>
+
+  <nav class="langs" aria-label="Language">
+    <a href="#en" lang="en">English</a>
+    <a href="#ko" lang="ko">한국어</a>
+    <a href="#zh" lang="zh-Hans">中文</a>
+    <a href="#ja" lang="ja">日本語</a>
+  </nav>
+
+  <!-- ───────────── English ───────────── -->
+  <article id="en" lang="en">
+    <p class="eyebrow">Trap It · Raindow Games</p>
+    <h1>Trap It: skill pull odds</h1>
+    <p class="lead">Skill pulls in Trap It give random skill cards. This page lists the odds of every result, the guarantees, and how a wish changes the odds. The game shows the same information under ODDS on the skill page.</p>
+
+    <h2>What a pull gives</h2>
+    <ul>
+      <li>Each pull gives one skill card. A 10-pull gives ten cards.</li>
+      <li>Pulls use pull tickets first, then coins. Pull tickets are sold in paid skill packs, so skill pulls are paid random items.</li>
+      <li>You can get one free pull a day by watching a video.</li>
+      <li>The odds below are the same for every pull, whether it uses a ticket, coins or the free pull. A 10-pull also has the tenth-card guarantee described below.</li>
+    </ul>
+
+    <h2>Odds by grade</h2>
+    <table>
+      <thead><tr><th>Grade</th><th class="num">Odds per pull</th></tr></thead>
+      <tbody>
+        <tr><td class="g g-c">Common</td><td class="num">75%</td></tr>
+        <tr><td class="g g-r">Rare</td><td class="num">22%</td></tr>
+        <tr><td class="g g-e">Epic</td><td class="num">3%</td></tr>
+      </tbody>
+      <tfoot><tr><td>Total</td><td class="num">100%</td></tr></tfoot>
+    </table>
+    <p class="note">Counting the 60-pull Epic guarantee, Epics come about 3.6% of the time overall.</p>
+
+    <h2>Odds by skill</h2>
+    <p>Skills of the same grade have equal odds.</p>
+    <table>
+      <thead><tr><th>Grade</th><th>Skill</th><th class="num">Odds per pull</th></tr></thead>
+      <tbody>
+        <tr><td class="g g-c">Common</td><td>Shield</td><td class="num">37.5%</td></tr>
+        <tr><td class="g g-c">Common</td><td>Slow Flow</td><td class="num">37.5%</td></tr>
+        <tr><td class="g g-r">Rare</td><td>Magnet</td><td class="num">7.33%</td></tr>
+        <tr><td class="g g-r">Rare</td><td>Patch</td><td class="num">7.33%</td></tr>
+        <tr><td class="g g-r">Rare</td><td>Steady Combo</td><td class="num">7.33%</td></tr>
+        <tr><td class="g g-e">Epic</td><td>Clear Ring</td><td class="num">1.5%</td></tr>
+        <tr><td class="g g-e">Epic</td><td>Frenzy</td><td class="num">1.5%</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Odds are rounded to two decimal places. Each Rare skill is exactly 22/3% (7.333…%).</p>
+
+    <h2>With a wish</h2>
+    <p>You can choose one skill as your wish. The wish skill takes half of its grade’s odds, and the other skills of that grade share the other half equally. A wish never gives a skill less than an equal share, so in a grade with two skills it changes nothing. The odds by grade stay the same. The wish also applies to the Epic and 10-pull guarantees below, but not to the new-skill guarantee.</p>
+    <table>
+      <thead><tr><th>Grade of the wish skill</th><th class="num">Wish skill</th><th class="num">Each other skill of the grade</th></tr></thead>
+      <tbody>
+        <tr><td class="g g-c">Common</td><td class="num">37.5%</td><td class="num">37.5%</td></tr>
+        <tr><td class="g g-r">Rare</td><td class="num">11%</td><td class="num">5.5%</td></tr>
+        <tr><td class="g g-e">Epic</td><td class="num">1.5%</td><td class="num">1.5%</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Guarantees</h2>
+    <p>The game shows how many pulls are left before each guarantee, for example “Epic in 12 · New skill in 4”.</p>
+    <div class="rule">
+      <h3>1. Epic every 60 pulls</h3>
+      <p>If 60 pulls in a row give no Epic, the 60th pull is an Epic: Clear Ring 50%, Frenzy 50%. The count starts again whenever you get an Epic.</p>
+    </div>
+    <div class="rule">
+      <h3>2. Rare or better in every 10-pull</h3>
+      <p>In a 10-pull, if the first nine cards are all Common, the tenth is Rare or better:</p>
+      <ul>
+        <li>Rare 88%: each Rare skill 29.33%. With a Rare wish: the wish skill 44%, each other Rare skill 22%.</li>
+        <li>Epic 12%: Clear Ring 6%, Frenzy 6%.</li>
+      </ul>
+    </div>
+    <div class="rule">
+      <h3>3. A new skill every 10 pulls</h3>
+      <p>While you are missing any Common or Rare skill, if 10 pulls in a row give no new skill, the 10th pull is a Common or Rare skill you do not own yet: Common 77.3%, Rare 22.7%. If only one of the two grades has skills you do not own, that grade gets 100%. Each grade’s odds are shared equally among the skills of that grade you do not own; a wish does not apply here. Missing Epic skills do not count toward this guarantee. The count starts again whenever you get a new skill.</p>
+    </div>
+    <p>When guarantees fall on the same pull:</p>
+    <ul>
+      <li>The Epic guarantee comes first: that pull is an Epic.</li>
+      <li>If the new-skill guarantee falls on the tenth card of a 10-pull whose first nine cards are all Common, that card is a Rare skill you do not own. If you already own every Rare skill, the card uses the 10-pull odds (Rare 88%, Epic 12%), and the new-skill guarantee applies on the next pull.</li>
+    </ul>
+
+    <h2>Duplicate cards and skill scraps</h2>
+    <p>A skill you already own becomes a card that upgrades that skill. Cards you no longer need, because the skill is at max level or you already have enough cards to reach it, become skill scraps: 1 for a Common card, 3 for a Rare card, 10 for an Epic card. You can trade skill scraps for coins at the exchange: 1 skill scrap = 20 coins.</p>
+
+    <h2>Changes to the odds</h2>
+    <p>If we change the odds or the guarantees, we announce it in the game and on this page before the change takes effect.</p>
+    <p>The odds on this page apply from Trap It version 1.2.0.</p>
+
+    <footer>
+      <p>Questions: <a href="mailto:games@raindowstudio.com">games@raindowstudio.com</a></p>
+      <p>Last updated: 15 December 2026 · Raindow Games</p>
+    </footer>
+  </article>
+
+  <!-- ───────────── 한국어 ───────────── -->
+  <article id="ko" lang="ko">
+    <p class="eyebrow">Trap It · Raindow Games</p>
+    <h1>Trap It: 스킬 뽑기 확률 정보</h1>
+    <p class="lead">Trap It의 스킬 뽑기에서는 스킬 카드가 무작위로 나옵니다. 이 페이지에서는 모든 결과의 확률, 보장 조건, 소원에 따른 확률 변화를 안내합니다. 같은 정보는 게임 내 스킬 화면의 ‘확률’에서도 확인할 수 있습니다.</p>
+
+    <h2>뽑기로 얻는 것</h2>
+    <ul>
+      <li>뽑기 1회마다 스킬 카드 1장이 나옵니다. 10회 뽑기는 카드 10장입니다.</li>
+      <li>뽑기에는 뽑기권이 먼저 사용되고, 뽑기권이 없으면 코인이 사용됩니다. 뽑기권은 유료 스킬 팩으로 판매되므로 스킬 뽑기는 유료 확률형 아이템에 해당합니다.</li>
+      <li>매일 한 번, 영상을 보고 무료로 뽑을 수 있습니다.</li>
+      <li>아래 확률은 뽑기권, 코인, 무료 뽑기 중 무엇으로 뽑아도 같습니다. 10회 뽑기에는 아래의 10번째 카드 보장이 추가로 적용됩니다.</li>
+    </ul>
+
+    <h2>등급별 확률</h2>
+    <table>
+      <thead><tr><th>등급</th><th class="num">1회당 확률</th></tr></thead>
+      <tbody>
+        <tr><td class="g g-c">일반</td><td class="num">75%</td></tr>
+        <tr><td class="g g-r">레어</td><td class="num">22%</td></tr>
+        <tr><td class="g g-e">에픽</td><td class="num">3%</td></tr>
+      </tbody>
+      <tfoot><tr><td>합계</td><td class="num">100%</td></tr></tfoot>
+    </table>
+    <p class="note">60회 에픽 보장을 포함하면 에픽은 전체적으로 약 3.6%의 확률로 나옵니다.</p>
+
+    <h2>스킬별 확률</h2>
+    <p>같은 등급의 스킬은 확률이 모두 같습니다.</p>
+    <table>
+      <thead><tr><th>등급</th><th>스킬</th><th class="num">1회당 확률</th></tr></thead>
+      <tbody>
+        <tr><td class="g g-c">일반</td><td>보호막</td><td class="num">37.5%</td></tr>
+        <tr><td class="g g-c">일반</td><td>감속</td><td class="num">37.5%</td></tr>
+        <tr><td class="g g-r">레어</td><td>자석</td><td class="num">7.33%</td></tr>
+        <tr><td class="g g-r">레어</td><td>패치</td><td class="num">7.33%</td></tr>
+        <tr><td class="g g-r">레어</td><td>안정 콤보</td><td class="num">7.33%</td></tr>
+        <tr><td class="g g-e">에픽</td><td>링 클리어</td><td class="num">1.5%</td></tr>
+        <tr><td class="g g-e">에픽</td><td>피버</td><td class="num">1.5%</td></tr>
+      </tbody>
+    </table>
+    <p class="note">확률은 소수점 셋째 자리에서 반올림했습니다. 레어 스킬 각각의 정확한 확률은 22/3%(7.333…%)입니다.</p>
+
+    <h2>소원을 정했을 때</h2>
+    <p>스킬 하나를 소원으로 정할 수 있습니다. 소원 스킬은 같은 등급 확률의 절반을 가지고, 나머지 절반은 같은 등급의 다른 스킬이 똑같이 나눕니다. 소원 스킬의 확률은 균등하게 나눈 몫보다 낮아지지 않으므로, 스킬이 2개인 등급에서는 소원을 정해도 확률이 바뀌지 않습니다. 등급별 확률도 그대로입니다. 소원은 아래의 에픽 보장과 10회 뽑기 보장에도 적용되지만, 새 스킬 보장에는 적용되지 않습니다.</p>
+    <table>
+      <thead><tr><th>소원 스킬의 등급</th><th class="num">소원 스킬</th><th class="num">같은 등급의 다른 스킬(각각)</th></tr></thead>
+      <tbody>
+        <tr><td class="g g-c">일반</td><td class="num">37.5%</td><td class="num">37.5%</td></tr>
+        <tr><td class="g g-r">레어</td><td class="num">11%</td><td class="num">5.5%</td></tr>
+        <tr><td class="g g-e">에픽</td><td class="num">1.5%</td><td class="num">1.5%</td></tr>
+      </tbody>
+    </table>
+
+    <h2>보장</h2>
+    <p>게임에서는 각 보장까지 남은 횟수를 ‘에픽까지 12회 · 새 스킬까지 4회’처럼 보여 줍니다.</p>
+    <div class="rule">
+      <h3>1. 60회마다 에픽 보장</h3>
+      <p>60회 연속으로 에픽이 나오지 않으면 60번째 뽑기는 에픽입니다: 링 클리어 50%, 피버 50%. 에픽이 나오면 횟수를 처음부터 다시 셉니다.</p>
+    </div>
+    <div class="rule">
+      <h3>2. 10회 뽑기마다 레어 이상 보장</h3>
+      <p>10회 뽑기에서 앞의 9장이 모두 일반이면, 10번째는 레어 이상입니다.</p>
+      <ul>
+        <li>레어 88%: 레어 스킬 각 29.33%. 레어 스킬을 소원으로 정했다면 소원 스킬 44%, 다른 레어 스킬 각 22%.</li>
+        <li>에픽 12%: 링 클리어 6%, 피버 6%.</li>
+      </ul>
+    </div>
+    <div class="rule">
+      <h3>3. 10회마다 새 스킬 보장</h3>
+      <p>보유하지 않은 일반 또는 레어 스킬이 있는 동안 10회 연속으로 새 스킬이 나오지 않으면, 10번째 뽑기는 보유하지 않은 일반 또는 레어 스킬입니다: 일반 77.3%, 레어 22.7%. 두 등급 중 한 등급에만 보유하지 않은 스킬이 있다면 그 등급이 100%입니다. 각 등급의 확률은 그 등급에서 보유하지 않은 스킬이 똑같이 나누며, 소원은 적용되지 않습니다. 보유하지 않은 에픽 스킬은 이 보장에 포함되지 않습니다. 새 스킬이 나오면 횟수를 처음부터 다시 셉니다.</p>
+    </div>
+    <p>보장이 같은 뽑기에 겹칠 때:</p>
+    <ul>
+      <li>에픽 보장이 가장 먼저 적용되어, 그 뽑기는 에픽입니다.</li>
+      <li>앞의 9장이 모두 일반인 10회 뽑기의 10번째 카드에 새 스킬 보장이 겹치면, 그 카드는 보유하지 않은 레어 스킬입니다. 레어 스킬을 이미 모두 보유했다면 그 카드는 10회 뽑기 보장 확률(레어 88%, 에픽 12%)을 따르고, 새 스킬 보장은 다음 뽑기에 적용됩니다.</li>
+    </ul>
+
+    <h2>중복 카드와 스킬 조각</h2>
+    <p>이미 보유한 스킬이 나오면 그 스킬을 강화하는 카드가 됩니다. 스킬이 최대 레벨이거나 최대 레벨까지 필요한 카드를 이미 모아서 더 필요 없는 카드는 스킬 조각이 됩니다: 일반 카드 1개, 레어 카드 3개, 에픽 카드 10개. 스킬 조각은 교환소에서 코인으로 바꿀 수 있습니다: 조각 1개 = 코인 20개.</p>
+
+    <h2>확률 변경 안내</h2>
+    <p>확률이나 보장 조건을 바꿀 때는 변경이 적용되기 전에 게임 내 공지와 이 페이지로 미리 알려 드립니다.</p>
+    <p>이 페이지의 확률은 Trap It 1.2.0부터 적용됩니다.</p>
+
+    <footer>
+      <p>문의: <a href="mailto:games@raindowstudio.com">games@raindowstudio.com</a></p>
+      <p>최종 업데이트: 2026년 12월 15일 · Raindow Games</p>
+    </footer>
+  </article>
+
+  <!-- ───────────── 中文 ───────────── -->
+  <article id="zh" lang="zh-Hans">
+    <p class="eyebrow">Trap It · Raindow Games</p>
+    <h1>Trap It：技能抽取概率说明</h1>
+    <p class="lead">Trap It 的技能抽取会随机获得技能卡片。本页列出每种结果的概率、保底规则，以及心愿对概率的影响。游戏内技能页面的“概率”中也可以查看相同的信息。</p>
+
+    <h2>抽取能获得什么</h2>
+    <ul>
+      <li>每抽一次获得 1 张技能卡片，十连获得 10 张。</li>
+      <li>抽取时优先使用抽卡券，没有抽卡券时使用金币。抽卡券通过付费技能礼包出售，因此技能抽取属于付费随机道具。</li>
+      <li>每天可以看一段视频免费抽一次。</li>
+      <li>无论使用抽卡券、金币还是免费抽取，以下概率都相同。十连另外适用下方的第 10 张保底。</li>
+    </ul>
+
+    <h2>各等级概率</h2>
+    <table>
+      <thead><tr><th>等级</th><th class="num">每次抽取的概率</th></tr></thead>
+      <tbody>
+        <tr><td class="g g-c">普通</td><td class="num">75%</td></tr>
+        <tr><td class="g g-r">稀有</td><td class="num">22%</td></tr>
+        <tr><td class="g g-e">史诗</td><td class="num">3%</td></tr>
+      </tbody>
+      <tfoot><tr><td>合计</td><td class="num">100%</td></tr></tfoot>
+    </table>
+    <p class="note">计入 60 抽史诗保底后，史诗的实际概率约为 3.6%。</p>
+
+    <h2>各技能概率</h2>
+    <p>同一等级内的技能概率相同。</p>
+    <table>
+      <thead><tr><th>等级</th><th>技能</th><th class="num">每次抽取的概率</th></tr></thead>
+      <tbody>
+        <tr><td class="g g-c">普通</td><td>护盾</td><td class="num">37.5%</td></tr>
+        <tr><td class="g g-c">普通</td><td>缓流</td><td class="num">37.5%</td></tr>
+        <tr><td class="g g-r">稀有</td><td>磁吸</td><td class="num">7.33%</td></tr>
+        <tr><td class="g g-r">稀有</td><td>修补</td><td class="num">7.33%</td></tr>
+        <tr><td class="g g-r">稀有</td><td>稳连</td><td class="num">7.33%</td></tr>
+        <tr><td class="g g-e">史诗</td><td>清圈</td><td class="num">1.5%</td></tr>
+        <tr><td class="g g-e">史诗</td><td>狂热</td><td class="num">1.5%</td></tr>
+      </tbody>
+    </table>
+    <p class="note">概率四舍五入保留两位小数。每个稀有技能的精确概率为 22/3%（7.333…%）。</p>
+
+    <h2>设置心愿后</h2>
+    <p>你可以选择一个技能作为心愿。心愿技能占同等级概率的一半，另一半由同等级的其他技能平分。心愿技能的概率不会低于平均分配时的概率，所以在只有两个技能的等级里，设置心愿不会改变概率。各等级的概率也保持不变。心愿同样适用于下方的史诗保底和十连保底，但不适用于新技能保底。</p>
+    <table>
+      <thead><tr><th>心愿技能的等级</th><th class="num">心愿技能</th><th class="num">同等级其他技能（每个）</th></tr></thead>
+      <tbody>
+        <tr><td class="g g-c">普通</td><td class="num">37.5%</td><td class="num">37.5%</td></tr>
+        <tr><td class="g g-r">稀有</td><td class="num">11%</td><td class="num">5.5%</td></tr>
+        <tr><td class="g g-e">史诗</td><td class="num">1.5%</td><td class="num">1.5%</td></tr>
+      </tbody>
+    </table>
+
+    <h2>保底</h2>
+    <p>游戏内会显示距离每个保底还差几抽，例如“史诗还差 12 抽 · 新技能还差 4 抽”。</p>
+    <div class="rule">
+      <h3>1. 每 60 抽必出史诗</h3>
+      <p>连续 60 抽没有史诗时，第 60 抽必出史诗：清圈 50%，狂热 50%。抽到史诗后重新计数。</p>
+    </div>
+    <div class="rule">
+      <h3>2. 每次十连至少一张稀有或以上</h3>
+      <p>十连中如果前 9 张全是普通，第 10 张必为稀有或以上：</p>
+      <ul>
+        <li>稀有 88%：每个稀有技能 29.33%。如果心愿是稀有技能：心愿技能 44%，其他稀有技能各 22%。</li>
+        <li>史诗 12%：清圈 6%，狂热 6%。</li>
+      </ul>
+    </div>
+    <div class="rule">
+      <h3>3. 每 10 抽必出新技能</h3>
+      <p>还有未拥有的普通或稀有技能时，如果连续 10 抽没有新技能，第 10 抽必出一个未拥有的普通或稀有技能：普通 77.3%，稀有 22.7%。如果只有其中一个等级还有未拥有的技能，则该等级为 100%。每个等级的概率由该等级中未拥有的技能平分，不受心愿影响。未拥有的史诗技能不计入此保底。抽到新技能后重新计数。</p>
+    </div>
+    <p>多个保底落在同一抽时：</p>
+    <ul>
+      <li>史诗保底优先，这一抽必为史诗。</li>
+      <li>如果新技能保底落在前 9 张全是普通的十连第 10 张上，这张必为未拥有的稀有技能。如果已经拥有全部稀有技能，这张按十连保底的概率（稀有 88%，史诗 12%）抽取，新技能保底顺延到下一抽。</li>
+    </ul>
+
+    <h2>重复卡片和技能纸屑</h2>
+    <p>抽到已拥有的技能时，会变成用来升级该技能的卡片。用不上的卡片（技能已满级，或手里的卡已够升满）会变成技能纸屑：普通卡 1 个，稀有卡 3 个，史诗卡 10 个。技能纸屑可以在兑换所换成金币：1 个纸屑 = 20 金币。</p>
+
+    <h2>概率变更</h2>
+    <p>如果我们调整概率或保底规则，会在变更生效前通过游戏内公告和本页面提前告知。</p>
+    <p>本页面的概率自 Trap It 1.2.0 起适用。</p>
+
+    <footer>
+      <p>联系：<a href="mailto:games@raindowstudio.com">games@raindowstudio.com</a></p>
+      <p>最后更新：2026年12月15日 · Raindow Games</p>
+    </footer>
+  </article>
+
+  <!-- ───────────── 日本語 ───────────── -->
+  <article id="ja" lang="ja">
+    <p class="eyebrow">Trap It · Raindow Games</p>
+    <h1>Trap It：スキルガチャの提供割合</h1>
+    <p class="lead">Trap It のスキルガチャでは、スキルカードがランダムに出ます。このページでは、すべての結果の確率、天井の条件、おねがいによる確率の変化を案内します。同じ情報はゲーム内のスキル画面の「確率」でも確認できます。</p>
+
+    <h2>ガチャで手に入るもの</h2>
+    <ul>
+      <li>1回ごとにスキルカードが1枚出ます。10連では10枚です。</li>
+      <li>ガチャにはチケットが先に使われ、チケットがないときはコインが使われます。チケットは有料のスキルパックで販売しているため、スキルガチャは有料の確率型アイテムにあたります。</li>
+      <li>毎日1回、動画を見て無料でガチャを回せます。</li>
+      <li>以下の確率は、チケット・コイン・無料ガチャのどれで回しても同じです。10連には、下記の10枚目の天井が加わります。</li>
+    </ul>
+
+    <h2>レア度別の確率</h2>
+    <table>
+      <thead><tr><th>レア度</th><th class="num">1回あたりの確率</th></tr></thead>
+      <tbody>
+        <tr><td class="g g-c">コモン</td><td class="num">75%</td></tr>
+        <tr><td class="g g-r">レア</td><td class="num">22%</td></tr>
+        <tr><td class="g g-e">エピック</td><td class="num">3%</td></tr>
+      </tbody>
+      <tfoot><tr><td>合計</td><td class="num">100%</td></tr></tfoot>
+    </table>
+    <p class="note">60回のエピック天井を含めると、エピックは全体で約 3.6% の確率で出ます。</p>
+
+    <h2>スキル別の確率</h2>
+    <p>同じレア度のスキルはすべて同じ確率です。</p>
+    <table>
+      <thead><tr><th>レア度</th><th>スキル</th><th class="num">1回あたりの確率</th></tr></thead>
+      <tbody>
+        <tr><td class="g g-c">コモン</td><td>シールド</td><td class="num">37.5%</td></tr>
+        <tr><td class="g g-c">コモン</td><td>スロー</td><td class="num">37.5%</td></tr>
+        <tr><td class="g g-r">レア</td><td>マグネット</td><td class="num">7.33%</td></tr>
+        <tr><td class="g g-r">レア</td><td>つぎあて</td><td class="num">7.33%</td></tr>
+        <tr><td class="g g-r">レア</td><td>安定コンボ</td><td class="num">7.33%</td></tr>
+        <tr><td class="g g-e">エピック</td><td>リングクリア</td><td class="num">1.5%</td></tr>
+        <tr><td class="g g-e">エピック</td><td>フィーバー</td><td class="num">1.5%</td></tr>
+      </tbody>
+    </table>
+    <p class="note">確率は小数点第3位を四捨五入しています。レアの各スキルの正確な確率は 22/3%（7.333…%）です。</p>
+
+    <h2>おねがいを決めたとき</h2>
+    <p>スキルを1つ、おねがいとして選べます。おねがいスキルは同じレア度の確率の半分を持ち、残りの半分を同じレア度のほかのスキルで均等に分けます。おねがいスキルの確率が均等に分けた場合より低くなることはないため、スキルが2つのレア度ではおねがいを決めても確率は変わりません。レア度別の確率も変わりません。おねがいは下記のエピック天井と10連の天井にも適用されますが、新スキルの天井には適用されません。</p>
+    <table>
+      <thead><tr><th>おねがいスキルのレア度</th><th class="num">おねがいスキル</th><th class="num">同じレア度のほかのスキル（各）</th></tr></thead>
+      <tbody>
+        <tr><td class="g g-c">コモン</td><td class="num">37.5%</td><td class="num">37.5%</td></tr>
+        <tr><td class="g g-r">レア</td><td class="num">11%</td><td class="num">5.5%</td></tr>
+        <tr><td class="g g-e">エピック</td><td class="num">1.5%</td><td class="num">1.5%</td></tr>
+      </tbody>
+    </table>
+
+    <h2>天井</h2>
+    <p>ゲーム内では、各天井まであと何回かを「エピックまであと12回・新スキルまであと4回」のように表示します。</p>
+    <div class="rule">
+      <h3>1. 60回ごとにエピック確定</h3>
+      <p>エピックが60回続けて出なかった場合、60回目は必ずエピックです：リングクリア 50%、フィーバー 50%。エピックが出ると回数は最初から数え直します。</p>
+    </div>
+    <div class="rule">
+      <h3>2. 10連ごとにレア以上確定</h3>
+      <p>10連で最初の9枚がすべてコモンだった場合、10枚目は必ずレア以上です。</p>
+      <ul>
+        <li>レア 88%：レアの各スキル 29.33%。レアのスキルをおねがいにしている場合は、おねがいスキル 44%、ほかのレアスキル各 22%。</li>
+        <li>エピック 12%：リングクリア 6%、フィーバー 6%。</li>
+      </ul>
+    </div>
+    <div class="rule">
+      <h3>3. 10回ごとに新スキル確定</h3>
+      <p>未所持のコモンまたはレアのスキルがある間、新しいスキルが10回続けて出なかった場合、10回目は必ず未所持のコモンまたはレアのスキルです：コモン 77.3%、レア 22.7%。未所持のスキルが片方のレア度にしかない場合は、そのレア度が 100% になります。各レア度の確率は、そのレア度の未所持スキルで均等に分け、おねがいは適用されません。未所持のエピックスキルはこの天井の対象外です。新しいスキルが出ると回数は最初から数え直します。</p>
+    </div>
+    <p>天井が同じ回に重なったとき：</p>
+    <ul>
+      <li>エピック天井が最優先で、その回は必ずエピックです。</li>
+      <li>最初の9枚がすべてコモンだった10連の10枚目に新スキルの天井が重なった場合、その1枚は未所持のレアスキルです。レアのスキルをすでにすべて所持している場合は、その1枚は10連の天井の確率（レア 88%、エピック 12%）で決まり、新スキルの天井は次の回に適用されます。</li>
+    </ul>
+
+    <h2>重複カードとスキルのかけら</h2>
+    <p>所持しているスキルが出ると、そのスキルを強化するカードになります。スキルが最大レベルの場合や、最大レベルまでに必要なカードがすでにそろっている場合など、不要になったカードはスキルのかけらになります：コモンのカード 1個、レアのカード 3個、エピックのカード 10個。スキルのかけらは交換所でコインに交換できます：かけら1個 = コイン20枚。</p>
+
+    <h2>確率の変更について</h2>
+    <p>確率や天井の条件を変更する場合は、変更の前にゲーム内のお知らせとこのページで事前にお知らせします。</p>
+    <p>このページの確率は Trap It 1.2.0 から適用されます。</p>
+
+    <footer>
+      <p>お問い合わせ：<a href="mailto:games@raindowstudio.com">games@raindowstudio.com</a></p>
+      <p>最終更新：2026年12月15日 · Raindow Games</p>
+    </footer>
+  </article>
+</main>
+</body>
+</html>
