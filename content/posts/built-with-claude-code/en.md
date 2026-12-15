@@ -45,22 +45,6 @@ This was the fun part. While the main session built the pages, three sub-agents 
 
 <!-- TODO(대안): what it was like watching the agents work at the same time; which tool you use most -->
 
-## What the AI did, what I did
-
-I set the direction, the style, the content and the privacy rules, and I gave the final approval. Claude wrote the code and tests, verified its own work, and explained the trade-offs. When I wanted animated emoji, for example, it compared a few free libraries — licenses included — before choosing Microsoft's MIT-licensed Fluent Emoji.
-
-:::note[In one line]
-I decided the "what" and the "why"; Claude handled the "how" and checked the results itself.
-:::
-
-## Mistakes it caught
-
-Claude checked its work by taking headless-browser screenshots, and it caught some real bugs:
-
-- The labels on the left half of the decision wheel were upside down.
-- The Trap It post was showing its banner twice.
-- The site's URLs were bouncing through a trailing-slash (`/`) redirect.
-
 ## Closing
 
 It's not just code. These days AI is a collaborator across most of my work. MCP connects Claude to tools like the Unity editor, Seedance helps me generate scenes for my wuxia series 阙中人 (Que Zhong Ren) on Storyforge, and AI helps with game art assets too.
