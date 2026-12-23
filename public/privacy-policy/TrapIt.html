@@ -59,26 +59,26 @@
   <h2>1. In short</h2>
   <ul>
     <li>We do not run player accounts, and we do not keep your game progress on our servers. Your progress is stored on your device.</li>
-    <li>If you sign in with Google Play Games, Google keeps a backup of your progress in your Google account and shows your score on the leaderboard.</li>
+    <li>If you sign in with Google Play Games, Google keeps a backup of your progress in your Google account, and your Play Games profile name is shown on our leaderboards.</li>
     <li>Purchases are handled by Google Play. We keep a record of each purchase, without your name or player ID, to check that it is genuine.</li>
     <li>Ads are served through Google AdMob and the ad networks it works with, such as Unity Ads. They use your device’s advertising ID.</li>
     <li>The game sends anonymous statistics to our server: a summary of each game (such as the score and how long it lasted) and usage figures (such as the day the game was installed, whether it was opened on a given day, how far new players get in their first session, and in-game revenue). We use them to balance and improve the game. They do not include your player ID, device ID, advertising ID or name. The game does not use third-party analytics or crash reporting services.</li>
-    <li>The weekly challenge has its own leaderboard on our server. If you take part, your challenge scores are stored there and, if you are signed in to Google Play Games, shown to other players with your Play Games profile name and the ball and fence you picked.</li>
+    <li>The endless leaderboard and the weekly challenge leaderboard are on our server. Your best endless score and, if you take part, your challenge scores are stored there and shown to other players, with your Play Games profile name if you are signed in to Google Play Games (see sections 3a and 3b).</li>
   </ul>
 
   <h2>2. Data stored on your device</h2>
-  <p>The game stores your progress on your device: coins, items, skills, scores, settings, and your answers in the terms window (that you accepted the terms, and in some regions your answer to the legal-age question, with the time). This data is not sent to us, except the anonymous game statistics described in section 6. It is deleted when you uninstall the game or clear its data, unless it is backed up as described in section 3.</p>
+  <p>The game stores your progress on your device: coins, items, skills, scores, settings, and your answers in the terms window (that you accepted the terms, and in some regions your answer to the legal-age question, with the time). This data is not sent to us, except your leaderboard and challenge scores (sections 3a and 3b) and the anonymous statistics described in section 6. It is deleted when you uninstall the game or clear its data, unless it is backed up as described in section 3.</p>
   <p>Your answer to the legal-age question is used only to decide whether paid skill pulls are available to you. See <a href="/support/trapit/under-18">Trap It: playing as a minor</a>.</p>
 
   <h2>3. Google Play Games</h2>
-  <p>Signing in with Google Play Games is optional. If you sign in, Google provides the game with your Google Play Games player ID and profile name, and the game uses Google Play Games for:</p>
-  <ul>
-    <li><b>The leaderboard.</b> Your best score is submitted to the Google Play Games leaderboard. Other players can see your score with your Google Play Games profile name and picture.</li>
-    <li><b>Saved games.</b> A backup of your progress is stored with Google Play Games, in a hidden folder for the game in your Google Drive. We do not keep a copy.</li>
-  </ul>
-  <p>Google handles this data under the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>. You can manage your profile and delete the game’s saved data in the Google Play Games app or in your Google account.</p>
+  <p>Signing in with Google Play Games is optional. If you sign in, Google provides the game with your Google Play Games player ID and profile name. Your profile name is shown on our leaderboards (see sections 3a and 3b), and a backup of your progress is stored in your Google account, in a hidden folder for the game in your Google Drive. We do not keep a copy of the backup.</p>
+  <p>Google handles the backup and your profile under the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>. You can manage your profile and delete the game’s saved data in the Google Play Games app or in your Google account.</p>
 
-  <h2>3a. Weekly challenge</h2>
+  <h2>3a. Endless leaderboard</h2>
+  <p>Your best score in the endless mode is sent to our server on Cloudflare for the leaderboard, with a random code the game makes for your save, the game version, your ball and fence and the number of levels you have cleared. If you are signed in to Google Play Games, your profile name and a one-way code made from your player ID are sent too, so your score stays yours on a new install.</p>
+  <p>Your name (“Player” if you are not signed in), ball, fence, levels cleared, score and rank are shown to other players. We do not store your IP address with it, and we delete it 1 year after the game last updated it.</p>
+
+  <h2>3b. Weekly challenge</h2>
   <p>When you play the weekly challenge, the game sends each attempt to our server, which runs on Cloudflare: a random code the game creates for that week, your score, how long the attempt lasted, counters from the attempt (such as hits and items taken), the skill you used, the game version and, for your best or an unusual attempt, a record of your inputs so the result can be checked.</p>
   <p>If you are signed in to Google Play Games, the game also sends your Play Games profile name, the ball and fence you selected, and a one-way code made from your Play Games player ID that changes every week and cannot be turned back into the ID. We use it only to keep your results together when you play on a new install or a second device.</p>
   <p>Your name, ball, fence, score and rank are shown to other players on the challenge board. Names are shown as text only. We use this data to run the challenge, rank the week, hand out rewards and detect cheating. We do not store your IP address with it. We delete it 8 weeks after the end of the week.</p>
@@ -126,11 +126,12 @@
     <thead><tr><th>Data</th><th>Where</th><th>How long</th></tr></thead>
     <tbody>
       <tr><td>Progress, settings, terms and age answers</td><td>Your device</td><td>Until you uninstall the game or clear its data</td></tr>
-      <tr><td>Saved games backup, leaderboard score</td><td>Google Play Games</td><td>Until you delete them in Google Play Games or your Google account</td></tr>
+      <tr><td>Saved games backup</td><td>Google Play Games</td><td>Until you delete them in Google Play Games or your Google account</td></tr>
       <tr><td>Purchase and refund records (no player ID)</td><td>Our server on Cloudflare</td><td>3 years</td></tr>
       <tr><td>Order numbers of your purchases</td><td>Your device</td><td>Until you uninstall the game or clear its data</td></tr>
       <tr><td>Game statistics (random code per game, no player ID)</td><td>Our server on Cloudflare</td><td>1 year</td></tr>
       <tr><td>Usage statistics (no ID of any kind)</td><td>Our server on Cloudflare</td><td>400 days</td></tr>
+      <tr><td>Endless leaderboard (random code, best score, ball and fence; your Play Games name and a one-way code if signed in)</td><td>Our server on Cloudflare</td><td>1 year after the game last updated it</td></tr>
       <tr><td>Weekly challenge results (weekly code, and your Play Games name and skins if signed in)</td><td>Our server on Cloudflare</td><td>8 weeks after the week</td></tr>
       <tr><td>Loading counts (totals only)</td><td>Our server on Cloudflare</td><td>400 days</td></tr>
       <tr><td>Ad data</td><td>Google and its ad partners, such as Unity</td><td>Under their own policies</td></tr>
@@ -138,10 +139,10 @@
   </table>
 
   <h2>10. Legal bases</h2>
-  <p>Where the GDPR or a similar law applies, we rely on: performance of our contract with you (running the game, delivering purchases), our legitimate interests (preventing fraud, keeping the game secure, running the weekly challenge and its leaderboard, and balancing and improving the game with anonymous game statistics), legal obligations (keeping purchase records), and your consent (personalised ads, which you can withdraw at any time).</p>
+  <p>Where the GDPR or a similar law applies, we rely on: performance of our contract with you (running the game, delivering purchases), our legitimate interests (preventing fraud, keeping the game secure, running the endless leaderboard and the weekly challenge, and balancing and improving the game with anonymous game statistics), legal obligations (keeping purchase records), and your consent (personalised ads, which you can withdraw at any time).</p>
 
   <h2>11. Your rights</h2>
-  <p>Depending on where you live, you may have the right to access, correct or delete your personal data, to object to or restrict its use, and to complain to your data protection authority. Because we do not hold accounts, we can only find a purchase record if you give us its Google Play order number. Game and usage statistics are not linked to you, so we cannot find, show or delete the statistics of a particular player. For the weekly challenge, we can remove your results if you tell us your Play Games profile name and the week. Email us to use these rights.</p>
+  <p>Depending on where you live, you may have the right to access, correct or delete your personal data, to object to or restrict its use, and to complain to your data protection authority. Because we do not hold accounts, we can only find a purchase record if you give us its Google Play order number. Game and usage statistics are not linked to you, so we cannot find, show or delete the statistics of a particular player. We can remove your leaderboard score and your weekly challenge results if you tell us your Play Games profile name and, for the challenge, the week. Email us to use these rights.</p>
 
   <h2>12. International transfers</h2>
   <p>Google, Cloudflare and the ad networks, such as Unity, may process data in countries other than yours, including the United States. They use safeguards such as standard contractual clauses where the law requires it.</p>
