@@ -1,0 +1,510 @@
+{
+  "collection": "posts/boxfolk-in-development",
+  "updatedAt": "2026-12-29T11:28:29.380Z",
+  "photos": [
+    {
+      "id": "20261229-996f2f",
+      "hash": "996f2ff91294",
+      "key": "shot-zh-heroes",
+      "source": "shot-zh-heroes.png",
+      "album": "daily",
+      "width": 1080,
+      "height": 1920,
+      "takenAt": "2026-12-29T11:27:57.142Z",
+      "addedAt": "2026-12-29T11:28:27.241Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/boxfolk-in-development/20261229-996f2f-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/posts/boxfolk-in-development/20261229-996f2f-960.webp"
+        },
+        {
+          "w": 1080,
+          "src": "/media/posts/boxfolk-in-development/20261229-996f2f-1080.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRvYAAABXRUJQVlA4IOoAAABQBQCdASoQABwAPu1iqU2ppaQiMAgBMB2JbACdMoMgpnb3QDUVSIzEZs9R5FRGl4Te6AgA/uowqCHQsBGz8PFF0wNblHrQCyVZPUFRO26N9XeHE323j5oKXONz+8+LcWD+wDHzNKy4qjcJu8YrUt7L4eWV7MQQ+qn7loRcvGMJLV5EfinPpxrfB8P3IYMGqVkbdeZ0dxOGppZpaGPcvWcGGqsJEarPE0ZAE0dr85rE0gfcOP/6KREMSyRTe1/9nF8QGa9n+xgzWuExDOn4RwaWPoi7ncXrxn+C4hGIFyLH/k7mVteT/g9IAAA=",
+      "color": "#281818",
+      "og": "/media/posts/boxfolk-in-development/20261229-996f2f-og.jpg"
+    },
+    {
+      "id": "20261229-04540d",
+      "hash": "04540db336c4",
+      "key": "shot-zh-codex",
+      "source": "shot-zh-codex.png",
+      "album": "daily",
+      "width": 1080,
+      "height": 1920,
+      "takenAt": "2026-12-29T11:27:57.090Z",
+      "addedAt": "2026-12-29T11:28:25.923Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/boxfolk-in-development/20261229-04540d-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/posts/boxfolk-in-development/20261229-04540d-960.webp"
+        },
+        {
+          "w": 1080,
+          "src": "/media/posts/boxfolk-in-development/20261229-04540d-1080.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAACQBACdASoQABwAPu1iqU2ppaOiMAgBMB2JbACdMoMjb0g5bHGIaoHe4us3AAAA/un+nbm1wEcx2B6qRgMyrAENcYRRl9x74Dtf1Wb8g7SQpwmDaMbf72WRsJ/3o2U64iDqF7RKFCNDFNJxJMnNnwDI21qdDxWSXGa4ft/K1gPHKddqpzgvH3zPBnnAr/Z69Gb6ZGvl4pGlGYExhn9S8nJ8H+VaMrL8YTFKQAAA",
+      "color": "#281818",
+      "og": "/media/posts/boxfolk-in-development/20261229-04540d-og.jpg"
+    },
+    {
+      "id": "20261229-268179",
+      "hash": "268179bc99bc",
+      "key": "shot-zh-clear",
+      "source": "shot-zh-clear.png",
+      "album": "daily",
+      "width": 1080,
+      "height": 1920,
+      "takenAt": "2026-12-29T11:27:57.048Z",
+      "addedAt": "2026-12-29T11:28:24.647Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/boxfolk-in-development/20261229-268179-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/posts/boxfolk-in-development/20261229-268179-960.webp"
+        },
+        {
+          "w": 1080,
+          "src": "/media/posts/boxfolk-in-development/20261229-268179-1080.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAABwBACdASoQABwAPu1iqk4ppaQiMAgBMB2JZACdAYxs32pcx0rVRZ0/9IArgAD+6jCeY07strpWjLVCESBTywpM/5/5wQ0Gtzi0Z45/x8/Wnq2cZD6kZ5/9NQgSa0VE4Fbs7TPV8EGdMV7PDFGPdK4UzI7Oz6ktI/7Tr2H20kIWqgxwJQQfQg7c6ziJf2pWQu2KTJNX8edeqd2u4eG6mt2hfZZ2ojJrkTUb7ufFZTayzT4QgAA=",
+      "color": "#281818",
+      "og": "/media/posts/boxfolk-in-development/20261229-268179-og.jpg"
+    },
+    {
+      "id": "20261229-930ce5",
+      "hash": "930ce5a1776f",
+      "key": "shot-zh-battle",
+      "source": "shot-zh-battle.png",
+      "album": "daily",
+      "width": 1080,
+      "height": 1920,
+      "takenAt": "2026-12-29T11:27:57.010Z",
+      "addedAt": "2026-12-29T11:28:23.126Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/boxfolk-in-development/20261229-930ce5-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/posts/boxfolk-in-development/20261229-930ce5-960.webp"
+        },
+        {
+          "w": 1080,
+          "src": "/media/posts/boxfolk-in-development/20261229-930ce5-1080.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAACQBACdASoQABwAPu1kqU2ppaQiMAgBMB2JagC7MoAlsxOJDINXYDrotXgrtAAA/un3eLRBUqA6pFWOeQLZ7meyrSO7qRgJOU++NFchnyR/my03fXUeXNSflZYMR8oTsJPMsLRKvZh0mShFTccJz7hzuaC4QfXqaZ6wO+IGP2zJM3H7q/zwq9pDxe29sShTtuaoMqs1wpVSUJHhuvvrWvYofBvDKgAA",
+      "color": "#281818",
+      "og": "/media/posts/boxfolk-in-development/20261229-930ce5-og.jpg"
+    },
+    {
+      "id": "20261229-5906d5",
+      "hash": "5906d5e4f60f",
+      "key": "shot-zh-map",
+      "source": "shot-zh-map.png",
+      "album": "daily",
+      "width": 1080,
+      "height": 1920,
+      "takenAt": "2026-12-29T11:27:56.968Z",
+      "addedAt": "2026-12-29T11:28:29.380Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/boxfolk-in-development/20261229-5906d5-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/posts/boxfolk-in-development/20261229-5906d5-960.webp"
+        },
+        {
+          "w": 1080,
+          "src": "/media/posts/boxfolk-in-development/20261229-5906d5-1080.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAAAwBACdASoQABwAPu1kqk2ppaQiMAgBMB2JYwAAXGUaxGo8At4LBIfVC4AA/uZt5Wel80j/QrSpKpv127oVPs7kwNHBJ4jzrAEjuq6ogmoBx92kO72xFR9AI+D/ftcrmY23BJcW0K18qQt2RU7LJHQMCBc+1NGqP7cmhu9GwYRwwxFEerpfUFqNSYVNHeAA",
+      "color": "#281818",
+      "og": "/media/posts/boxfolk-in-development/20261229-5906d5-og.jpg"
+    },
+    {
+      "id": "20261229-b196a0",
+      "hash": "b196a0cf30f7",
+      "key": "shot-zh-home",
+      "source": "shot-zh-home.png",
+      "album": "daily",
+      "width": 1080,
+      "height": 1920,
+      "takenAt": "2026-12-29T11:27:56.929Z",
+      "addedAt": "2026-12-29T11:28:28.334Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/boxfolk-in-development/20261229-b196a0-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/posts/boxfolk-in-development/20261229-b196a0-960.webp"
+        },
+        {
+          "w": 1080,
+          "src": "/media/posts/boxfolk-in-development/20261229-b196a0-1080.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAADwBACdASoQABwAPu1iqU2ppaOiMAgBMB2JaACdMoCGA1gTogv9Lsyzx/WNm+i/cAAA/un3E/iHnGUDdTcSegKzl+6nTVIvtZvaI+M2JavBaau/8mLZzLzRO8CYKil/IEn08PXrEqEdqlKbVhQopQ72+pxs1zK5c2M8ygaG9iMrqmVaAnsO3duc8JpRflRzyfMhAZWtRLmRNFdZPR1+hn57JO8fpoAA",
+      "color": "#281818",
+      "og": "/media/posts/boxfolk-in-development/20261229-b196a0-og.jpg"
+    },
+    {
+      "id": "20261229-1865b8",
+      "hash": "1865b84d3124",
+      "key": "shot-en-codex",
+      "source": "shot-en-codex.png",
+      "album": "daily",
+      "width": 1080,
+      "height": 1920,
+      "takenAt": "2026-12-29T11:27:56.888Z",
+      "addedAt": "2026-12-29T11:28:10.600Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/boxfolk-in-development/20261229-1865b8-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/posts/boxfolk-in-development/20261229-1865b8-960.webp"
+        },
+        {
+          "w": 1080,
+          "src": "/media/posts/boxfolk-in-development/20261229-1865b8-1080.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAABQBACdASoQABwAPu1iqU2ppaQiMAgBMB2JbACdMoACtAuWFqxNh3s1dOoAAP7p/qGyUST1La47EBRLwdxPsbTbl6pUrLuoLGnI9HDJwSTYgicZVW9lkncc8FBm17VeXtPcQvAo07IRSMmAE3cJFvfZUfWmGW34RbWxtw7l5/KhpPiGGbN127acEuc2NvEsSZiCv3dxJ72o/8pygmGyckV3B/lWilFEB+qGYgAA",
+      "color": "#281818",
+      "og": "/media/posts/boxfolk-in-development/20261229-1865b8-og.jpg"
+    },
+    {
+      "id": "20261229-048418",
+      "hash": "048418ee562b",
+      "key": "shot-en-clear",
+      "source": "shot-en-clear.png",
+      "album": "daily",
+      "width": 1080,
+      "height": 1920,
+      "takenAt": "2026-12-29T11:27:56.841Z",
+      "addedAt": "2026-12-29T11:28:09.146Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/boxfolk-in-development/20261229-048418-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/posts/boxfolk-in-development/20261229-048418-960.webp"
+        },
+        {
+          "w": 1080,
+          "src": "/media/posts/boxfolk-in-development/20261229-048418-1080.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAACQBACdASoQABwAPu1iqk4ppaQiMAgBMB2JZACdAYy832pcx0rVRZHbWNlK9gAA/uownmnuVL5Glh8My2ZvPlfUMMxVOxJSWJqi6TvfrOFYI9Z4YHZ5b0MEAQnLmWZeHHoN1FxPbC6tWP4X2eGK2+6VwpmR6stjeYTs8tOqqKSsYjgXN4K7zvCTOAfxp2Di+PKShOeQ2okoCBnRPfbLwlP9QFg5s9/wvFgiti+eXUj/hLoAAAA=",
+      "color": "#281818",
+      "og": "/media/posts/boxfolk-in-development/20261229-048418-og.jpg"
+    },
+    {
+      "id": "20261229-238537",
+      "hash": "2385370522e4",
+      "key": "shot-en-battle",
+      "source": "shot-en-battle.png",
+      "album": "daily",
+      "width": 1080,
+      "height": 1920,
+      "takenAt": "2026-12-29T11:27:56.804Z",
+      "addedAt": "2026-12-29T11:28:08.033Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/boxfolk-in-development/20261229-238537-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/posts/boxfolk-in-development/20261229-238537-960.webp"
+        },
+        {
+          "w": 1080,
+          "src": "/media/posts/boxfolk-in-development/20261229-238537-1080.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAACQBACdASoQABwAPu1iqU2ppaOiMAgBMB2JagC7MoAlvRenzNQU4F6UMQm6bgAA/uaE/LCaHpgdfvN86cbPINeR14g06Z1XW5qekM0aquPrOEu/tN3zZuTiMOxW/OKPAWISs/hSmVvI6lJ7pLd/C8DoqTlypced8jb+eyvouEt/WdOY/kg7qZjSC1L/TekX3dhVrdg9f6IOpoL8DKuUysRYQacMRwnzAAA=",
+      "color": "#281818",
+      "og": "/media/posts/boxfolk-in-development/20261229-238537-og.jpg"
+    },
+    {
+      "id": "20261229-c889f4",
+      "hash": "c889f4f4a297",
+      "key": "shot-en-map",
+      "source": "shot-en-map.png",
+      "album": "daily",
+      "width": 1080,
+      "height": 1920,
+      "takenAt": "2026-12-29T11:27:56.765Z",
+      "addedAt": "2026-12-29T11:28:13.380Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/boxfolk-in-development/20261229-c889f4-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/posts/boxfolk-in-development/20261229-c889f4-960.webp"
+        },
+        {
+          "w": 1080,
+          "src": "/media/posts/boxfolk-in-development/20261229-c889f4-1080.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAABwBACdASoQABwAPu1oqk6ppiQiMAgBMB2JYwAD5SoHnzTjyQm9FfWGDxxtAAD+5m0vq/1lHTbrOqg+YYYWNt2j96dVuBHFhOSEgWaeU4CQJD905ljvH5W9T6QD7AF81JxAWNjF5PF3276BnYomEle7oJQz8PDmzIVsG/Kg6a3Z+cXhTACD6nRgObyoIxjgAAA=",
+      "color": "#281818",
+      "og": "/media/posts/boxfolk-in-development/20261229-c889f4-og.jpg"
+    },
+    {
+      "id": "20261229-68e815",
+      "hash": "68e8156422c2",
+      "key": "shot-en-home",
+      "source": "shot-en-home.png",
+      "album": "daily",
+      "width": 1080,
+      "height": 1920,
+      "takenAt": "2026-12-29T11:27:56.729Z",
+      "addedAt": "2026-12-29T11:28:12.080Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/boxfolk-in-development/20261229-68e815-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/posts/boxfolk-in-development/20261229-68e815-960.webp"
+        },
+        {
+          "w": 1080,
+          "src": "/media/posts/boxfolk-in-development/20261229-68e815-1080.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAACwBACdASoQABwAPu1iqU2ppaQiMAgBMB2JaACdMoCGA1gBs/iC8PWbKHRI5zLAAP7p91+ddqkk0uZk1I06FN8KEvtCPuonpNOPLhbAdjJ3OmpkDFQqDPZAW00gaTAopjvAPZTY7tVKU3aBJv+4lblzhqCK0Zbd7AVCrzCsR61Xm4W7m4GZmJERLloH26gsZoLrkIDK1qJcyJrLW38dr+f2POnIAAAA",
+      "color": "#281818",
+      "og": "/media/posts/boxfolk-in-development/20261229-68e815-og.jpg"
+    },
+    {
+      "id": "20261229-342c21",
+      "hash": "342c21c265c7",
+      "key": "shot-ko-heroes",
+      "source": "shot-ko-heroes.png",
+      "album": "daily",
+      "width": 1080,
+      "height": 1920,
+      "takenAt": "2026-12-29T11:27:56.695Z",
+      "addedAt": "2026-12-29T11:28:18.643Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/boxfolk-in-development/20261229-342c21-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/posts/boxfolk-in-development/20261229-342c21-960.webp"
+        },
+        {
+          "w": 1080,
+          "src": "/media/posts/boxfolk-in-development/20261229-342c21-1080.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRvoAAABXRUJQVlA4IO4AAACwBQCdASoQABwAPu1iqU2ppaQiMAgBMB2JbACdMoMgpnb3QDUVSIzEZs9R5FQ9Lrfrd2981AAA/uowqCHQsBGz8PFF0wNblHrQCyVZPUFRO26N9XeHE32yPlmpSq1liBCD54mGru0BSTwn9zZ5/inGVrBHIQCkY/OSN4xyT8wS7g3u91JX82gYaAnfyt2QXQxL/BctC8J1SHkSLniEnrDDcAIBy2OZycVg7SUBZajHhOtudvDEv+1RjC069hKwN5LB1A560XPBpWvX8Ub+kUBIhpUkw5+BxVG3AfTZdJfuYGcf5O5lbXk/4PSAAAAA",
+      "color": "#281818",
+      "og": "/media/posts/boxfolk-in-development/20261229-342c21-og.jpg"
+    },
+    {
+      "id": "20261229-d80787",
+      "hash": "d80787d38c64",
+      "key": "shot-ko-codex",
+      "source": "shot-ko-codex.png",
+      "album": "daily",
+      "width": 1080,
+      "height": 1920,
+      "takenAt": "2026-12-29T11:27:56.647Z",
+      "addedAt": "2026-12-29T11:28:17.436Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/boxfolk-in-development/20261229-d80787-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/posts/boxfolk-in-development/20261229-d80787-960.webp"
+        },
+        {
+          "w": 1080,
+          "src": "/media/posts/boxfolk-in-development/20261229-d80787-1080.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAACQBACdASoQABwAPu1iqU2ppaQiMAgBMB2JbACdMoMjbDwEtziKVjag7PrJ4gAA/un+obJRJTtwMD1UjQXDccmwRWgg6Y0Y+tWddSMa4BeQQqbIXaFOCbzRS35ttEngHW4NtiOUe8l/uxRKn30XffpIkHSwhi+v8MTKYNt2+bSQELwX15fJrSfWgF3Fo8TePXDD7PIJQSEe4cdVsId/TukXcdJY1HxAAAA=",
+      "color": "#281818",
+      "og": "/media/posts/boxfolk-in-development/20261229-d80787-og.jpg"
+    },
+    {
+      "id": "20261229-4a3172",
+      "hash": "4a31724db4ad",
+      "key": "shot-ko-clear",
+      "source": "shot-ko-clear.png",
+      "album": "daily",
+      "width": 1080,
+      "height": 1920,
+      "takenAt": "2026-12-29T11:27:56.602Z",
+      "addedAt": "2026-12-29T11:28:15.938Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/boxfolk-in-development/20261229-4a3172-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/posts/boxfolk-in-development/20261229-4a3172-960.webp"
+        },
+        {
+          "w": 1080,
+          "src": "/media/posts/boxfolk-in-development/20261229-4a3172-1080.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRsIAAABXRUJQVlA4ILYAAABwBACdASoQABwAPu1kqU2ppaQiMAgBMB2JYgCdAYxi32pcx0rTpRhpvsd5AAD+6jCeYnxstrlWjLU+0SBTkwpM/2/5wQzulYKZ1pNVUe4EIQSoRaZUhzU0WBW8WUVE4Fbs1YHQbd/DO116k+bXPHAzz6hbgOKeMAAOJO6sOkgLLXVwwxIKCa2QgZDn7lZuvWsiRXuXFfwlfD0eRYYvGVk8rca85jMkpbmE1G+7nxWUZ2fp8IQAAA==",
+      "color": "#281818",
+      "og": "/media/posts/boxfolk-in-development/20261229-4a3172-og.jpg"
+    },
+    {
+      "id": "20261229-6428b7",
+      "hash": "6428b79fbf06",
+      "key": "shot-ko-battle",
+      "source": "shot-ko-battle.png",
+      "album": "daily",
+      "width": 1080,
+      "height": 1920,
+      "takenAt": "2026-12-29T11:27:56.561Z",
+      "addedAt": "2026-12-29T11:28:14.701Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/boxfolk-in-development/20261229-6428b7-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/posts/boxfolk-in-development/20261229-6428b7-960.webp"
+        },
+        {
+          "w": 1080,
+          "src": "/media/posts/boxfolk-in-development/20261229-6428b7-1080.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAACQBACdASoQABwAPu1kqU2ppaQiMAgBMB2JagC7MoAlsxOJDINXYDrotXgrtAAA/un3eLRBUqA6pFWOeQLZ7meyrSO7qRgJOU++NFchnyR/my03fXUeXNSflZYMR8oTsJPMsmzGz1pC4ECuB7AV6gPCZEThDxiZT1nB9jHA47+TolwVNFW0ouDYJPhDDSPSSdfSFUPShahz73X29nfQFEhZ+ZTfSjAA",
+      "color": "#281818",
+      "og": "/media/posts/boxfolk-in-development/20261229-6428b7-og.jpg"
+    },
+    {
+      "id": "20261229-ea827d",
+      "hash": "ea827d8470e2",
+      "key": "shot-ko-map",
+      "source": "shot-ko-map.png",
+      "album": "daily",
+      "width": 1080,
+      "height": 1920,
+      "takenAt": "2026-12-29T11:27:56.522Z",
+      "addedAt": "2026-12-29T11:28:21.586Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/boxfolk-in-development/20261229-ea827d-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/posts/boxfolk-in-development/20261229-ea827d-960.webp"
+        },
+        {
+          "w": 1080,
+          "src": "/media/posts/boxfolk-in-development/20261229-ea827d-1080.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAAAwBACdASoQABwAPu1iqk2ppaQiMAgBMB2JYwAAXJr4cGoAXJJyVCSJfAAA/uZt5Wel898G/bTWdSDIEW5hBU/ibzp3vTnsJyLngwIKzxQoYfNniCXSHy0fAFJBeHpx/f1LjUApVIq2BPZD/LgEbr9adq+w3S/fHQqwfGd6a3Z9wrCmAEH1OjAeFE8/EfngAAA=",
+      "color": "#281818",
+      "og": "/media/posts/boxfolk-in-development/20261229-ea827d-og.jpg"
+    },
+    {
+      "id": "20261229-5111e6",
+      "hash": "5111e67910e0",
+      "key": "shot-ko-home",
+      "source": "shot-ko-home.png",
+      "album": "daily",
+      "width": 1080,
+      "height": 1920,
+      "takenAt": "2026-12-29T11:27:56.485Z",
+      "addedAt": "2026-12-29T11:28:20.192Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/boxfolk-in-development/20261229-5111e6-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/posts/boxfolk-in-development/20261229-5111e6-960.webp"
+        },
+        {
+          "w": 1080,
+          "src": "/media/posts/boxfolk-in-development/20261229-5111e6-1080.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAADQBACdASoQABwAPu1iqU2ppaOiMAgBMB2JaACdMoCGAZ6A32deJt22T26+ea7wAAD+6fj7u2NgaiJbos9F5Xv6WjOrWSWeeNEgz4b8yxQVE7W8kQ6VmvBtGcB52PCd8DO0hQX6vk9SpHpeeUJIqO8fsoFCR9NLdlBxD9ismu4yFVUwWkpwyx6ARO2RFxWCRjoHrbsIDK1qJcyJorrJ6Ot5QTMbxH9yoAA=",
+      "color": "#281818",
+      "og": "/media/posts/boxfolk-in-development/20261229-5111e6-og.jpg"
+    },
+    {
+      "id": "20261229-d40205",
+      "hash": "d40205ec2fb4",
+      "key": "cover",
+      "source": "cover.png",
+      "album": "daily",
+      "width": 1824,
+      "height": 848,
+      "takenAt": "2026-12-29T11:16:06.861Z",
+      "addedAt": "2026-12-29T11:28:06.735Z",
+      "srcset": [
+        {
+          "w": 480,
+          "src": "/media/posts/boxfolk-in-development/20261229-d40205-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/posts/boxfolk-in-development/20261229-d40205-960.webp"
+        },
+        {
+          "w": 1600,
+          "src": "/media/posts/boxfolk-in-development/20261229-d40205-1600.webp"
+        }
+      ],
+      "lqip": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAABwAgCdASoQAAcAA4BaJbACdEf/7oACO8WsThHgAP7tECVmhIJQ25Th7KjoVqWprBQcShVW0146kDxAHggt1wURk6S0ygSmpbd2wAAA",
+      "color": "#281838",
+      "og": "/media/posts/boxfolk-in-development/20261229-d40205-og.jpg"
+    }
+  ]
+}

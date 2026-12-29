@@ -42,6 +42,7 @@ const config: MediaConfig = {
     { name: 'posts/trap-it', source: 'media-src/posts/trap-it', og: true, pixelArt: true },
     { name: 'posts/built-with-claude-code', source: 'media-src/posts/built-with-claude-code', og: true },
     { name: 'posts/trap-it-1-2-0-ai-revamp', source: 'media-src/posts/trap-it-1-2-0-ai-revamp', og: true },
+    { name: 'posts/boxfolk-in-development', source: 'media-src/posts/boxfolk-in-development', og: true },
   ],
 };
 

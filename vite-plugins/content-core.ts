@@ -203,6 +203,14 @@ function pickSrc(p: Photo, target = 960) {
   return [...p.srcset].sort((a, b) => Math.abs(a.w - target) - Math.abs(b.w - target))[0].src;
 }
 
+/** pixel size from the GIF header; null when the file is missing or not a GIF */
+export function gifSize(file: string): { width: number; height: number } | null {
+  if (!existsSync(file)) return null;
+  const head = readFileSync(file).subarray(0, 10);
+  if (head.length < 10 || head.toString('latin1', 0, 3) !== 'GIF') return null;
+  return { width: head.readUInt16LE(6), height: head.readUInt16LE(8) };
+}
+
 function rehypePostImages() {
   return (tree: HastRoot, file: VFile) => {
     const data = file.data as unknown as RenderData;
@@ -213,6 +221,12 @@ function rehypePostImages() {
       if (/^(https?:)?\/\//.test(src) || src.startsWith('/') || src.startsWith('data:')) {
         img.properties.loading = 'lazy';
         img.properties.decoding = 'async';
+        // an animated GIF from public/ (the photo pipeline would flatten it): give it its real size, like a photo
+        if (/^\/[^/].*\.gif$/i.test(src)) {
+          const size = gifSize(path.join(ROOT, 'public', src));
+          if (!size) throw new ContentError(`${data.source}: GIF "${src}" was not found.\n  → Put the file at public${src}`);
+          Object.assign(img.properties, { width: size.width, height: size.height, style: `--ar:${(size.width / size.height).toFixed(4)}` });
+        }
         return;
       }
       const photo = findPhoto(data.manifest, src);
